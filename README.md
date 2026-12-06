@@ -6,10 +6,12 @@ Un jeu de combat arcade pour s'entraîner aux conversions binaires en classe : c
 
 ## Modes
 
-- **Duel** : deux joueurs sur un seul clavier, idéal au tableau. La souris reste libre pour l'enseignant·e (bonus d'équipe, par exemple pour la classe qui répond sur ardoise).
-- **Solo** : un·e élève contre « le Processeur », à la souris ou au clavier. Si on se trompe ou si le temps s'écoule, le Processeur frappe.
+- **Duel · 1 clavier** : deux joueurs sur un seul clavier, idéal au tableau. La souris reste libre pour l'enseignant·e (bonus d'équipe, par exemple pour la classe qui répond sur ardoise).
+- **Même écran · tactile** : deux joueurs face à face sur un seul téléphone ou une tablette posé à plat entre eux. En mode portrait, la moitié du haut est retournée pour le joueur d'en face.
+- **En ligne · 2 téléphones** : chacun sur son appareil. L'un crée la partie et donne son code de 4 lettres, l'autre le tape et rejoint. L'hôte choisit les réglages.
+- **Solo** : un·e élève contre « le Processeur », au toucher, à la souris ou au clavier. Si on se trompe ou si le temps s'écoule, le Processeur frappe.
 
-## Commandes en duel
+## Commandes en duel clavier
 
 |                         | Joueur 1 | Joueur 2 |
 |-------------------------|----------|----------|
@@ -30,6 +32,10 @@ En « binaire → décimal », on tape directement la touche de la bonne répons
 
 Après chaque question, la décomposition s'affiche (par exemple 13 = 8 + 4 + 1 → 1101). En fin de partie : bonnes réponses, erreurs, meilleur combo et temps moyen.
 
+## Mode en ligne : comment ça marche
+
+Le mode en ligne utilise [PeerJS](https://peerjs.com) : un service gratuit met les deux appareils en contact, puis la partie passe directement de l'un à l'autre (connexion chiffrée). Si la connexion directe est impossible, PeerJS passe par un relais. Aucun compte n'est nécessaire et rien n'est enregistré. Certains réseaux Wi-Fi d'école ou d'entreprise bloquent ce type de connexion : la 4G ou un autre Wi-Fi fonctionne en général.
+
 ## Hors ligne
 
-Télécharger `index.html` et l'ouvrir dans un navigateur. Tout fonctionne sans internet ; seule la police arcade est alors remplacée.
+Télécharger `index.html` et l'ouvrir dans un navigateur. Les modes duel, même écran et solo fonctionnent sans internet ; seule la police arcade est alors remplacée.
