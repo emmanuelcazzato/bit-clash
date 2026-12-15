@@ -87,11 +87,11 @@ const BCART = (() => {
     const left = (130 - p.ax / U) / 260 * 100, top = (262 - p.ay / U) / 280 * 100, width = (p.w / U) / 260 * 100;
     // au repos, le visage animé (rig OpenBone, voir visages.js) se pose exactement sur le portrait
     const face = (POSE[pose] || 'repos') === 'repos' && window.BCFACE ? BCFACE.canvasInBox(id, left, top, width) : '';
-    return `<div class="pimg"><img src="${base}${p.f}" alt="" draggable="false" style="position:absolute;left:${pc(left)};top:${pc(top)};width:${pc(width)};height:auto">${face}</div>`;
+    return `<div class="pimg"><img src="${base}${p.f}?v=en-pied" alt="" draggable="false" style="position:absolute;left:${pc(left)};top:${pc(top)};width:${pc(width)};height:auto">${face}</div>`;
   }
   function preload(id, base = 'sprites/') {
     const P = (window.BCPOSES || {})[id];
-    if (P) for (const k in P) { const i = new Image(); i.src = base + P[k].f; }
+    if (P) for (const k in P) { const i = new Image(); i.src = base + P[k].f + '?v=en-pied'; }
   }
 
   return { arena, setReg, card, pioneer, preload, INK };
