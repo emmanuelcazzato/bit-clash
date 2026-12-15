@@ -306,7 +306,8 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .bg-stories{display:flex;gap:12px;overflow:hidden}
 .bg-story{text-align:center;font-size:10px;color:#aeb9dd;width:52px;flex:0 0 auto}.bg-story.featured{color:#fff;font-weight:800}.bg-story.featured .bg-ring{box-shadow:0 0 0 2px #ffd166,0 0 18px #ffd16688}
 .bg-ring{width:50px;height:50px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#35e0ff,#8b5cf6,#ff4f9a,#ffd166,#35e0ff);margin-bottom:4px}
-.bg-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#151c3d;font-style:normal;font:900 13px ui-monospace,monospace;color:#fff;border:3px solid #0b1028}
+.bg-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#26306e,#151c3d 72%);font-style:normal;font:900 13px ui-monospace,monospace;color:#fff;border:3px solid #0b1028;overflow:hidden;position:relative}
+.bg-ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;padding:2px;filter:drop-shadow(0 2px 3px #0009)}
 .bg-post{background:#ffffff0d;border:1px solid #ffffff18;border-radius:22px;overflow:hidden}
 .bg-posthead{display:flex;align-items:center;gap:9px;padding:10px 12px;font-size:14px}
 .bg-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#35e0ff,#8b5cf6);font:900 12px ui-monospace,monospace}
@@ -315,6 +316,16 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 #bgArt{position:absolute;inset:0;display:grid;place-content:center;font-family:ui-monospace,Menlo,monospace;font-weight:900;line-height:.92;letter-spacing:.07em;user-select:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 #bgArt .bg-row{display:block;white-space:nowrap;margin:0;padding:0;text-align:center}#bgArt .on{color:#fff;text-shadow:0 0 8px var(--bgGlow,#ff4f9a),0 0 18px var(--bgGlow,#ff4f9a)}#bgArt .off{color:#26345f}
 #bgArt.zoom{transform:scale(1.7)}
+.bg-storycard{position:absolute;inset:0;z-index:3;display:none;place-items:end center;background:radial-gradient(320px 240px at 50% 18%,color-mix(in srgb,var(--storySig,#35e0ff) 34%,transparent),transparent 68%),linear-gradient(180deg,#0d1433,#040816 78%);overflow:hidden}
+.bg-storycard.show{display:grid}
+.bg-storycard img{height:100%;max-width:92%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 14px 22px #000c);animation:bgstoryin .55s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes bgstoryin{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.bg-storyname{position:absolute;left:12px;top:12px;z-index:4;background:#050713d9;border:1px solid #ffffff2e;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:900;color:#fff;box-shadow:0 10px 28px #0009}
+.bg-storyname small{display:block;color:#ffd166;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:1px}
+.bg-postlabel{position:absolute;left:12px;top:12px;z-index:2;background:#050713d9;border:1px solid #ffffff2e;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#dbe4ff}
+#binargram.storymode .bg-posthead,#binargram.storymode .bg-actions,#binargram.storymode .bg-caption,#binargram.storymode .bg-postlabel{display:none}
+#binargram.storymode .bg-artwrap{aspect-ratio:1/1.08}
+#binargram.storymode .bg-post{border-color:#ffd16666;box-shadow:0 0 0 1px #ffd16633,0 18px 45px #0009}
 .bg-bigheart{position:absolute;inset:0;display:grid;place-items:center;font-size:104px;color:#fff;text-shadow:0 12px 45px #ff2e7d;opacity:0;pointer-events:none}
 .bg-bigheart.pop{animation:bgpop 1.15s cubic-bezier(.16,1.35,.3,1) both}
 @keyframes bgpop{0%{opacity:0;transform:scale(.3) rotate(-10deg)}28%{opacity:1;transform:scale(1.18) rotate(3deg)}55%{transform:scale(.94)}78%{opacity:1}100%{opacity:0;transform:scale(1.25) translateY(-18px)}}
@@ -409,7 +420,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
       <div class="bg-stories" id="bgStories" aria-label="Stories des pionniers"></div>
       <article class="bg-post">
         <div class="bg-posthead"><div class="bg-avatar" id="bgAvatar">01</div><div><b id="bgAuthor">@bit.clash</b><span>à l’instant · duel en pause</span></div></div>
-        <div class="bg-artwrap" id="bgArtWrap" title="Double-tap pour liker"><div id="bgArt" aria-label="Cœur dessiné uniquement avec des zéros et des uns"></div><div class="bg-bigheart" id="bgBigHeart">♥</div></div>
+        <div class="bg-artwrap" id="bgArtWrap" title="Double-tap pour liker"><div class="bg-postlabel">Post · image en 0 et 1</div><div id="bgArt" aria-label="Cœur dessiné uniquement avec des zéros et des uns"></div><div class="bg-storycard" id="bgStoryCard"><div class="bg-storyname"><small>Story · personnage historique</small><span id="bgStoryName"></span></div><img id="bgStoryImg" alt=""></div><div class="bg-bigheart" id="bgBigHeart">♥</div></div>
         <div class="bg-actions"><button id="bgHeartBtn" aria-label="Liker">♡</button><span>💬</span><span>➤</span><span class="save">🔖</span></div>
         <div class="bg-caption"><b id="bgLikeCount">1 101 J’aime</b><br><span id="bgCaption"><b>bit.clash</b> Mon cœur n’est fait que de 0 et de 1. <span class="tag">#binaire #pixels</span></span></div>
       </article>
@@ -1107,13 +1118,14 @@ function bgPickStory(){let bag=[],last=null;
  return BG_STORIES.find(x=>x.id===id)}
 function bgRenderStories(){const el=$('bgStories');if(!el||!bgStory)return;
  const i=BG_STORIES.indexOf(bgStory),row=[0,1,2,3,4].map(k=>BG_STORIES[(i+k)%BG_STORIES.length]);
- el.innerHTML=row.map((x,k)=>`<div class="bg-story${k===0?' featured':''}"><div class="bg-ring"><i>${x.ini}</i></div>${x.short}</div>`).join('')}
+ el.innerHTML=row.map((x,k)=>`<div class="bg-story${k===0?' featured':''}"><div class="bg-ring"><i>${x.ini}<img src="sprites/${x.id}-repos.png" alt="" loading="lazy" onerror="this.remove()"></i></div>${x.short}</div>`).join('')}
 function bgSteps(v,story){return [
  {title:`${v.screen} de scroll…`,text:"Tu voulais juste regarder un post. Ton pouce, lui, avait un autre plan."},
  {title:`Attends. ${v.name[0].toUpperCase()+v.name.slice(1)}…`,text:"Ce n’est pas dessiné avec des traits. Regarde bien : seulement des 0 et des 1."},
  {title:"Double-tap. Cœur pop.",text:"Le cœur explose à l’écran. Même ton like, l’ordinateur le stocke avec des nombres.",heart:1,notice:{icon:"♥",title:"@toi, nouveau like",text:`Ton post « ${v.label} » en 0 et 1 fait réagir le fil.`}},
  {title:v.notice.title,text:`Notification : « ${v.notice.text} » Là, ça devient personnel.`,notice:v.notice},
- {title:`Story : ${story.name}`,text:`${story.fact} ${story.plus}`,notice:{icon:"✦",title:`Story de ${story.short}`,text:"Un fait vérifiable, une info à la fois."}},
+ {title:`Story : ${story.name}`,text:story.fact,story:1,notice:{icon:"✦",title:`Story de ${story.short}`,text:"Le personnage en vrai, un fait vérifiable."}},
+ {title:"Le détail qui compte",text:story.plus,story:1},
  {title:"Zoom dans l’image",text:"Chaque case est un pixel. Une image d’ordinateur est une grande grille de pixels.",zoom:1},
  {title:"1 allumé, 0 éteint",text:"Ici, 1 veut dire pixel allumé et 0 pixel éteint. En vrai, la couleur de chaque pixel est aussi codée en binaire.",zoom:1},
  {title:`À toi : fabrique ${v.target}`,text:`Touche les bits. Il faut ${bgDecomp(v.target)}. Quand tu obtiens ${bgCode(v.target)}, retour au duel.`,challenge:1,notice:{icon:"⚡",title:"Défi éclair",text:`${v.target} en binaire, avant que Le Bug revienne.`}}
@@ -1121,7 +1133,7 @@ function bgSteps(v,story){return [
 function bgDraw(){const a=$('bgArt'),wrap=$('bgArtWrap'),w=wrap.clientWidth||340,h=wrap.clientHeight||280,rows=(bgVariant||BG_VARIANTS[0]).rows;a.style.fontSize=Math.max(10,Math.min(20,w/16.5,h/13.8))+'px';a.innerHTML=rows.map(r=>'<div class="bg-row">'+[...r].map(c=>`<span class="${c==='1'?'on':'off'}">${c}</span>`).join('')+'</div>').join('')}
 function bgPop(){const h=$('bgBigHeart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');bgLiked=true;const b=$('bgHeartBtn');b.textContent='♥';b.classList.add('bg-liked');$('bgLikeCount').textContent=bgLikes((bgVariant?bgVariant.likes:1101)+1);const w=$('bgArtWrap');for(let i=0;i<9;i++){const e=document.createElement('span');e.className='bg-float';e.textContent='♥';e.style.left=(18+Math.random()*64)+'%';e.style.bottom=(8+Math.random()*18)+'%';e.style.color=['#ff4f9a','#ffd166','#35e0ff','#fff'][i%4];e.style.animationDelay=(i*90)+'ms';w.appendChild(e);setTimeout(()=>e.remove(),2400)}}
 function bgNotice(n){const e=$('bgNotice');if(!n){e.classList.remove('show');return}$('bgNoticeIcon').textContent=n.icon;$('bgNoticeTitle').textContent=n.title;$('bgNoticeText').textContent=n.text;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
-function bgRender(){const s=bgStepsList[bgStep];$('bgKicker').textContent=`Étape ${bgStep+1} sur ${bgStepsList.length}`;$('bgTitle').textContent=s.title;$('bgText').textContent=s.text;[...$('bgProgress').children].forEach((e,i)=>e.classList.toggle('done',i<=bgStep));$('bgArt').classList.toggle('zoom',!!s.zoom);$('bgBits').classList.toggle('show',!!s.challenge);$('bgNext').textContent=bgStep===bgStepsList.length-1?'Retour au duel ⚔':'Suivant';bgNotice(s.notice);if(s.heart)setTimeout(bgPop,350)}
+function bgRender(){const s=bgStepsList[bgStep];$('bgKicker').textContent=`Étape ${bgStep+1} sur ${bgStepsList.length}`;$('bgTitle').textContent=s.title;$('bgText').textContent=s.text;[...$('bgProgress').children].forEach((e,i)=>e.classList.toggle('done',i<=bgStep));$('bgArt').classList.toggle('zoom',!!s.zoom);$('bgStoryCard').classList.toggle('show',!!s.story);$('binargram').classList.toggle('storymode',!!s.story);$('bgBits').classList.toggle('show',!!s.challenge);$('bgNext').textContent=bgStep===bgStepsList.length-1?'Retour au duel ⚔':'Suivant';bgNotice(s.notice);if(s.heart)setTimeout(bgPop,350)}
 function bgClose(){if($('binargram').hidden)return;$('binargram').hidden=true;const d=bgDone;bgDone=null;if(d)d()}
 function showBinargram(done){bgDone=done||null;bgStep=0;bgLiked=false;bgVariant=bgPickVariant();bgStory=bgPickStory();bgStepsList=bgSteps(bgVariant,bgStory);
  $('binargram').dataset.variant=bgVariant.id;$('binargram').dataset.story=bgStory.id;$('bgArtWrap').style.setProperty('--bgGlow',bgVariant.glow);
@@ -1129,6 +1141,7 @@ function showBinargram(done){bgDone=done||null;bgStep=0;bgLiked=false;bgVariant=
  $('bgScreen').textContent='Temps d’écran · '+bgVariant.screen;
  $('bgCaption').innerHTML='<b>'+bgVariant.author.slice(1)+'</b> '+bgVariant.caption+' <span class="tag">'+bgVariant.tags+'</span>';
  $('bgArt').setAttribute('aria-label',bgVariant.label+' dessiné uniquement avec des zéros et des uns');
+ const simg=$('bgStoryImg');simg.src='sprites/'+bgStory.id+'-repos.png';simg.alt=bgStory.name+', personnage du jeu';$('bgStoryName').textContent=bgStory.name;$('bgStoryCard').style.setProperty('--storySig',(CHARS[bgStory.id]||{}).sig||'#35e0ff');
  bgRenderStories();
  $('bgHeartBtn').textContent='♡';$('bgHeartBtn').classList.remove('bg-liked');$('bgLikeCount').textContent=bgLikes(bgVariant.likes);
  document.querySelectorAll('.bg-bit').forEach(b=>{b.classList.remove('on');b.querySelector('strong').textContent='0'});
