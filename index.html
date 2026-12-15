@@ -304,7 +304,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .bg-brand{font-size:24px;font-weight:900;letter-spacing:-.04em;line-height:1}.bg-brand small{display:block;font-size:11px;color:#aeb9dd;font-weight:650;margin-top:4px;letter-spacing:0}
 .bg-icons{margin-left:auto;display:flex;gap:13px;font-size:20px}
 .bg-stories{display:flex;gap:12px;overflow:hidden}
-.bg-story{text-align:center;font-size:10px;color:#aeb9dd;width:52px;flex:0 0 auto}
+.bg-story{text-align:center;font-size:10px;color:#aeb9dd;width:52px;flex:0 0 auto}.bg-story.featured{color:#fff;font-weight:800}.bg-story.featured .bg-ring{box-shadow:0 0 0 2px #ffd166,0 0 18px #ffd16688}
 .bg-ring{width:50px;height:50px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#35e0ff,#8b5cf6,#ff4f9a,#ffd166,#35e0ff);margin-bottom:4px}
 .bg-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#151c3d;font-style:normal;font:900 13px ui-monospace,monospace;color:#fff;border:3px solid #0b1028}
 .bg-post{background:#ffffff0d;border:1px solid #ffffff18;border-radius:22px;overflow:hidden}
@@ -313,7 +313,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .bg-posthead span{display:block;color:#aeb9dd;font-size:11px}
 .bg-artwrap{position:relative;background:#040816;aspect-ratio:1/.82;overflow:hidden;cursor:pointer;touch-action:manipulation}
 #bgArt{position:absolute;inset:0;display:grid;place-content:center;font-family:ui-monospace,Menlo,monospace;font-weight:900;line-height:.92;letter-spacing:.07em;user-select:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-#bgArt .bg-row{display:block;white-space:nowrap;margin:0;padding:0;text-align:center}#bgArt .on{color:#fff;text-shadow:0 0 8px #ff4f9a,0 0 18px #ff4f9a88}#bgArt .off{color:#26345f}
+#bgArt .bg-row{display:block;white-space:nowrap;margin:0;padding:0;text-align:center}#bgArt .on{color:#fff;text-shadow:0 0 8px var(--bgGlow,#ff4f9a),0 0 18px var(--bgGlow,#ff4f9a)}#bgArt .off{color:#26345f}
 #bgArt.zoom{transform:scale(1.7)}
 .bg-bigheart{position:absolute;inset:0;display:grid;place-items:center;font-size:104px;color:#fff;text-shadow:0 12px 45px #ff2e7d;opacity:0;pointer-events:none}
 .bg-bigheart.pop{animation:bgpop 1.15s cubic-bezier(.16,1.35,.3,1) both}
@@ -326,7 +326,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .bg-notice{position:absolute;z-index:5;left:12px;right:12px;top:78px;background:#f8f9ff;color:#11142b;border-radius:18px;padding:11px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 45px #0008;transform:translateY(-24px);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.2,.9,.25,1.2)}
 .bg-notice.show{transform:none;opacity:1}.bg-notice .nicon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff4f9a,#8b5cf6);color:#fff;font-size:19px;flex:0 0 auto}
 .bg-notice b{font-size:13px}.bg-notice span{display:block;color:#626b8c;font-size:12px;margin-top:2px;line-height:1.35}.bg-notice time{margin-left:auto;color:#8a91ad;font-size:11px}
-.bg-step{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;border-radius:22px;padding:15px}
+.bg-step{margin-top:auto;background:#171d42;border:1px solid #ffffff20;border-radius:22px;padding:15px;position:sticky;bottom:0;z-index:6;box-shadow:0 -12px 30px #0009}
 .bg-kicker{color:#ffd166;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 #bgTitle{font-size:22px;line-height:1.12;margin:6px 0 7px;letter-spacing:-.02em}
 #bgText{color:#d6def8;line-height:1.5;font-size:14px;min-height:42px;margin:0}
@@ -404,20 +404,14 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 
   <div id="binargram" hidden role="dialog" aria-modal="true" aria-label="Interlude Binargram">
     <section class="bg-phone"><div class="bg-screen">
-      <div class="bg-status"><span>21:30</span><span>Temps d’écran · 3 h 12</span><span>5G ▰▰▰▱</span></div>
+      <div class="bg-status"><span>21:30</span><span id="bgScreen">Temps d’écran · 3 h 12</span><span>5G ▰▰▰▱</span></div>
       <div class="bg-appbar"><div class="bg-logo" aria-hidden="true"></div><div class="bg-brand">Binargram<small>le fil où les images comptent en binaire</small></div><div class="bg-icons"><span>♡</span><span>➤</span></div></div>
-      <div class="bg-stories" aria-hidden="true">
-        <div class="bg-story"><div class="bg-ring"><i>ADA</i></div>Ada</div>
-        <div class="bg-story"><div class="bg-ring"><i>01</i></div>Turing</div>
-        <div class="bg-story"><div class="bg-ring"><i>BUG</i></div>Le Bug</div>
-        <div class="bg-story"><div class="bg-ring"><i>13</i></div>Défi</div>
-        <div class="bg-story"><div class="bg-ring"><i>♥</i></div>La prof</div>
-      </div>
+      <div class="bg-stories" id="bgStories" aria-label="Stories des pionniers"></div>
       <article class="bg-post">
-        <div class="bg-posthead"><div class="bg-avatar">01</div><div><b>@bit.clash</b><span>à l’instant · duel en pause</span></div></div>
+        <div class="bg-posthead"><div class="bg-avatar" id="bgAvatar">01</div><div><b id="bgAuthor">@bit.clash</b><span>à l’instant · duel en pause</span></div></div>
         <div class="bg-artwrap" id="bgArtWrap" title="Double-tap pour liker"><div id="bgArt" aria-label="Cœur dessiné uniquement avec des zéros et des uns"></div><div class="bg-bigheart" id="bgBigHeart">♥</div></div>
         <div class="bg-actions"><button id="bgHeartBtn" aria-label="Liker">♡</button><span>💬</span><span>➤</span><span class="save">🔖</span></div>
-        <div class="bg-caption"><b id="bgLikeCount">1 101 J’aime</b><br><b>bit.clash</b> Mon cœur n’est fait que de 0 et de 1. <span class="tag">#binaire #pixels</span></div>
+        <div class="bg-caption"><b id="bgLikeCount">1 101 J’aime</b><br><span id="bgCaption"><b>bit.clash</b> Mon cœur n’est fait que de 0 et de 1. <span class="tag">#binaire #pixels</span></span></div>
       </article>
       <div class="bg-notice" id="bgNotice"><div class="nicon" id="bgNoticeIcon">♥</div><div><b id="bgNoticeTitle">La prof a liké ta conversion</b><span id="bgNoticeText">@toi · 13 = 1101, propre.</span></div><time>maintenant</time></div>
       <section class="bg-step">
@@ -961,23 +955,184 @@ function tourEnd(won){const T=S.tour,L=LADDER[T.lv],prev=cfg.lv;cfg.lv=T.lv;cons
  cfg.lv=prev}
 
 /* Interlude Binargram : entre deux duels, jamais en ligne, scores et chrono intacts */
-let bgDone=null,bgStep=0,bgLiked=false,bgLastTap=0;
-const BG_ROWS=["0000111110000111110000","0001111111001111111000","0011111111111111111100","0111111111111111111110","0111111111111111111110","0011111111111111111100","0001111111111111111000","0000111111111111110000","0000011111111111100000","0000001111111111000000","0000000111111110000000","0000000011111100000000","0000000001111000000000","0000000000110000000000"];
-const BG_STEPS=[
- {title:"3 h 12 de scroll…",text:"Tu voulais juste regarder un post. Ton pouce, lui, avait un autre plan."},
- {title:"Attends. Ce cœur…",text:"Il n’est pas dessiné avec des traits. Regarde bien : seulement des 0 et des 1."},
- {title:"Double-tap. Cœur pop.",text:"Le cœur explose à l’écran. Même ton like, l’ordinateur le stocke avec des nombres.",heart:1,notice:{icon:"♥",title:"@toi, nouveau like",text:"Ton cœur en 0 et 1 fait réagir le fil."}},
- {title:"La prof a liké ta conversion",text:"Notification : « 13 = 1101, propre. » Là, ça devient personnel.",notice:{icon:"♥",title:"La prof a liké ta conversion",text:"@toi · 13 = 1101, propre."}},
+let bgDone=null,bgStep=0,bgLiked=false,bgLastTap=0,bgVariant=null,bgStepsList=[],bgStory=null;
+function bgRows(art){const rows=art.trim().split("\n").map(r=>r.trim()),w=Math.max(...rows.map(r=>r.length)),h=rows.length,top=Math.floor((14-h)/2),out=[];
+ for(let y=0;y<14;y++){const r=rows[y-top]||"",left=Math.floor((22-w)/2);let line="";for(let x=0;x<22;x++)line+=(r[x-left]==="#"?"1":"0");out.push(line)}return out}
+const BG_VARIANTS=[
+ {id:"coeur",name:"ce cœur",label:"Cœur",author:"@bit.clash",avatar:"01",likes:1101,screen:"3 h 12",glow:"#ff4f9a",target:13,
+  caption:"Mon cœur n’est fait que de 0 et de 1.",tags:"#binaire #pixels",
+  notice:{icon:"♥",title:"La prof a liké ta conversion",text:"@toi · 13 = 1101, propre."},
+  art:`....####....####....
+..########..########..
+.####################.
+.####################.
+..##################..
+...################...
+....##############....
+.....############.....
+......##########......
+.......########.......
+........######........
+.........####.........
+..........##..........`},
+ {id:"fusee",name:"cette fusée",label:"Fusée",author:"@turing.machine",avatar:"TM",likes:1010,screen:"2 h 47",glow:"#35e0ff",target:10,
+  caption:"Décollage en 0 et 1. Aucun carburant, que des pixels.",tags:"#binaire #espace",
+  notice:{icon:"🚀",title:"Turing a commenté",text:"« 10 = 1010. La fusée peut partir. »"},
+  art:`.......##.......
+......####......
+.....######.....
+.....##..##.....
+.....######.....
+....########....
+....########....
+...##########...
+..###.####.###..
+..##..####..##..
+..#...####...#..
+......####......
+.....#....#.....
+....##....##....`},
+ {id:"chat",name:"ce chat",label:"Chat",author:"@grace.hopper",avatar:"GH",likes:1111,screen:"4 h 01",glow:"#ffd166",target:7,
+  caption:"Il a chassé le Bug. Enfin, un des bugs.",tags:"#binaire #chat #debug",
+  notice:{icon:"🐱",title:"Grace Hopper a liké",text:"« 7 = 0111. Chat approuvé, bug chassé. »"},
+  art:`..##..........##..
+..###........###..
+..####......####..
+..##############..
+.################.
+.###..######..###.
+.################.
+.#######..#######.
+..##############..
+...############...
+....##########....
+.....########.....`},
+ {id:"musique",name:"cette note de musique",label:"Musique",author:"@claude.shannon",avatar:"CS",likes:1100,screen:"3 h 33",glow:"#8b5cf6",target:12,
+  caption:"Un son, des nombres, des 0 et des 1. La musique aussi se code.",tags:"#binaire #musique",
+  notice:{icon:"♪",title:"Shannon a liké ton rythme",text:"« 12 = 1100. Ça swingue en binaire. »"},
+  art:`........########..
+........##....##..
+........##....##..
+........##........
+........##........
+........##........
+........##........
+........##........
+.....#######......
+....#########.....
+...###########....
+...###########....
+....#########.....
+.....#######......`},
+ {id:"skate",name:"ce skate",label:"Skate",author:"@toi.skate",avatar:"SK",likes:1001,screen:"2 h 58",glow:"#2ee6a8",target:9,
+  caption:"Ollie en pixels : 1 quand ça touche, 0 quand ça vole.",tags:"#binaire #skate",
+  notice:{icon:"🛹",title:"Nouveau follower",text:"@ada.lovelace suit tes conversions. 9 = 1001."},
+  art:`........####......
+.......######.....
+.......##.##......
+......######......
+.....########.....
+....##.####.##....
+.......####.......
+......##..##......
+.....##....##.....
+....##......##....
+..################..
+...##..........##...`},
+ {id:"bug",name:"ce Bug",label:"Le Bug",author:"@le.bug.officiel",avatar:"BUG",likes:1110,screen:"3 h 59",glow:"#ff3b30",target:14,
+  caption:"Selfie sans filtre. Juste des 0, des 1 et de mauvaises intentions.",tags:"#binaire #bug #err404",
+  notice:{icon:"🐛",title:"Le Bug t’a mentionné",text:"« 14 = 1110. Je sais où tu habites, pixel. »"},
+  art:`..#.....##.....#..
+...#...####...#...
+....##########....
+...############...
+..###..####..###..
+..##############..
+.################.
+.#.############.#.
+..##############..
+...############...
+..##..######..##..
+.#....#....#....#.`},
+ {id:"pionniere",name:"ce portrait d’Ada",label:"Ada Lovelace",author:"@pionniers.01",avatar:"ADA",likes:1011,screen:"3 h 21",glow:"#ffb86b",target:11,
+  caption:"Ada Lovelace en pixels, elle qui a vu les programmes avant les ordinateurs.",tags:"#binaire #ada #pionniers",
+  notice:{icon:"✦",title:"Ada a liké ta conversion",text:"« 11 = 1011. Premier programme, première classe. »"},
+  art:`......########....
+....############..
+...####......####.
+...###..####..###.
+...###........###.
+...####......####.
+....############..
+.....##########...
+.......######.....
+....############..
+..################..
+.##################.
+####################
+####################`}
+];
+BG_VARIANTS.forEach(v=>v.rows=bgRows(v.art));
+function bgShuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bgPickVariant(){let bag=[],last=null;
+ try{const saved=JSON.parse(localStorage.getItem("bitclash-binargram")||"null");if(saved){bag=saved.bag||[];last=saved.last}}catch(e){}
+ bag=bag.filter(id=>BG_VARIANTS.some(v=>v.id===id));
+ if(!bag.length){bag=bgShuffle(BG_VARIANTS.map(v=>v.id));
+  if(last===null){bag=bag.filter(id=>id!=="coeur");bag.push("coeur")}
+  else if(bag[0]===last&&bag.length>1)[bag[0],bag[1]]=[bag[1],bag[0]]}
+ const id=bag.shift();
+ try{localStorage.setItem("bitclash-binargram",JSON.stringify({bag,last:id}))}catch(e){}
+ return BG_VARIANTS.find(v=>v.id===id)}
+const bgCode=n=>n.toString(2).padStart(4,"0");
+const bgDecomp=n=>[8,4,2,1].filter(b=>n&b).join(" + ");
+const bgLikes=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" J’aime";
+const BG_STORIES=[
+ {id:"ada",name:"Ada Lovelace",short:"Ada",ini:"ADA",fact:"En 1843, ses notes sur la machine analytique de Babbage décrivent un algorithme pour calculer les nombres de Bernoulli : le premier programme publié.",plus:"Elle avait déjà compris qu’un ordinateur pourrait créer de la musique et des images, pas seulement calculer."},
+ {id:"turing",name:"Alan Turing",short:"Turing",ini:"01",fact:"En 1936, il décrit une machine universelle capable de simuler n’importe quel calcul : c’est le modèle théorique de nos ordinateurs.",plus:"À Bletchley Park, il a aussi aidé à casser les codes Enigma pendant la Seconde Guerre mondiale."},
+ {id:"hopper",name:"Grace Hopper",short:"Hopper",ini:"GH",fact:"En 1952, elle crée le premier compilateur, A-0 : un programme qui traduit un langage lisible par les humains en code machine.",plus:"Elle a défendu les langages proches de l’anglais, ce qui a mené à COBOL. Le mot « bug » existait déjà, mais son équipe a collé un vrai papillon de nuit dans le journal du Harvard Mark II en 1947."},
+ {id:"shannon",name:"Claude Shannon",short:"Shannon",ini:"CS",fact:"En 1948, son article fonde la théorie de l’information et popularise le bit comme unité de l’information.",plus:"Dès 1937, il avait montré que les circuits à relais pouvaient réaliser la logique booléenne : le pont entre logique et électronique."},
+ {id:"hamilton",name:"Margaret Hamilton",short:"Hamilton",ini:"MH",fact:"Elle a dirigé le logiciel de vol Apollo. Pendant l’alunissage d’Apollo 11, les alarmes 1201 et 1202 ont signalé un ordinateur saturé, mais ses priorités ont gardé les tâches vitales.",plus:"Elle a popularisé l’expression « génie logiciel » pour dire que programmer est une vraie discipline d’ingénieur."},
+ {id:"vonneumann",name:"John von Neumann",short:"von Neumann",ini:"VN",fact:"Le rapport EDVAC de 1945 décrit l’architecture à programme enregistré : instructions et données dans la même mémoire, comme dans ton ordinateur.",plus:"Il a aussi travaillé sur la théorie des jeux et les automates cellulaires, des grilles de cellules qui évoluent selon des règles simples."},
+ {id:"bug",name:"Le Bug",short:"Le Bug",ini:"BUG",fact:"Un bug, c’est un écart entre ce que le programme devrait faire et ce qu’il fait. La méthode pour le traquer : reproduire, isoler, tester une hypothèse à la fois.",plus:"Constructif : chaque bug trouvé et compris rend le programme, et le programmeur, plus solides."},
+ {id:"overflow",name:"L’Overflow",short:"Overflow",ini:"255",fact:"Sur 8 bits, 255 + 1 déborde et retombe à 0 : c’est un dépassement de capacité, un overflow.",plus:"En 1996, la fusée Ariane 5 a été perdue après une conversion de nombre qui a débordé. Moralité : toujours vérifier la taille des nombres."},
+ {id:"glitch",name:"Le Glitch",short:"Le Glitch",ini:"ERR",fact:"Un glitch est une erreur transitoire : un bit qui bascule tout seul, parfois sous l’effet d’une particule cosmique, ce qu’on appelle un single event upset.",plus:"La parade existe : la mémoire ECC stocke des bits de contrôle pour détecter et corriger ces erreurs."}
+];
+function bgPickStory(){let bag=[],last=null;
+ try{const saved=JSON.parse(localStorage.getItem("bitclash-binargram-stories")||"null");if(saved){bag=saved.bag||[];last=saved.last}}catch(e){}
+ bag=bag.filter(id=>BG_STORIES.some(x=>x.id===id));
+ if(!bag.length){bag=bgShuffle(BG_STORIES.map(x=>x.id));
+  if(bag[0]===last&&bag.length>1)[bag[0],bag[1]]=[bag[1],bag[0]]}
+ const id=bag.shift();
+ try{localStorage.setItem("bitclash-binargram-stories",JSON.stringify({bag,last:id}))}catch(e){}
+ return BG_STORIES.find(x=>x.id===id)}
+function bgRenderStories(){const el=$('bgStories');if(!el||!bgStory)return;
+ const i=BG_STORIES.indexOf(bgStory),row=[0,1,2,3,4].map(k=>BG_STORIES[(i+k)%BG_STORIES.length]);
+ el.innerHTML=row.map((x,k)=>`<div class="bg-story${k===0?' featured':''}"><div class="bg-ring"><i>${x.ini}</i></div>${x.short}</div>`).join('')}
+function bgSteps(v,story){return [
+ {title:`${v.screen} de scroll…`,text:"Tu voulais juste regarder un post. Ton pouce, lui, avait un autre plan."},
+ {title:`Attends. ${v.name[0].toUpperCase()+v.name.slice(1)}…`,text:"Ce n’est pas dessiné avec des traits. Regarde bien : seulement des 0 et des 1."},
+ {title:"Double-tap. Cœur pop.",text:"Le cœur explose à l’écran. Même ton like, l’ordinateur le stocke avec des nombres.",heart:1,notice:{icon:"♥",title:"@toi, nouveau like",text:`Ton post « ${v.label} » en 0 et 1 fait réagir le fil.`}},
+ {title:v.notice.title,text:`Notification : « ${v.notice.text} » Là, ça devient personnel.`,notice:v.notice},
+ {title:`Story : ${story.name}`,text:`${story.fact} ${story.plus}`,notice:{icon:"✦",title:`Story de ${story.short}`,text:"Un fait vérifiable, une info à la fois."}},
  {title:"Zoom dans l’image",text:"Chaque case est un pixel. Une image d’ordinateur est une grande grille de pixels.",zoom:1},
  {title:"1 allumé, 0 éteint",text:"Ici, 1 veut dire pixel allumé et 0 pixel éteint. En vrai, la couleur de chaque pixel est aussi codée en binaire.",zoom:1},
- {title:"À toi : fabrique 13",text:"Touche les bits. Il faut 8 + 4 + 1. Quand tu obtiens 1101, retour au duel.",challenge:1,notice:{icon:"⚡",title:"Défi éclair",text:"13 en binaire, avant que Le Bug revienne."}}
-];
-function bgDraw(){const a=$('bgArt'),wrap=$('bgArtWrap'),w=wrap.clientWidth||340,h=wrap.clientHeight||280;a.style.fontSize=Math.max(10,Math.min(20,w/16.5,h/13.8))+'px';a.innerHTML=BG_ROWS.map(r=>'<div class="bg-row">'+[...r].map(c=>`<span class="${c==='1'?'on':'off'}">${c}</span>`).join('')+'</div>').join('')}
-function bgPop(){const h=$('bgBigHeart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');bgLiked=true;const b=$('bgHeartBtn');b.textContent='♥';b.classList.add('bg-liked');$('bgLikeCount').textContent='1 102 J’aime';const w=$('bgArtWrap');for(let i=0;i<9;i++){const e=document.createElement('span');e.className='bg-float';e.textContent='♥';e.style.left=(18+Math.random()*64)+'%';e.style.bottom=(8+Math.random()*18)+'%';e.style.color=['#ff4f9a','#ffd166','#35e0ff','#fff'][i%4];e.style.animationDelay=(i*90)+'ms';w.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+ {title:`À toi : fabrique ${v.target}`,text:`Touche les bits. Il faut ${bgDecomp(v.target)}. Quand tu obtiens ${bgCode(v.target)}, retour au duel.`,challenge:1,notice:{icon:"⚡",title:"Défi éclair",text:`${v.target} en binaire, avant que Le Bug revienne.`}}
+]}
+function bgDraw(){const a=$('bgArt'),wrap=$('bgArtWrap'),w=wrap.clientWidth||340,h=wrap.clientHeight||280,rows=(bgVariant||BG_VARIANTS[0]).rows;a.style.fontSize=Math.max(10,Math.min(20,w/16.5,h/13.8))+'px';a.innerHTML=rows.map(r=>'<div class="bg-row">'+[...r].map(c=>`<span class="${c==='1'?'on':'off'}">${c}</span>`).join('')+'</div>').join('')}
+function bgPop(){const h=$('bgBigHeart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');bgLiked=true;const b=$('bgHeartBtn');b.textContent='♥';b.classList.add('bg-liked');$('bgLikeCount').textContent=bgLikes((bgVariant?bgVariant.likes:1101)+1);const w=$('bgArtWrap');for(let i=0;i<9;i++){const e=document.createElement('span');e.className='bg-float';e.textContent='♥';e.style.left=(18+Math.random()*64)+'%';e.style.bottom=(8+Math.random()*18)+'%';e.style.color=['#ff4f9a','#ffd166','#35e0ff','#fff'][i%4];e.style.animationDelay=(i*90)+'ms';w.appendChild(e);setTimeout(()=>e.remove(),2400)}}
 function bgNotice(n){const e=$('bgNotice');if(!n){e.classList.remove('show');return}$('bgNoticeIcon').textContent=n.icon;$('bgNoticeTitle').textContent=n.title;$('bgNoticeText').textContent=n.text;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
-function bgRender(){const s=BG_STEPS[bgStep];$('bgKicker').textContent=`Étape ${bgStep+1} sur ${BG_STEPS.length}`;$('bgTitle').textContent=s.title;$('bgText').textContent=s.text;[...$('bgProgress').children].forEach((e,i)=>e.classList.toggle('done',i<=bgStep));$('bgArt').classList.toggle('zoom',!!s.zoom);$('bgBits').classList.toggle('show',!!s.challenge);$('bgNext').textContent=bgStep===BG_STEPS.length-1?'Retour au duel ⚔':'Suivant';bgNotice(s.notice);if(s.heart)setTimeout(bgPop,350)}
+function bgRender(){const s=bgStepsList[bgStep];$('bgKicker').textContent=`Étape ${bgStep+1} sur ${bgStepsList.length}`;$('bgTitle').textContent=s.title;$('bgText').textContent=s.text;[...$('bgProgress').children].forEach((e,i)=>e.classList.toggle('done',i<=bgStep));$('bgArt').classList.toggle('zoom',!!s.zoom);$('bgBits').classList.toggle('show',!!s.challenge);$('bgNext').textContent=bgStep===bgStepsList.length-1?'Retour au duel ⚔':'Suivant';bgNotice(s.notice);if(s.heart)setTimeout(bgPop,350)}
 function bgClose(){if($('binargram').hidden)return;$('binargram').hidden=true;const d=bgDone;bgDone=null;if(d)d()}
-function showBinargram(done){bgDone=done||null;bgStep=0;bgLiked=false;$('bgHeartBtn').textContent='♡';$('bgHeartBtn').classList.remove('bg-liked');$('bgLikeCount').textContent='1 101 J’aime';document.querySelectorAll('.bg-bit').forEach(b=>{b.classList.remove('on');b.querySelector('strong').textContent='0'});$('bgProgress').innerHTML=BG_STEPS.map(()=>'<i></i>').join('');$('binargram').hidden=false;bgDraw();bgRender();$('bgNext').focus()}
+function showBinargram(done){bgDone=done||null;bgStep=0;bgLiked=false;bgVariant=bgPickVariant();bgStory=bgPickStory();bgStepsList=bgSteps(bgVariant,bgStory);
+ $('binargram').dataset.variant=bgVariant.id;$('binargram').dataset.story=bgStory.id;$('bgArtWrap').style.setProperty('--bgGlow',bgVariant.glow);
+ $('bgAuthor').textContent=bgVariant.author;$('bgAvatar').textContent=bgVariant.avatar;
+ $('bgScreen').textContent='Temps d’écran · '+bgVariant.screen;
+ $('bgCaption').innerHTML='<b>'+bgVariant.author.slice(1)+'</b> '+bgVariant.caption+' <span class="tag">'+bgVariant.tags+'</span>';
+ $('bgArt').setAttribute('aria-label',bgVariant.label+' dessiné uniquement avec des zéros et des uns');
+ bgRenderStories();
+ $('bgHeartBtn').textContent='♡';$('bgHeartBtn').classList.remove('bg-liked');$('bgLikeCount').textContent=bgLikes(bgVariant.likes);
+ document.querySelectorAll('.bg-bit').forEach(b=>{b.classList.remove('on');b.querySelector('strong').textContent='0'});
+ $('bgProgress').innerHTML=bgStepsList.map(()=>'<i></i>').join('');$('binargram').hidden=false;bgDraw();bgRender();$('bgNext').focus()}
 function again(){if(!S)return;
  if(S.mode!=='online'&&!again._bg){again._bg=1;showBinargram(()=>{try{again()}finally{again._bg=0}});return}
  if(S.tour){cfg.lv=S.tour.lv;cfg.tsel=S.tour.won?null:S.tour.idx;start();return}
@@ -1117,12 +1272,12 @@ $('fs').hidden=!document.fullscreenEnabled;
 $('fs').addEventListener('click',e=>{e.currentTarget.blur();try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}});
 $('men').addEventListener('click',e=>{e.currentTarget.blur();toMenu()});
 
-$('bgNext').addEventListener('click',()=>{if(bgStep<BG_STEPS.length-1){bgStep++;bgRender()}else bgClose()});
+$('bgNext').addEventListener('click',()=>{if(bgStep<bgStepsList.length-1){bgStep++;bgRender()}else bgClose()});
 $('bgSkip').addEventListener('click',bgClose);
 $('bgHeartBtn').addEventListener('click',bgPop);
 $('bgArtWrap').addEventListener('dblclick',bgPop);
 $('bgArtWrap').addEventListener('pointerup',()=>{const n=Date.now();if(n-bgLastTap<350)bgPop();bgLastTap=n});
-document.querySelectorAll('.bg-bit').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('on');btn.querySelector('strong').textContent=btn.classList.contains('on')?'1':'0';const all=[...document.querySelectorAll('.bg-bit')],total=all.filter(b=>b.classList.contains('on')).reduce((a,b)=>a+ +b.dataset.value,0),code=all.map(b=>b.classList.contains('on')?'1':'0').join('');if(total===13){$('bgText').textContent='1101. Exactement 13. La prof like encore. Retour au duel quand tu es prêt.';bgPop();bgNotice({icon:'♥',title:'La prof a liké ta conversion',text:'@toi · 13 = 1101. Impeccable.'})}else $('bgText').textContent=`Tu es à ${total}, code ${code}. Il faut 13, donc 8 + 4 + 1.`}));
+document.querySelectorAll('.bg-bit').forEach(btn=>btn.addEventListener('click',()=>{btn.classList.toggle('on');btn.querySelector('strong').textContent=btn.classList.contains('on')?'1':'0';const all=[...document.querySelectorAll('.bg-bit')],total=all.filter(b=>b.classList.contains('on')).reduce((a,b)=>a+ +b.dataset.value,0),code=all.map(b=>b.classList.contains('on')?'1':'0').join(''),t=bgVariant?bgVariant.target:13;if(total===t){$('bgText').textContent=`${bgCode(t)}. Exactement ${t}. Retour au duel quand tu es prêt.`;bgPop();bgNotice(bgVariant.notice)}else $('bgText').textContent=`Tu es à ${total}, code ${code}. Il faut ${t}, donc ${bgDecomp(t)}.`}));
 $('bgPreview').addEventListener('click',()=>showBinargram(null));
 if(new URLSearchParams(location.search).has('binargram'))setTimeout(()=>showBinargram(null),50);
 addEventListener('resize',()=>{if(!$('binargram').hidden)bgDraw()});
