@@ -278,8 +278,8 @@ const LIM={d2b:{4:[20,12],8:[35,25]},b2d:{4:[15,8],8:[25,15]}};
 // Combattants : les pionniers dessinés (DESIGN.md §6) ; Ada Lovelace contre Alan Turing jusqu'à l'étape 3
 const CH=[{id:'ada',nm:'Ada Lovelace',sig:'#ff5d6c',sp:['Pluie de cartes perforées','cards']},
  {id:'turing',nm:'Alan Turing',sig:'#f4e3b5',sp:['Ruban infini','tape']}];
-const PEER_SRC=['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'];
-const PEER_SRI='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
+const MQTT_SRC=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ',NST0='Un joueur crée la partie et donne son code de 4 lettres, l’autre le tape puis touche « Rejoindre ».';
 const lab=c=>c==='Space'?'Espace':c.startsWith('Key')?c.slice(3):'Entrée';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -338,7 +338,7 @@ function paintMenu(){
  $('help').textContent={
   duel:`Joueur 1 : ${e8?'Q W E R + ':''}A S D F pour basculer les interrupteurs, Espace pour valider. Joueur 2 : ${e8?'U I O P + ':''}H J K L, Entrée pour valider. En « binaire → décimal », on tape directement la touche de la bonne réponse. Une erreur étourdit 2 secondes et part dans « À revoir ». La souris sert à l'enseignant·e pour les bonus d'équipe.`,
   tap:`Deux joueurs face à face, le téléphone ou la tablette posé à plat entre eux (en mode portrait). Chacun bascule ses interrupteurs sur sa moitié d'écran, puis Valider. Une erreur étourdit 2 secondes.`,
-  online:`Chacun sur son téléphone, ouvert sur ce site. L'hôte choisit les réglages et lance le combat. Un service gratuit (PeerJS) met les deux téléphones en contact ; certains réseaux Wi-Fi d'école ou d'entreprise le bloquent.`,
+  online:`Chacun sur son téléphone, ouvert sur ce site. L'hôte choisit les réglages et lance le combat. Les deux appareils se parlent via un relais gratuit en HTTPS, sans connexion directe entre eux : ça passe sur les réseaux d'école qui bloquent le pair-à-pair.`,
   solo:`Bascule les interrupteurs (clic, toucher, ou ${e8?'Q W E R + ':''}A S D F), puis Valider (Entrée). Si tu te trompes ou si le temps s'écoule, Alan Turing frappe.`}[m];
  const st=$('start');st.disabled=on&&!(net.role==='host'&&linked());
  st.textContent=!on?'Combattre ! (Entrée)':net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
@@ -530,43 +530,74 @@ function toMenu(notify){if(notify!==false&&S&&S.mode==='online')send({t:'menu'})
 function toggleSnd(){cfg.mute=!cfg.mute;save();paintMenu()}
 
 function setNst(h){$('nst').innerHTML=h}
-function netReset(){const c=net.conn,p=net.peer;Object.assign(net,{role:null,peer:null,conn:null,code:'',other:''});try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}}
-function loadPeer(){if(window.Peer)return Promise.resolve();
- const one=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.integrity=PEER_SRI;s.crossOrigin='anonymous';s.onload=res;s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)});
- return one(PEER_SRC[0]).catch(()=>one(PEER_SRC[1]))}
-const errMsg=e=>({'peer-unavailable':'Aucune partie avec ce code. Vérifie les 4 lettres.','browser-incompatible':'Ce navigateur ne permet pas le jeu en ligne.',network:'Impossible de joindre le serveur de mise en relation. Vérifie la connexion internet.','server-error':'Le serveur de mise en relation ne répond pas. Réessaie dans un moment.','socket-error':'Connexion au serveur perdue. Réessaie.'}[e&&e.type]||'Erreur de connexion. Réessaie.');
+function netReset(){const c=net.peer;Object.assign(net,{role:null,peer:null,conn:null,code:'',other:''});try{c&&c.end(true)}catch(e){}}
+function loadMqtt(){if(window.mqtt)return Promise.resolve();
+ const one=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)});
+ return one(MQTT_SRC[0]).catch(()=>one(MQTT_SRC[1]))}
 const fail=m=>{netReset();paintMenu();setNst(m)};
+const sidNew=()=>Math.random().toString(36).slice(2,10);
+async function connectRelay(code){
+ await loadMqtt();
+ const me=net.role,other=me==='host'?'guest':'host';
+ const base='bitclash-ec/'+code.toLowerCase()+'/';
+ let lastErr=null;
+ for(const url of BROKERS){
+  try{
+   const client=await new Promise((res,rej)=>{
+    const c=mqtt.connect(url,{clientId:'bitclash-'+sidNew(),clean:true,connectTimeout:8000,reconnectPeriod:0});
+    const to=setTimeout(()=>{try{c.end(true)}catch(e){}rej(new Error('timeout'))},9000);
+    c.once('connect',()=>{clearTimeout(to);res(c)});
+    c.once('error',e=>{clearTimeout(to);try{c.end(true)}catch(x){}rej(e)});
+   });
+   if(net.code!==code||net.role!==me){try{client.end(true)}catch(e){}return null}
+   net.peer=client;
+   let sid=me==='guest'?sidNew():'',lastSeen=Date.now(),helloTimer=null;
+   const conn={open:false,send:m=>{try{client.publish(base+'to-'+other,JSON.stringify({sid,d:m}),{qos:1})}catch(e){}}};
+   net.conn=conn;
+   client.subscribe(base+'to-'+me,{qos:1},err=>{
+    if(err||net.peer!==client)return;
+    if(me==='host'){setNst(`Ton code : <b class="c">${code}</b><br>Donne-le à ton adversaire et attends qu'il ou elle rejoigne.`)}
+    else{
+     const hello=()=>{if(net.peer===client&&!conn.open)conn.send({t:'hello',name:myName()})};
+     hello();helloTimer=setInterval(hello,3000);
+    }
+   });
+   const beat=setInterval(()=>{if(net.peer!==client){clearInterval(beat);return}
+    if(conn.open){conn.send({t:'ping'});if(Date.now()-lastSeen>20000)drop()}
+   },5000);
+   function drop(){if(net.peer!==client)return;const was=net.other;clearInterval(beat);if(helloTimer)clearInterval(helloTimer);
+    if(S&&S.mode==='online')toMenu(false);
+    if(me==='host'){conn.open=false;net.other='';setNst(`${was?`<b>${esc(was)}</b> a quitté la partie.`:'Connexion perdue.'} Ton code <b class="c">${code}</b> reste valable pour une nouvelle connexion.`);paintMenu()}
+    else{netReset();paintMenu();setNst('Connexion perdue avec ton adversaire.')}}
+   client.on('message',(topic,payload)=>{
+    if(net.peer!==client)return;
+    let w;try{w=JSON.parse(payload.toString())}catch(e){return}
+    if(!w||typeof w!=='object'||!w.d)return;
+    if(me==='host'&&w.d.t==='hello'&&!conn.open){sid=w.sid||sidNew()}
+    if(w.sid!==sid)return;
+    lastSeen=Date.now();
+    if(w.d.t==='ping')return;
+    if(w.d.t==='hello'&&me==='host'){const wasOpen=conn.open;conn.open=true;if(!wasOpen)onMsg(w.d);else conn.send({t:'welcome',name:myName()});return}
+    if(w.d.t==='welcome'&&me==='guest'){conn.open=true;if(helloTimer)clearInterval(helloTimer)}
+    try{onMsg(w.d)}catch(e){}
+   });
+   client.on('close',()=>{if(net.peer===client&&conn.open)drop()});
+   client.on('error',()=>{});
+   return client;
+  }catch(e){lastErr=e}
+ }
+ throw lastErr||new Error('relay');
+}
 async function host(){
- netReset();net.role='host';paintMenu();setNst('Création de la partie…');
- try{await loadPeer()}catch(e){fail('Impossible de charger le module en ligne. Vérifie la connexion internet.');return}
- if(net.role!=='host'||net.peer)return;
- const code=Array.from({length:4},()=>ALPH[Math.floor(Math.random()*ALPH.length)]).join('');
- const p=new Peer('bitclash-ec-'+code.toLowerCase(),{debug:0});Object.assign(net,{peer:p,code});
- p.on('open',()=>{if(net.peer===p&&!linked())setNst(`Ton code : <b class="c">${code}</b><br>Donne-le à ton adversaire et attends qu'il ou elle rejoigne.`)});
- p.on('connection',c=>{if(net.peer!==p)return;
-  if(linked()){c.on('open',()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>c.close(),500)});return}
-  bind(c)});
- p.on('error',e=>{if(net.peer!==p||linked())return;if(e.type==='unavailable-id'){host();return}if(e.type==='peer-unavailable')return;fail(errMsg(e))});
- p.on('disconnected',()=>{if(net.peer===p&&!p.destroyed)try{p.reconnect()}catch(x){}})}
+ netReset();net.role='host';const code=Array.from({length:4},()=>ALPH[Math.floor(Math.random()*ALPH.length)]).join('');
+ net.code=code;paintMenu();setNst('Création de la partie…');
+ try{await connectRelay(code)}catch(e){if(net.role==='host'&&net.code===code)fail('Impossible de joindre le relais en ligne. Vérifie la connexion internet, puis réessaie.')}}
 async function join(){
  const code=$('code').value.trim().toUpperCase();
  if(!/^[A-Z]{4}$/.test(code)){setNst('Entre le code de 4 lettres donné par ton adversaire.');return}
  netReset();net.role='guest';net.code=code;paintMenu();setNst('Connexion…');
- try{await loadPeer()}catch(e){fail('Impossible de charger le module en ligne. Vérifie la connexion internet.');return}
- if(net.role!=='guest'||net.peer)return;
- const p=new Peer({debug:0});net.peer=p;
- p.on('open',()=>{if(net.peer===p)bind(p.connect('bitclash-ec-'+code.toLowerCase(),{serialization:'json',reliable:true}))});
- p.on('error',e=>{if(net.peer!==p||linked())return;fail(errMsg(e))});
- setTimeout(()=>{if(net.peer===p&&!linked())fail('La connexion n’aboutit pas. Le réseau bloque peut-être le jeu en ligne : essaie en 4G ou sur un autre Wi-Fi.')},20000)}
-function bind(c){net.conn=c;
- c.on('open',()=>{if(net.conn===c&&net.role==='guest')c.send({t:'hello',name:myName()})});
- c.on('data',d=>{if(net.conn===c)try{onMsg(d)}catch(e){}});
- c.on('close',()=>{if(net.conn!==c)return;const was=net.other;net.conn=null;net.other='';
-  if(S&&S.mode==='online')toMenu(false);
-  if(net.role==='host')setNst(`${was?`<b>${esc(was)}</b> a quitté la partie.`:'Connexion perdue.'} Ton code <b class="c">${net.code}</b> reste valable pour une nouvelle connexion.`);
-  else{netReset();setNst('Connexion perdue avec ton adversaire.')}
-  paintMenu()});
- c.on('error',()=>{})}
+ try{await connectRelay(code)}catch(e){if(net.role==='guest'&&net.code===code)fail('Impossible de joindre le relais en ligne. Vérifie la connexion internet, puis réessaie.');return}
+ setTimeout(()=>{if(net.role==='guest'&&net.code===code&&!linked())fail('Aucune partie trouvée avec ce code. Vérifie les 4 lettres et que ton adversaire a bien créé la partie.')},20000)}
 function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
  switch(d.t){
   case 'hello':if(H){net.other=clean(d.name);send({t:'welcome',name:myName()});setNst(`<b>${esc(net.other)}</b> est connecté·e ! Choisis les réglages, puis lance le combat.`);paintMenu()}break;
