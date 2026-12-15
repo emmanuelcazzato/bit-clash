@@ -313,7 +313,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
 .bg-posthead span{display:block;color:#aeb9dd;font-size:11px}
 .bg-artwrap{position:relative;background:#040816;aspect-ratio:1/.82;overflow:hidden;cursor:pointer;touch-action:manipulation}
 #bgArt{position:absolute;inset:0;display:grid;place-content:center;font-family:ui-monospace,Menlo,monospace;font-weight:900;line-height:.92;letter-spacing:.07em;user-select:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-#bgArt .row{white-space:nowrap}#bgArt .on{color:#fff;text-shadow:0 0 8px #ff4f9a,0 0 18px #ff4f9a88}#bgArt .off{color:#26345f}
+#bgArt .bg-row{display:block;white-space:nowrap;margin:0;padding:0;text-align:center}#bgArt .on{color:#fff;text-shadow:0 0 8px #ff4f9a,0 0 18px #ff4f9a88}#bgArt .off{color:#26345f}
 #bgArt.zoom{transform:scale(1.7)}
 .bg-bigheart{position:absolute;inset:0;display:grid;place-items:center;font-size:104px;color:#fff;text-shadow:0 12px 45px #ff2e7d;opacity:0;pointer-events:none}
 .bg-bigheart.pop{animation:bgpop 1.15s cubic-bezier(.16,1.35,.3,1) both}
@@ -972,14 +972,14 @@ const BG_STEPS=[
  {title:"1 allumé, 0 éteint",text:"Ici, 1 veut dire pixel allumé et 0 pixel éteint. En vrai, la couleur de chaque pixel est aussi codée en binaire.",zoom:1},
  {title:"À toi : fabrique 13",text:"Touche les bits. Il faut 8 + 4 + 1. Quand tu obtiens 1101, retour au duel.",challenge:1,notice:{icon:"⚡",title:"Défi éclair",text:"13 en binaire, avant que Le Bug revienne."}}
 ];
-function bgDraw(){const a=$('bgArt'),w=$('bgArtWrap').clientWidth||340;a.style.fontSize=Math.max(10,Math.min(16,w/26))+'px';a.innerHTML=BG_ROWS.map(r=>'<div class="row">'+[...r].map(c=>`<span class="${c==='1'?'on':'off'}">${c}</span>`).join('')+'</div>').join('')}
+function bgDraw(){const a=$('bgArt'),wrap=$('bgArtWrap'),w=wrap.clientWidth||340,h=wrap.clientHeight||280;a.style.fontSize=Math.max(10,Math.min(20,w/16.5,h/13.8))+'px';a.innerHTML=BG_ROWS.map(r=>'<div class="bg-row">'+[...r].map(c=>`<span class="${c==='1'?'on':'off'}">${c}</span>`).join('')+'</div>').join('')}
 function bgPop(){const h=$('bgBigHeart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');bgLiked=true;const b=$('bgHeartBtn');b.textContent='♥';b.classList.add('bg-liked');$('bgLikeCount').textContent='1 102 J’aime';const w=$('bgArtWrap');for(let i=0;i<9;i++){const e=document.createElement('span');e.className='bg-float';e.textContent='♥';e.style.left=(18+Math.random()*64)+'%';e.style.bottom=(8+Math.random()*18)+'%';e.style.color=['#ff4f9a','#ffd166','#35e0ff','#fff'][i%4];e.style.animationDelay=(i*90)+'ms';w.appendChild(e);setTimeout(()=>e.remove(),2400)}}
 function bgNotice(n){const e=$('bgNotice');if(!n){e.classList.remove('show');return}$('bgNoticeIcon').textContent=n.icon;$('bgNoticeTitle').textContent=n.title;$('bgNoticeText').textContent=n.text;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
 function bgRender(){const s=BG_STEPS[bgStep];$('bgKicker').textContent=`Étape ${bgStep+1} sur ${BG_STEPS.length}`;$('bgTitle').textContent=s.title;$('bgText').textContent=s.text;[...$('bgProgress').children].forEach((e,i)=>e.classList.toggle('done',i<=bgStep));$('bgArt').classList.toggle('zoom',!!s.zoom);$('bgBits').classList.toggle('show',!!s.challenge);$('bgNext').textContent=bgStep===BG_STEPS.length-1?'Retour au duel ⚔':'Suivant';bgNotice(s.notice);if(s.heart)setTimeout(bgPop,350)}
-function bgClose(){ $('binargram').hidden=true;const d=bgDone;bgDone=null;if(d)d() }
+function bgClose(){if($('binargram').hidden)return;$('binargram').hidden=true;const d=bgDone;bgDone=null;if(d)d()}
 function showBinargram(done){bgDone=done||null;bgStep=0;bgLiked=false;$('bgHeartBtn').textContent='♡';$('bgHeartBtn').classList.remove('bg-liked');$('bgLikeCount').textContent='1 101 J’aime';document.querySelectorAll('.bg-bit').forEach(b=>{b.classList.remove('on');b.querySelector('strong').textContent='0'});$('bgProgress').innerHTML=BG_STEPS.map(()=>'<i></i>').join('');$('binargram').hidden=false;bgDraw();bgRender();$('bgNext').focus()}
 function again(){if(!S)return;
- if(S.mode!=='online'&&!again._bg){again._bg=1;showBinargram(()=>{again._bg=0;again()});return}
+ if(S.mode!=='online'&&!again._bg){again._bg=1;showBinargram(()=>{try{again()}finally{again._bg=0}});return}
  if(S.tour){cfg.lv=S.tour.lv;cfg.tsel=S.tour.won?null:S.tour.idx;start();return}
  if(S.mode==='online'){if(!linked()){toMenu(false);return}if(net.role==='guest'){send({t:'again'});$('again').textContent='Revanche demandée…';return}}
  start()}
@@ -1073,6 +1073,7 @@ function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
   case 'menu':if(S)toMenu(false);break}}
 
 addEventListener('keydown',e=>{
+ if(!$('binargram').hidden)return;
  if(e.code==='Escape'){e.preventDefault();toMenu();return}
  if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)start()}return}
  if(!S)return;
