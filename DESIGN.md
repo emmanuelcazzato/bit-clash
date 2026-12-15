@@ -102,36 +102,76 @@ Le décor ne bouge pas, sauf les impulsions, le halo d'horloge et l'entrée des 
 
 ## 6. Personnages
 
-### Les pionniers dessinés
+### Les pionniers et les boss dessinés
 
-Style des illustrations : bande dessinée contemporaine, contours d'encre épais, aplats et ombrages francs, couleurs saturées, visages très expressifs (bouche ouverte à l'attaque, grimace au coup reçu, yeux en spirale et étoiles au K.O.). Chaque pionnier est reconnaissable de loin à sa silhouette et à sa couleur dominante, même en projection.
+Style des illustrations : bande dessinée contemporaine, contours d'encre épais, aplats et ombrages francs, couleurs saturées, visages très expressifs (bouche ouverte à l'attaque, grimace au coup reçu, yeux en spirale et étoiles au K.O.). Chaque personnage est reconnaissable de loin à sa silhouette et à sa couleur dominante, même en projection.
 
-Chaque pionnier a **quatre poses**, dans cet ordre sur les planches d'origine : repos, attaque, touché, K.O. Le K.O. est une chute comique (assis, étourdi), jamais une humiliation.
+Chaque personnage a **quatre poses**, dans cet ordre sur les planches d'origine : repos, attaque, touché, K.O. Le K.O. est une chute comique (assis, étourdi, fondu, effondré en blocs), jamais une humiliation.
+
+Les trois boss sont des créatures originales, dessinées dans le même style :
+
+- **Le Bug** : papillon de nuit géant et poilu, ailes dorées gravées de pistes de circuit et rapiécées au ruban adhésif. Il charge avec un trombone doré.
+- **L'Overflow** : créature dorée et luisante, ceinture de quatre registres, couronne de pixels qui s'échappent de sa tête. Il crache un flot de pixels ; au K.O., il fond en flaque.
+- **Le Glitch** : silhouette noire en pixels corrompus magenta et cyan, contour blanc, un œil cyan. Il lance un cube de données ; au K.O., il s'effondre en tas de blocs.
 
 ### Fichiers
 
-- Une image par pose, PNG à fond transparent, dans `sprites/`, nommée `<pionnier>-<pose>.png` : `ada-repos.png`, `ada-attaque.png`, `ada-touche.png`, `ada-ko.png`. Identifiants : `ada`, `turing`, `hopper`, `shannon`, `hamilton`, `vonneumann`.
-- Échelle commune : le corps au repos mesure 480 px de haut pour tous. Les poses d'attaque sont plus larges (jusqu'à 544 px) parce que l'objet lancé dépasse.
-- Poids : 17 à 48 Ko par fichier (palette de 200 couleurs), environ 770 Ko pour les 24 fichiers. Un duel ne charge que les huit poses de ses deux combattants (environ 250 Ko), préchargées au lancement pour que les poses changent sans clignoter.
+- Une image par pose, PNG à fond transparent, dans `sprites/`, nommée `<personnage>-<pose>.png` : `ada-repos.png`, `ada-attaque.png`, `ada-touche.png`, `ada-ko.png`. Identifiants : `ada`, `turing`, `hopper`, `shannon`, `hamilton`, `vonneumann`, `bug`, `overflow`, `glitch`.
+- Échelle commune : le corps d'un pionnier au repos mesure 480 px de haut. Les boss sont un peu plus grands : Le Bug 500 px (ailes comprises), Le Glitch 520 px, l'Overflow 600 px (couronne de pixels comprise). Les poses d'attaque sont plus larges parce que l'objet lancé dépasse (jusqu'à 809 px pour le flot de pixels de l'Overflow).
+- Poids : 14 à 70 Ko par fichier (palette de 200 couleurs), environ 1,3 Mo pour les 36 fichiers. Un combat ne charge que les huit poses de ses deux combattants (250 à 350 Ko), préchargées au lancement pour que les poses changent sans clignoter.
 - Le manifeste `sprites/poses.js` donne pour chaque pose la taille et le point d'ancrage (`ax` = milieu du corps, `ay` = pieds). Le jeu place l'image dans le repère de Gramm'Clash, boîte 260 × 280 avec le sol à y = 262, tournée vers la droite. Les poses se remplacent donc l'une par l'autre sans que le personnage saute.
 - Le combattant de droite est montré en miroir. Les dessins ne contiennent aucun texte, rien ne devient illisible.
-- Découpe : couleur du fond relevée sur les bords, suppression du fond par zones connectées (y compris les trous fermés entre bras et corps), bord adouci et décontaminé, puis séparation des quatre poses ; les petits morceaux (cartes, feuilles, étoiles, éclairs) sont rattachés à la pose la plus proche.
+- Découpe : couleur du fond relevée sur les bords, suppression du fond par zones connectées (y compris les trous fermés entre bras et corps), bord adouci et décontaminé, puis séparation des quatre poses ; les petits morceaux (cartes, feuilles, étoiles, éclairs, pixels) sont rattachés à la bonne pose. Pour l'Overflow, dont les halos lumineux relient les poses entre elles, la séparation se fait par des coupes verticales, puis chaque halo rejoint la pose la plus proche.
 
 ### Roster
 
-| Pionnier | Dates | Compétence | Dans le dessin | Coup spécial (combo ×5) | Signature | Rôle |
+| Personnage | Dates | Compétence | Dans le dessin | Coup spécial (combo ×5) | Signature | Rôle |
 |---|---|---|---|---|---|---|
-| Ada Lovelace | 1815–1852 | Décimal → binaire | robe rouge brodée d'or, éventail de cartes perforées | pluie de cartes perforées | `#ff5d6c` | combattante, joueur 1 |
-| Alan Turing | 1912–1954 | Binaire → décimal | costume de tweed, bobine de ruban | ruban infini | `#f4e3b5` | combattant, joueur 2 et adversaire en solo |
-| Grace Hopper | 1906–1992 | Hexadécimal | uniforme de la marine, bocal avec le papillon de nuit du Mark II (1947), cartes | à concevoir, étape 3 | `#8fb8ff` | combattante, étape 3 |
-| Claude Shannon | 1916–2001 | Portes logiques | panneau de relais, éclairs | à concevoir, étape 3 | `#ffe066` | combattant, étape 3 |
-| Margaret Hamilton | née en 1936 | Addition et débordement | robe turquoise, pile des listings d'Apollo | à concevoir, étape 3 | `#2ec4c4` | combattante, étape 3 |
-| John von Neumann | 1903–1957 | Tout le programme | plan d'architecture, processeur et cubes de mémoire | à concevoir, étape 3 | `#5fd0ff` | boss du niveau Difficile, étape 3 |
-| Le Bug | — | Mélange | papillon de nuit géant | — | — | mini-boss, étape 3 |
-| L'Overflow | — | Débordement | — | — | — | boss final, étape 3 |
-| Boss secret | — | débloqué après l'Overflow | personnage entièrement original | — | — | étape 3 |
+| Ada Lovelace | 1815–1852 | Décimal → binaire | robe rouge brodée d'or, éventail de cartes perforées | pluie de cartes perforées | `#ff5d6c` | combattante |
+| Alan Turing | 1912–1954 | Binaire → décimal | costume de tweed, bobine de ruban | ruban infini | `#f4e3b5` | combattant, adversaire en solo |
+| Grace Hopper | 1906–1992 | Hexadécimal | uniforme de la marine, bocal avec le papillon de nuit du Mark II (1947), cartes | compilation éclair (pluie de chiffres hexadécimaux) | `#8fb8ff` | combattante |
+| Le Bug | — | Mélange : décimal, binaire, hexadécimal | papillon de nuit géant, trombone | — | `#d9a441` | mini-boss du tournoi |
+| Claude Shannon | 1916–2001 | Portes logiques (ET, OU, OU exclusif, NON) | panneau de relais, éclairs | court-circuit (éclairs) | `#ffe066` | combattant |
+| Margaret Hamilton | née en 1936 | Addition binaire | robe turquoise, pile des listings d'Apollo | pile de listings (pluie de feuilles) | `#2ec4c4` | combattante |
+| John von Neumann | 1903–1957 | Programme sur un registre | plan d'architecture, processeur et cubes de mémoire | mémoire partagée (pluie de cubes) | `#5fd0ff` | boss du niveau Difficile, et combattant au choix |
+| L'Overflow | — | Débordement | créature dorée, ceinture de registres | — | `#ffd23f` | boss final |
+| Le Glitch | — | Bit de parité | pixels corrompus, cube de données | — | `#c43cff` | boss secret |
 
-Les boss non humains (Le Bug, l'Overflow, le boss secret) sont des créatures originales. Ils ne reprennent ni le nom, ni l'apparence, ni les répliques d'un personnage de film, de série ou de jeu vidéo existant.
+Les six pionniers peuvent être choisis par les joueurs, dans tous les modes. Deux joueurs ne prennent jamais le même pionnier : en duel, choisir celui de l'autre échange les deux ; au tournoi, si l'adversaire est ton propre pionnier, tu combats avec Ada (ou Turing contre Ada). Les boss ne se choisissent pas.
+
+Les boss (Le Bug, l'Overflow, Le Glitch) ne reprennent ni le nom, ni l'apparence, ni les répliques d'un personnage de film, de série ou de jeu vidéo existant.
+
+### Tournoi et échelle des boss
+
+Mode « Tournoi · solo ». L'échelle se lit de gauche à droite, avec un portrait par combat :
+
+| Niveau | Ordre |
+|---|---|
+| Normal | Ada Lovelace, Alan Turing, Grace Hopper, **Le Bug** (mini-boss), Claude Shannon, Margaret Hamilton, **L'Overflow** (boss final), **Le Glitch** (boss secret) |
+| Difficile | idem, avec **John von Neumann** (boss du niveau Difficile) avant l'Overflow ; portes et additions sur 8 bits, temps réduit de 15 % |
+
+- Portraits : battu (✓), prochain (cadre doré), à venir (silhouette noire). Le boss secret reste « ??? » tant qu'il est verrouillé. On peut rejouer n'importe quel combat déjà ouvert en touchant son portrait.
+- Carte d'annonce du combat choisi : portrait, rôle, compétence, réplique d'entrée avec sa mention, carte d'histoire.
+- Entrée des boss : écran noir, un projecteur, le boss au repos, son rôle, son nom en Cinzel, sa réplique d'entrée, son motif musical (2,5 s).
+- Les boss frappent plus fort (25 au lieu de 20) et encaissent moins (Le Bug 80 %, Le Glitch et von Neumann 70 %, l'Overflow 60 % des dégâts).
+- L'Overflow commence sur 4 bits ; à mi-vie, il passe en 8 bits (bannière « L'Overflow passe en 8 bits ! »).
+- Le Bug se pose sur un interrupteur : le poids de cette colonne est remplacé par « ? ».
+- Le Glitch fait trembler la carte question une fois toutes les 2,7 s (moins de 3 fois par seconde).
+- Boss secret : il se débloque en battant l'Overflow avec au moins la moitié de sa vie.
+- Entre deux combats : bilan, échelle, puis la carte du prochain adversaire avec le conseil de son coach (ou, pour Margaret Hamilton, sa carte d'histoire seule). Après une défaite, le conseil vient de l'adversaire qui a gagné.
+- Progression gardée sur l'appareil seulement (clé `bitclash`), séparément pour chaque niveau. « Recommencer le tournoi » efface le niveau affiché, après une seconde confirmation.
+
+| Combat | Questions |
+|---|---|
+| Ada Lovelace | décimal → binaire (interrupteurs) |
+| Alan Turing | binaire → décimal (4 réponses) |
+| Grace Hopper | hexadécimal → binaire (interrupteurs) ou binaire → hexadécimal (4 réponses) |
+| Le Bug | mélange des trois |
+| Claude Shannon | A ET B, A OU B, A OU exclusif B, NON A, bit par bit (interrupteurs) |
+| Margaret Hamilton | addition binaire sans débordement (interrupteurs) |
+| John von Neumann | petit programme sur un registre de 8 bits : ajoute, soustrais, décale à gauche, décale à droite (interrupteurs) |
+| L'Overflow | « ça tient ou ça déborde ? » (2 réponses) ; « que garde le registre ? » (interrupteurs) |
+| Le Glitch | parité paire : bit de parité à ajouter (2 réponses) ; message corrompu parmi quatre (4 réponses) |
 
 ## 7. Animation et retour
 
@@ -143,7 +183,7 @@ Règle d'or (identique à Gramm'Clash) : **une conséquence visible en moins de 
 | Mauvaise réponse | secousse d'écran 150 ms → trébuchement → l'option choisie fait un court-circuit (✗) → la bonne pulse (✓) → réplique de l'adversaire → la question s'envole vers « À revoir » | 0 → 1 000 ms |
 | Combo ×2, ×3 | traînée lumineuse derrière l'attaquant, note qui monte d'un demi-ton | — |
 | Combo ×5 | coup spécial du combattant, plein écran, 900 ms | — |
-| Boss | noir, un projecteur, nom en Cinzel 96 px, réplique d'entrée, motif musical propre | 2 500 ms |
+| Boss | noir, un projecteur, le boss au repos, rôle, nom en Cinzel 96 px, réplique d'entrée, motif musical propre | 2 500 ms |
 | K.O. | chute comique, pluie de bits, puis bilan « À revoir » | 1 800 ms |
 
 Interrupteurs : chaque bit est un interrupteur à bascule. Le levier bascule en 120 ms et la LED au-dessus s'allume (pleine et dorée, avec halo) ou s'éteint (vide). La retenue se voit : quand on additionne ou qu'on compte, une étincelle « +1 » saute de colonne en colonne vers la gauche, une colonne toutes les 150 ms.
@@ -163,7 +203,10 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 - Le ton est piquant et mordant, mais scolaire : **on se moque de l'erreur, jamais de l'élève**.
 - Les pionniers sont des personnes réelles. Tout ce qu'on leur fait dire est inventé et signalé comme tel : « réplique inventée, dans l'esprit de … ». Aucune phrase n'est présentée comme une citation réelle.
 - Entre les combats, un coach donne un conseil sous la forme « Le coach Turing te souffle : … », toujours suivi de la mention « réplique inventée, dans l'esprit de ». Aucune réplique n'est présentée comme une citation réelle.
-- Pour une personne vivante (Margaret Hamilton), pas de réplique inventée : ses bulles en combat sont des annonces neutres du jeu (« Retenue oubliée ! »), et sa carte de coach donne un fait vérifiable sur son travail.
+- Pour une personne vivante (Margaret Hamilton), pas de réplique inventée : ses bulles en combat sont des annonces neutres du jeu, dans une bulle sombre bordée de vert-de-gris marquée « Annonce du jeu » et sans guillemets ; entre les combats, elle n'a pas de conseil de coach, seulement sa carte d'histoire.
+- Les répliques des boss sont signalées « Réplique du jeu ».
+- Banque de répliques : entrée, il marque, il encaisse, K.O., coach, pour les neuf personnages (fichier de l'enseignant). En solo et au tournoi, l'adversaire chambre quand il frappe (après une erreur) et salue la bonne réponse quand il encaisse ; le pionnier du joueur parle à l'entrée et au K.O.
+- Répliques d'erreurs reconnues : retenue oubliée (l'élève a fait l'addition sans retenue), débordement, zéro de tête perdu (le nombre est décalé vers la gauche). Elles remplacent alors la réplique habituelle.
 - Chaque carte d'histoire tient en deux lignes et donne un fait exact et daté.
 
 ## 10. Pédagogie visible
@@ -178,4 +221,4 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 
 ## 11. Ce qui ne change pas
 
-La refonte conserve tout ce qui existe : les modes (Duel 1 clavier, Même écran tactile, En ligne 2 téléphones, Solo), les tailles (4 et 8 bits), les questions (décimal → binaire, binaire → décimal, mélange), l'aide (poids affichés ou cachés), les noms des joueurs, les touches du clavier et la clé de sauvegarde `bitclash`.
+La refonte conserve tout ce qui existe : les modes (Duel 1 clavier, Même écran tactile, En ligne 2 appareils par relais, Solo), les tailles (4 et 8 bits), les questions (décimal → binaire, binaire → décimal, mélange), l'aide (poids affichés ou cachés), les noms des joueurs, les touches du clavier, les personnages vivants (animations continues, bulles de répliques) et la clé de sauvegarde `bitclash`. L'étape 3 ajoute le mode Tournoi et le choix des pionniers sans rien retirer.

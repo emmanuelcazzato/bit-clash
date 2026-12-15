@@ -203,6 +203,64 @@ th{color:var(--or)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btns button{flex:1 1 200px;margin:0}
 .ghost{min-height:56px;border-radius:14px;border:2px solid var(--or);background:none;color:var(--or);font:900 18px Cinzel,Georgia,serif;text-transform:uppercase}
+/* ----- étape 3 : choix des pionniers, tournoi, boss */
+.picks{display:grid;gap:6px}
+.picks small{font-weight:700;color:var(--pl2)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{display:grid;justify-items:center;gap:2px;width:74px;padding:4px 2px 6px;border-radius:14px;border:2px solid var(--pierre);background:var(--nuit);font-weight:700;font-size:12px;line-height:1.1}
+.pick img,.step img{width:66px;height:54px;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.pick button.on{border-color:var(--or);background:#2c2660;box-shadow:0 0 0 2px var(--or)}
+.row.wide{grid-template-columns:1fr;gap:4px}
+.ladder{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}
+.step{flex:0 0 auto;position:relative;display:grid;justify-items:center;gap:1px;width:72px;padding:6px 2px;border-radius:14px;border:2px solid var(--pierre);background:var(--nuit);font-weight:700;font-size:12px;line-height:1.15;text-align:center}
+.step.boss{border-color:var(--orb)}
+.step em{font-style:normal;font-size:11px;color:var(--pl2)}
+.step.done::after{content:'✓';position:absolute;top:1px;right:6px;font-size:16px;color:var(--vdg)}
+.step.lock{opacity:.6;cursor:default}
+.step.lock img,.tp.lock img{filter:brightness(0) drop-shadow(0 0 1.5px var(--pl2))}
+.step.sel{border-color:var(--or);background:#2c2660;box-shadow:0 0 0 2px var(--or)}
+.ladder.mini .step{width:64px;font-size:11px;padding:4px 2px}
+.ladder.mini .step img{width:50px;height:40px}
+.teaser{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:8px 0;padding:12px;border:2px solid var(--pierre);border-radius:22px;background:var(--nuit)}
+.tp{width:110px;height:124px;display:grid;place-items:end center}
+.tp img{max-width:110px;max-height:124px;object-fit:contain}
+.teaser h3{margin:0;font:900 22px/1.1 Cinzel,Georgia,serif;color:var(--or);text-transform:uppercase}
+.teaser .role{margin:0;font-size:13px;font-weight:700;color:var(--pl2)}
+.say{margin:8px 0 0;padding:8px 12px;border-radius:14px;background:var(--lune);color:var(--encre);border:3px solid var(--encre);font-weight:700}
+.say.sys{background:var(--carteD);color:var(--lune);border-color:var(--vdg)}
+.tagl{margin:4px 0 0;font-size:12px;color:var(--pl2)}
+.fact{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--or);border-radius:0 10px 10px 0;background:rgba(13,12,36,.6);font-size:14px}
+.fact b{color:var(--or)}
+.note{margin:8px 0 0;font-weight:700;color:var(--or)}
+.reset{margin-top:4px;min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--pierre);background:none;color:var(--pl2);font-weight:700;font-size:13px}
+#tourEnd h3{margin:16px 0 4px;font:900 17px Cinzel,Georgia,serif;color:var(--or);text-transform:uppercase}
+@media(max-width:600px){.teaser{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.bubble.sys{background:var(--carteD);color:var(--lune);border-color:var(--vdg)}
+.bubble.sys::before{content:"Annonce du jeu";display:block;font-size:11px;color:var(--vdg);text-transform:uppercase;letter-spacing:.06em}
+.bubble.sys::after{background:var(--carteD);border-color:var(--vdg)}
+.stk{display:inline-grid;grid-template-columns:auto auto;column-gap:.3em;align-items:baseline;font-size:.6em;line-height:1.05;text-align:right}
+.stk .op{font-size:.55em;color:var(--or);text-align:right}
+.stk .ln{grid-column:1/3;height:0;border-top:4px solid var(--lune);margin:.1em 0 .05em}
+.qv.small{font-size:clamp(18px,2.4vw,30px);line-height:1.35;white-space:normal;letter-spacing:0;display:inline-block;text-align:left}
+.qv .op{color:var(--or)}
+.qv .hx sub{font-size:.36em;color:var(--pl2);margin-left:.15em}
+.bit .w.moth{padding:0 6px;border-radius:8px;background:#b8803a;color:var(--encre)}
+.opt.txt{font-size:clamp(15px,1.7vw,21px);padding:12px 4px}
+#bossI{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:6px;padding:16px;text-align:center;pointer-events:none;background:radial-gradient(ellipse 36% 58% at 50% 46%,rgba(242,193,78,.3),rgba(13,12,36,.97) 72%);animation:bin .3s ease-out}
+@keyframes bin{from{opacity:0}}
+#bossI .bimg{position:relative;width:min(300px,50vw);aspect-ratio:260/280;animation:bimg .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes bimg{from{transform:translateY(40px) scale(.8);opacity:0}}
+#bossI p{margin:0}
+#bossI .brole{font-weight:700;font-size:15px;color:var(--pl2);text-transform:uppercase;letter-spacing:.12em}
+#bossI .bnm{font:900 clamp(40px,9vw,96px)/1 Cinzel,Georgia,serif;color:var(--or);text-transform:uppercase;-webkit-text-stroke:3px var(--encre);text-shadow:0 6px 0 var(--encre)}
+#bossI .bline{max-width:min(560px,90vw);font-weight:700;font-size:clamp(16px,2vw,22px)}
+.stage.glitchy .q{animation:gli 2.7s steps(1) infinite}
+@keyframes gli{0%,91%,100%{translate:0;filter:none}92%{translate:-5px 0;filter:drop-shadow(4px 0 0 #c43cff) drop-shadow(-4px 0 0 #2ee6ff)}95%{translate:4px 1px}}
+.hexf,.pagef,.cubef{position:absolute;top:-70px;animation:rain 1.8s ease-in forwards}
+.hexf{font:700 42px 'Atkinson Hyperlegible',sans-serif;color:var(--sigc,var(--or));text-shadow:0 3px 0 var(--encre),0 0 12px currentColor}
+.pagef{width:46px;height:60px;border:3px solid var(--encre);border-radius:3px;background:repeating-linear-gradient(#f4eed8 0 8px,#8f8ab4 8px 10px)}
+.cubef{width:34px;height:34px;border:3px solid var(--encre);border-radius:6px;background:radial-gradient(#e6fbff,#5fd0ff 60%,#1b6f99);box-shadow:0 0 16px #5fd0ff}
+.tape.bolt{height:12px;border:0;border-radius:6px;background:linear-gradient(90deg,transparent,#fff6b0 20%,#ffe066 50%,#fff6b0 80%,transparent);box-shadow:0 0 18px #ffe066}
 html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
 @media(max-width:600px){.row{grid-template-columns:1fr}.nm{font-size:14px}.clock{width:56px;height:56px;font-size:22px}.tools{flex-direction:row;flex-wrap:wrap;justify-content:center}.q{padding:10px 14px}.ch{display:none}}
 @media(orientation:portrait) and (max-width:820px){
@@ -260,19 +318,27 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
   </footer>
   <div id="ban"></div>
   <div id="fxl"></div>
+  <div id="bossI" hidden></div>
   <div class="ov" id="menu">
     <div class="card">
       <h1>Bit Clash</h1>
       <p class="sub">Un duel la nuit, à l'intérieur d'un ordinateur. Chaque coup porté est une conversion binaire juste ; chaque erreur part dans la liste « À revoir ».</p>
-      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="duel">Duel · 1 clavier</button><button data-v="tap">Même écran · tactile</button><button data-v="online">En ligne · 2 appareils</button><button data-v="solo">Solo · contre l'ordi</button></div></div>
+      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="duel">Duel · 1 clavier</button><button data-v="tap">Même écran · tactile</button><button data-v="online">En ligne · 2 appareils</button><button data-v="solo">Solo · contre l'ordi</button><button data-v="tour">Tournoi · solo</button></div></div>
       <div id="netBox" hidden>
         <div class="row"><span>Ton nom</span><div class="names"><input id="inMe" maxlength="14" placeholder="Ton prénom" aria-label="Ton nom"></div></div>
         <div class="row"><span>Partie</span><div class="seg"><button id="hostBtn">Créer une partie</button><input id="code" maxlength="4" placeholder="Code" aria-label="Code de la partie" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinBtn">Rejoindre</button><button id="quitBtn" hidden>Se déconnecter</button></div></div>
         <p class="nst" id="nst" aria-live="polite"></p>
       </div>
+      <div id="tourBox" hidden>
+        <div class="row"><span>Niveau</span><div class="seg" data-k="lv"><button data-v="n">Normal</button><button data-v="d">Difficile · avec von Neumann</button></div></div>
+        <div class="row wide"><span>Échelle</span><div class="ladder" id="ladder"></div></div>
+        <div id="teaser"></div>
+        <button class="reset" id="tourReset">Recommencer le tournoi</button>
+      </div>
       <div class="row" id="rowBits"><span>Taille</span><div class="seg" data-k="bits"><button data-v="4">4 bits (0 à 15)</button><button data-v="8">8 bits (0 à 255)</button></div></div>
       <div class="row" id="rowQ"><span>Questions</span><div class="seg" data-k="q"><button data-v="d2b">Décimal → binaire</button><button data-v="b2d">Binaire → décimal</button><button data-v="mix">Mélange</button></div></div>
       <div class="row" id="rowW"><span>Aide</span><div class="seg" data-k="w"><button data-v="1">Poids affichés</button><button data-v="0">Poids cachés</button></div></div>
+      <div class="row" id="rowPick"><span id="pickLbl">Pionniers</span><div class="picks" id="picks"></div></div>
       <div class="row" id="namesRow"><span>Noms</span><div class="names"><input id="in0" maxlength="14" aria-label="Nom du joueur 1"><input id="in1" maxlength="14" aria-label="Nom du joueur 2"></div></div>
       <div class="row"><span>Confort</span><div class="comfort"><button class="tb" id="sndM">Son : oui</button><button class="tb" id="vibM">Vibration : oui</button><button class="tb" id="rmM">Animations : complètes</button></div></div>
       <p class="help" id="help"></p>
@@ -280,7 +346,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
     </div>
   </div>
   <div class="ov" id="end" hidden>
-    <div class="card"><h2 id="et"></h2><div id="es"></div><div class="rv" id="rvl"></div>
+    <div class="card"><h2 id="et"></h2><div id="tourEnd"></div><div id="es"></div><div class="rv" id="rvl"></div>
       <div class="btns"><button class="big" id="again">Revanche (R)</button><button class="ghost" id="back">Menu (Échap)</button></div>
     </div>
   </div>
@@ -294,9 +360,35 @@ const K={4:[['KeyA','KeyS','KeyD','KeyF'],['KeyH','KeyJ','KeyK','KeyL']],8:[['Ke
 const OP=[['KeyA','KeyS','KeyD','KeyF'],['KeyH','KeyJ','KeyK','KeyL']];
 const OK=[['Space'],['Enter','NumpadEnter']];
 const LIM={d2b:{4:[20,12],8:[35,25]},b2d:{4:[15,8],8:[25,15]}};
-// Combattants : les pionniers dessinés (DESIGN.md §6) ; Ada Lovelace contre Alan Turing jusqu'à l'étape 3
-const CH=[{id:'ada',nm:'Ada Lovelace',sig:'#ff5d6c',sp:['Pluie de cartes perforées','cards']},
- {id:'turing',nm:'Alan Turing',sig:'#f4e3b5',sp:['Ruban infini','tape']}];
+// Personnages (DESIGN.md §6) : six pionniers dessinés et trois boss originaux
+const CHARS={
+ ada:{nm:'Ada Lovelace',sh:'Ada',fem:1,sig:'#ff5d6c',sp:['Pluie de cartes perforées','cards'],comp:'Décimal → binaire',role:'Combattante'},
+ turing:{nm:'Alan Turing',sh:'Turing',sig:'#f4e3b5',sp:['Ruban infini','tape'],comp:'Binaire → décimal',role:'Combattant'},
+ hopper:{nm:'Grace Hopper',sh:'Hopper',fem:1,sig:'#8fb8ff',sp:['Compilation éclair','hex'],comp:'Hexadécimal',role:'Combattante'},
+ bug:{nm:'Le Bug',sh:'Le Bug',fic:1,boss:1,sig:'#d9a441',comp:'Mélange : décimal, binaire, hexadécimal',role:'Mini-boss'},
+ shannon:{nm:'Claude Shannon',sh:'Shannon',sig:'#ffe066',sp:['Court-circuit','bolt'],comp:'Portes logiques',role:'Combattant'},
+ hamilton:{nm:'Margaret Hamilton',sh:'Hamilton',fem:1,live:1,sig:'#2ec4c4',sp:['Pile de listings','pages'],comp:'Addition binaire',role:'Combattante'},
+ vonneumann:{nm:'John von Neumann',sh:'von Neumann',boss:1,sig:'#5fd0ff',sp:['Mémoire partagée','cubes'],comp:'Programme sur un registre',role:'Boss du niveau Difficile'},
+ overflow:{nm:"L'Overflow",sh:"L'Overflow",fic:1,boss:1,sig:'#ffd23f',comp:'Débordement',role:'Boss final'},
+ glitch:{nm:'Le Glitch',sh:'Le Glitch',fic:1,boss:1,sig:'#c43cff',comp:'Bit de parité',role:'Boss secret'}};
+for(const k in CHARS)CHARS[k].id=k;
+const PIONEERS=['ada','turing','hopper','shannon','hamilton','vonneumann'];
+const alt=id=>id==='ada'?'turing':'ada';
+let CH=[CHARS.ada,CHARS.turing];
+// Cartes d'histoire : un fait exact et daté (DESIGN.md §9)
+const FACT={
+ ada:"1843 : Ada Lovelace publie ses notes sur la machine analytique de Babbage. La note G décrit un programme qui calcule les nombres de Bernoulli.",
+ turing:"1936 : Alan Turing décrit une machine abstraite qui lit et écrit des symboles sur un ruban, case après case : la machine de Turing.",
+ hopper:"1952 : Grace Hopper met au point A-0, l'un des premiers compilateurs, qui traduit des instructions en code pour la machine.",
+ bug:"9 septembre 1947 : l'équipe du Harvard Mark II trouve un papillon de nuit coincé dans un relais et le scotche dans son journal de bord.",
+ shannon:"1937 : dans son mémoire de master, Claude Shannon montre que des circuits de relais peuvent calculer l'algèbre de Boole (ET, OU, NON).",
+ hamilton:"1969 : pendant l'alunissage d'Apollo 11, le logiciel de bord, développé par l'équipe de Margaret Hamilton, gère les alarmes 1201 et 1202, et la mission se poursuit.",
+ vonneumann:"1945 : dans un rapport sur l'EDVAC, John von Neumann décrit un ordinateur où programme et données partagent la même mémoire.",
+ overflow:"4 juin 1996 : la fusée Ariane 5 est détruite 37 secondes après son décollage, à cause d'une valeur trop grande pour un entier de 16 bits : un débordement.",
+ glitch:"1950 : Richard Hamming publie des codes qui détectent et corrigent les erreurs de transmission. Le bit de parité en est la forme la plus simple."};
+// Échelle du tournoi : von Neumann n'apparaît qu'en Difficile, le Glitch est secret
+const LADDER={n:['ada','turing','hopper','bug','shannon','hamilton','overflow','glitch'],d:['ada','turing','hopper','bug','shannon','hamilton','vonneumann','overflow','glitch']};
+const TF={bug:.8,vonneumann:.7,overflow:.6,glitch:.7};
 const MQTT_SRC=['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
 const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ',NST0='Un joueur crée la partie et donne son code de 4 lettres, l’autre le tape puis touche « Rejoindre ».';
@@ -308,16 +400,18 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const bin=(v,n)=>{const s=v.toString(2).padStart(n,'0');return n===8?s.slice(0,4)+' '+s.slice(4):s};
 const bits8=v=>(v>>>0).toString(2).padStart(8,'0').slice(-8);
 const parts=(v,n)=>{const p=[];for(let k=n-1;k>=0;k--)if(v&(1<<k))p.push(1<<k);return p};
-const cfg={mode:'duel',bits:'4',q:'d2b',w:'1',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false};
+const cfg={mode:'duel',bits:'4',q:'d2b',w:'1',n0:'Joueur 1',n1:'Joueur 2',me:'',mute:false,lv:'n',c0:'ada',c1:'turing',tsel:null};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('bitclash')||'{}'))}catch(e){}
-if(!['duel','tap','online','solo'].includes(cfg.mode))cfg.mode='duel';
+if(!['duel','tap','online','solo','tour'].includes(cfg.mode))cfg.mode='duel';
+if(!LADDER[cfg.lv])cfg.lv='n';
+if(!PIONEERS.includes(cfg.c0))cfg.c0='ada';if(!PIONEERS.includes(cfg.c1)||cfg.c1===cfg.c0)cfg.c1=alt(cfg.c0);
 if(typeof cfg.rm!=='boolean')cfg.rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(typeof cfg.vib!=='boolean')cfg.vib=true;
 const save=()=>{try{localStorage.setItem('bitclash',JSON.stringify(cfg))}catch(e){}};
 const applyRM=()=>document.documentElement.classList.toggle('rm',cfg.rm);applyRM();
 const RM=()=>cfg.rm===true;
 const vib=p=>{try{if(cfg.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 let S=null,timer=null,ac=null;
-const net={role:null,peer:null,conn:null,code:'',other:''};
+const net={role:null,peer:null,conn:null,code:'',other:'',oc:''};
 const later=(f,ms)=>{const s=S;setTimeout(()=>{if(S&&S===s)f()},ms)};
 const linked=()=>!!(net.conn&&net.conn.open);
 const send=m=>{try{if(linked())net.conn.send(m)}catch(e){}};
@@ -334,7 +428,8 @@ addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',w
 function snd(f,d,type='square',g=.08,to=0){if(cfg.mute||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const SFX={flip:()=>snd(1500,.035,'square',.03),carry:k=>snd(660*2**(k*3/12),.08,'triangle',.07),hit:()=>{snd(240,.25,'sawtooth',.12,60);snd(1300,.08,'square',.05)},
  bad:()=>{snd(150,.3,'square',.08,70);snd(3000,.05,'sawtooth',.03)},ko:()=>snd(420,.9,'sawtooth',.15,40),go:()=>{snd(523,.1);setTimeout(()=>snd(784,.16),110)},
- combo:c=>snd(440*2**(Math.min(c,12)/12),.12,'triangle',.08),special:()=>[523,659,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.12,'square',.06),j*70))};
+ combo:c=>snd(440*2**(Math.min(c,12)/12),.12,'triangle',.08),
+ boss:id=>({bug:[330,311,330,262],vonneumann:[262,330,392,523,392],overflow:[196,233,277,330,392,466],glitch:[880,440,932,466,988]}[id]||[392,523]).forEach((f,j)=>setTimeout(()=>snd(f,.16,id==='glitch'?'sawtooth':'square',.07),j*140)),special:()=>[523,659,784,1047].forEach((f,j)=>setTimeout(()=>snd(f,.12,'square',.06),j*70))};
 
 $('city').innerHTML=BCART.arena({motion:!RM()});
 const REG0=['01000010','01000011'];
@@ -349,21 +444,52 @@ function opts(v,n){const max=2**n-1,s=new Set([v]);
 
 function paintMenu(){
  document.querySelectorAll('.seg[data-k]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(cfg[s.dataset.k])===b.dataset.v)));
- const m=cfg.mode,e8=cfg.bits==='8',on=m==='online',gu=on&&net.role==='guest';
- $('namesRow').hidden=!(m==='duel'||m==='tap');$('netBox').hidden=!on;
+ const m=cfg.mode,e8=cfg.bits==='8',on=m==='online',gu=on&&net.role==='guest',tr=m==='tour',duo=m==='duel'||m==='tap';
+ $('namesRow').hidden=!duo;$('netBox').hidden=!on;$('tourBox').hidden=!tr;
  for(const r of ['rowBits','rowQ','rowW'])$(r).hidden=gu;
+ if(tr)$('rowQ').hidden=true;
+ $('pickLbl').textContent=duo?'Pionniers':'Ton pionnier';
+ $('picks').innerHTML=(duo?[0,1]:[0]).map(p=>`${duo?`<small>${esc(p?cfg.n1:cfg.n0)}</small>`:''}<div class="pick" data-p="${p}">`+PIONEERS.map(id=>`<button data-c="${id}" class="${cfg['c'+p]===id?'on':''}" aria-pressed="${cfg['c'+p]===id}" title="${esc(CHARS[id].nm)}"><img src="sprites/${id}-repos.png" alt=""><span>${esc(CHARS[id].sh)}</span></button>`).join('')+'</div>').join('');
+ if(tr)paintTour();
  $('in0').value=cfg.n0;$('in1').value=cfg.n1;$('inMe').value=cfg.me;
  $('hostBtn').hidden=$('joinBtn').hidden=$('code').hidden=!!net.role;$('quitBtn').hidden=!net.role;
  $('help').textContent={
   duel:`Joueur 1 : ${e8?'Q W E R + ':''}A S D F pour basculer les interrupteurs, Espace pour valider. Joueur 2 : ${e8?'U I O P + ':''}H J K L, Entrée pour valider. En « binaire → décimal », on tape directement la touche de la bonne réponse. Une erreur étourdit 2 secondes et part dans « À revoir ». La souris sert à l'enseignant·e pour les bonus d'équipe.`,
   tap:`Deux joueurs face à face, le téléphone ou la tablette posé à plat entre eux (en mode portrait). Chacun bascule ses interrupteurs sur sa moitié d'écran, puis Valider. Une erreur étourdit 2 secondes.`,
   online:`Chacun sur son appareil, téléphone, tablette ou ordinateur, ouvert sur ce site. L'hôte choisit les réglages et lance le combat. Les deux appareils se parlent via un relais gratuit en HTTPS, sans connexion directe entre eux : ça passe sur les réseaux d'école qui bloquent le pair-à-pair.`,
-  solo:`Bascule les interrupteurs (clic, toucher, ou ${e8?'Q W E R + ':''}A S D F), puis Valider (Entrée). Si tu te trompes ou si le temps s'écoule, Alan Turing frappe.`}[m];
+  solo:`Bascule les interrupteurs (clic, toucher, ou ${e8?'Q W E R + ':''}A S D F), puis Valider (Entrée). Si tu te trompes ou si le temps s'écoule, ${CHARS[cfg.c0==='turing'?'ada':'turing'].nm} frappe.`,
+  tour:`Bats chaque adversaire pour monter l'échelle. Chacun a sa compétence : décimal → binaire, binaire → décimal, hexadécimal, portes logiques, addition. Le Bug mélange tout, l'Overflow fait déborder ses registres. La taille choisie vaut pour les conversions. Ta progression reste sur cet appareil. Les répliques des pionniers sont inventées, dans l'esprit de leurs travaux ; Margaret Hamilton étant vivante, ses bulles sont des annonces du jeu.`}[m];
  const st=$('start');st.disabled=on&&!(net.role==='host'&&linked());
- st.textContent=!on?'Combattre ! (Entrée)':net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
+ st.textContent=tr?`Combattre ${CHARS[ladder()[selIdx()]].nm} ! (Entrée)`:!on?'Combattre ! (Entrée)':net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
  $('snd').textContent=$('sndM').textContent='Son : '+(cfg.mute?'non':'oui');
  $('vibM').textContent='Vibration : '+(cfg.vib?'oui':'non');$('vibM').hidden=!navigator.vibrate;
  $('rmM').textContent='Animations : '+(cfg.rm?'réduites':'complètes')}
+
+// ----- tournoi : progression gardée sur l'appareil (clé bitclash)
+const ladder=()=>LADDER[cfg.lv];
+function tstate(){if(!cfg.tr||typeof cfg.tr!=='object')cfg.tr={};
+ for(const l of ['n','d']){const t=cfg.tr[l];if(!t||typeof t!=='object')cfg.tr[l]={st:0,gl:false};else{t.st=Math.max(0,Math.min(LADDER[l].length,num(t.st)|0));t.gl=t.gl===true}}
+ return cfg.tr[cfg.lv]}
+function avail(i){const t=tstate(),L=ladder();if(!Number.isInteger(i)||i<0||i>=L.length)return false;return L[i]==='glitch'?t.gl:i<=t.st}
+function nextIdx(){const t=tstate(),L=ladder();if(t.st>=L.length)return L.length-1;if(L[t.st]==='glitch'&&!t.gl)return L.indexOf('overflow');return t.st}
+const selIdx=()=>avail(cfg.tsel)?cfg.tsel:nextIdx();
+function ladderHTML(mini){const L=ladder(),t=tstate(),sel=selIdx();
+ return `<div class="ladder${mini?' mini':''}" role="list">`+L.map((id,i)=>{const c=CHARS[id],ok=avail(i),hid=id==='glitch'&&!t.gl;
+  return `<button class="step${c.boss?' boss':''}${i<t.st?' done':''}${ok?'':' lock'}${!mini&&i===sel?' sel':''}" data-i="${i}" role="listitem"${ok&&!mini?'':' disabled'} aria-label="${i+1}. ${esc(hid?'Boss secret':c.nm)}${i<t.st?', battu':ok?'':', verrouillé'}"><img src="sprites/${id}-repos.png" alt=""><span>${esc(hid?'???':c.sh)}</span>${mini?'':`<em>${c.boss?esc(c.role.replace(' du niveau Difficile','')):i+1}</em>`}</button>`}).join('')+'</div>'}
+function lineTag(c){return c.live?'':c.fic?'Réplique du jeu.':`Réplique inventée, dans l'esprit de ${esc(c.nm)}.`}
+function sayHTML(c,txt,lead){return c.live?`<p class="say sys">Annonce du jeu : ${esc(txt)}</p>`:`<p class="say">${lead?esc(lead)+' ':''}« ${esc(txt)} »</p><p class="tagl">${lineTag(c)}</p>`}
+function paintTour(){const L=ladder(),t=tstate(),sel=selIdx(),id=L[sel],c=CHARS[id];
+ $('ladder').innerHTML=ladderHTML(false).replace(/^<div class="ladder" role="list">|<\/div>$/g,'');
+ let note='';
+ if(t.st>=L.length)note='Tournoi terminé, boss secret compris ! Tu peux rejouer n’importe quel combat.';
+ else if(id==='overflow'&&t.st>L.indexOf('overflow')&&!t.gl)note='Boss secret verrouillé : bats l’Overflow en gardant au moins la moitié de ta vie.';
+ $('teaser').innerHTML=`<div class="teaser"><div class="tp"><img src="sprites/${id}-repos.png" alt=""></div><div><p class="role">Combat ${sel+1} sur ${L.length} · ${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${sayHTML(c,LINES[id].intro[0])}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p>${note?`<p class="note">${note}</p>`:''}</div></div>`}
+function coachHTML(id,title){const c=CHARS[id],L=LINES[id].coach,line=L[Math.floor(Math.random()*L.length)];
+ const lead=c.fic?`${c.nm} te prévient :`:`${c.fem?'La':'Le'} coach ${c.sh} te souffle :`;
+ return `<h3>${esc(title)}</h3><div class="teaser"><div class="tp"><img src="sprites/${id}-repos.png" alt=""></div><div><p class="role">${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${c.live?'':sayHTML(c,line,lead)}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p></div></div>`}
+function showBoss(id){const c=CHARS[id],b=$('bossI');
+ b.innerHTML=`<div class="bimg">${BCART.pioneer(id,'idle')}</div><p class="brole">${esc(c.role)}</p><p class="bnm">${esc(c.nm)}</p><p class="bline">« ${esc(LINES[id].intro[0])} »</p>${c.fic?'':`<p class="tagl">${lineTag(c)}</p>`}`;
+ b.hidden=false;SFX.boss(id);later(()=>{b.hidden=true},2500)}
 
 // ----- sprites : poses
 function drawF(i){const f=$('F'+i),p=f.dataset.pose||'idle';if(f.dataset.k===p)return;f.dataset.k=p;f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=BCART.pioneer(CH[i].id,p)}
@@ -428,8 +554,10 @@ function say(i,kind,force){if(!S)return;const now=performance.now();
  const pool=(LINES[CH[i].id]||{})[kind];if(!pool||!pool.length)return;
  let txt=pool[Math.floor(Math.random()*pool.length)];
  if(pool.length>1&&txt===lastLine[i+kind])txt=pool[(pool.indexOf(txt)+1)%pool.length];
- lastLine[i+kind]=txt;lastSay=now;
- const b=bubbleEl(i);b.textContent='« '+txt+' »';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ lastLine[i+kind]=txt;sayText(i,txt)}
+// Margaret Hamilton est vivante : ses bulles sont des annonces neutres du jeu, sans guillemets
+function sayText(i,txt){if(!S)return;lastSay=performance.now();
+ const b=bubbleEl(i),live=!!CH[i].live;b.classList.toggle('sys',live);b.textContent=live?txt:'« '+txt+' »';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  clearTimeout(bubbleT[i]);
  bubbleT[i]=setTimeout(()=>b.classList.remove('on'),Math.min(5200,2600+txt.length*30))}
 // petit sursaut du personnage quand son joueur bascule un interrupteur
@@ -444,15 +572,25 @@ function setWaiting(){for(const i of [0,1])$('F'+i).classList.remove('waiting','
  else if(S.mode==='online')$('F'+(1-meIdx())).classList.add('waiting')}
 
 function start(d){
- const m=d?'online':cfg.mode;
+ const tour=!d&&cfg.mode==='tour',m=d?'online':tour?'solo':cfg.mode;
  if(m==='online'&&!d&&!(net.role==='host'&&linked()))return;
  if(!d){cfg.n0=$('in0').value.trim()||'Joueur 1';cfg.n1=$('in1').value.trim()||'Joueur 2';save()}
  const c=d&&d.cfg||{},G=d?{bits:c.bits==='8'?'8':'4',q:['d2b','b2d','mix'].includes(c.q)?c.q:'d2b',w:c.w==='0'?'0':'1'}:{bits:cfg.bits,q:cfg.q,w:cfg.w};
  const nm=d&&Array.isArray(d.names)?d.names:[];
- const names=m==='solo'?['Toi','Turing']:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
- S={mode:m,G,n:+G.bits,names,hp:[100,100],val:[0,0],fz:[0,0],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],pick:[-1,-1],revN:0,q:null,last:-1,ph:'wait',t0:0,lim:0};
- if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names});
- $('stage').className='stage m-'+m;
+ // pionniers : choix de chacun ; jamais deux fois le même personnage dans un combat
+ const vc=a=>Array.isArray(a)&&a.length===2&&a.every(x=>PIONEERS.includes(x))&&a[0]!==a[1]?a.slice():['ada','turing'];
+ let T=null,ids;
+ if(d)ids=vc(d.chars);
+ else if(tour){const L=LADDER[cfg.lv],idx=selIdx(),opp=L[idx];T={lv:cfg.lv,idx,opp};ids=[cfg.c0===opp?alt(opp):cfg.c0,opp]}
+ else if(m==='solo')ids=[cfg.c0,cfg.c0==='turing'?'ada':'turing'];
+ else if(m==='online'){const g=PIONEERS.includes(net.oc)?net.oc:'turing';ids=[cfg.c0,g===cfg.c0?alt(g):g]}
+ else ids=[cfg.c0,cfg.c1===cfg.c0?alt(cfg.c0):cfg.c1];
+ CH=ids.map(id=>CHARS[id]);
+ const names=m==='solo'?['Toi',CH[1].sh]:m==='online'?(d?[clean(nm[0]),clean(nm[1])]:[myName(),net.other]):[cfg.n0,cfg.n1];
+ S={mode:m,G,n:+G.bits,names,hp:[100,100],val:[0,0],fz:[0,0],st:[0,0],best:[0,0],ok:[0,0],err:[0,0],tm:[[],[]],miss:[[],[]],pick:[-1,-1],revN:0,q:null,last:-1,ph:'wait',t0:0,lim:0,tour:T};
+ if(T)S.n=T.opp==='overflow'?4:T.opp==='vonneumann'?8:+cfg.bits;
+ if(m==='online'&&net.role==='host')send({t:'start',cfg:G,names,chars:ids});
+ $('stage').className='stage m-'+m+(T&&T.opp==='glitch'?' glitchy':'');
  $('n0').textContent=names[0];$('n1').textContent=names[1];
  for(const i of [0,1]){$('ch'+i).textContent=CH[i].nm;BCART.preload(CH[i].id)}
  resetF();
@@ -461,15 +599,18 @@ function start(d){
  $('bo0').hidden=$('bo1').hidden=m!=='duel';$('rev').textContent='À revoir · 0';
  $('menu').hidden=true;$('end').hidden=true;$('again').textContent='Revanche (R)';
  if(document.activeElement)document.activeElement.blur();
- bars();reg(0,'00000000');reg(1,'00000000');ripple();
- banner('Combat !','',900);SFX.go();
+ bars();reg(0,'00000000');reg(1,'00000000');
+ // un boss entre seul en scène (noir, projecteur, nom, réplique, motif), puis le combat démarre
+ const BO=T&&CH[1].boss?2600:0;
+ if(BO){$('qp').textContent='Prêts ?';$('qv').className='qv';$('qv').textContent='';$('qr').textContent='';showBoss(CH[1].id);later(()=>{ripple();banner('Combat !','',900);SFX.go()},BO)}
+ else{ripple();banner('Combat !','',900);SFX.go()}
  for(const i of [0,1])$('F'+i).classList.add('waiting');
- later(()=>say(0,'intro',true),500);later(()=>say(1,'intro',true),2100);
+ later(()=>say(0,'intro',true),BO+500);if(!BO)later(()=>say(1,'intro',true),2100);
  clearInterval(timer);timer=setInterval(tick,100);
- if(!guest())later(nextQ,1500)}
+ if(!guest())later(nextQ,BO+1500)}
 
 // Démarrage : le compteur fait 0111 + 1 et la retenue voyage de colonne en colonne
-function ripple(){const qv=$('qv');$('qp').textContent='Démarrage : 0111 + 1';$('qr').textContent='';
+function ripple(){const qv=$('qv');qv.className='qv';$('qp').textContent='Démarrage : 0111 + 1';$('qr').textContent='';
  qv.innerHTML='<span class="rg"><b>0</b><b>1</b><b>1</b><b>1</b><span class="carry">+1</span></span>';
  const B=[...qv.querySelectorAll('.rg b')],c=qv.querySelector('.carry'),at=k=>{c.style.left=(B[k].offsetLeft+B[k].offsetWidth/2)+'px'};at(3);
  const done=()=>{c.remove();$('qr').innerHTML='<span class="t">0111 + 1 = 1000 : la retenue a traversé trois colonnes</span>'};
@@ -481,6 +622,10 @@ function ripple(){const qv=$('qv');$('qp').textContent='Démarrage : 0111 + 1';$
  setTimeout(step,300)}
 
 function nextQ(){
+ if(S.tour){
+  // l'Overflow à mi-vie : ses registres débordent de 4 à 8 bits
+  if(S.tour.opp==='overflow'&&S.n===4&&S.hp[1]<=50){S.n=8;banner('L’Overflow passe en 8 bits !','sm',1400);later(()=>{const q=genQ(S.tour.opp);showQ(q,tlim(q))},1400);return}
+  const q=genQ(S.tour.opp);showQ(q,tlim(q));return}
  const n=S.n,max=2**n-1;let v;do v=1+Math.floor(Math.random()*max);while(v===S.last);S.last=v;
  const type=S.G.q==='mix'?(Math.random()<.5?'d2b':'b2d'):S.G.q;
  const q={type,v,opts:type==='b2d'?opts(v,n):null},lim=LIM[type][n][S.mode==='solo'?1:0];
@@ -488,54 +633,127 @@ function nextQ(){
  showQ(q,lim)}
 function showQ(q,lim){S.q=q;S.val=[0,0];S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';
  for(const i of [0,1]){$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun')}
- const b=q.type==='b2d'?bits8(q.v):'00000000';reg(0,b);reg(1,b);
+ if(S.tour){// les registres montrent l'énoncé, jamais la réponse
+  const sb=q.a!=null?bits8(q.a):q.r0!=null?bits8(q.r0):q.type==='b2d'||q.type==='b2h'?bits8(q.v):q.type==='parb'?bits8(q.d):'00000000';reg(0,isBits(q)?'00000000':sb);reg(1,sb)}
+ else{const b=q.type==='b2d'?bits8(q.v):'00000000';reg(0,b);reg(1,b)}
  drawQ(false);drawPanels();setWaiting();
  // coach, avec parcimonie : une fois sur trois environ, si la réflexion dure
  const s=S,q0=q;setTimeout(()=>{if(S===s&&S.ph==='play'&&S.q===q0&&Math.random()<.35)
   say(S.mode==='solo'?1:S.mode==='online'?1-meIdx():Math.floor(Math.random()*2),'coach')},Math.min(7000,lim*550))}
 
-const qline=()=>{const {type,v}=S.q,n=S.n;return S.ph==='reveal'?`${v} = ${parts(v,n).join(' + ')} → ${bin(v,n)}`:type==='d2b'?`${v} en binaire ?`:`${bin(v,n)} en décimal ?`};
-function drawQ(rv){const {type,v}=S.q,n=S.n,qr=$('qr');
- $('qp').textContent=type==='d2b'?`Écris en binaire (${n} bits)`:'Combien ça vaut en décimal ?';
- $('qv').textContent=type==='d2b'?v:bin(v,n);
+// ----- types de questions. d2b et b2d existent depuis le début (et passent en ligne) ;
+// les autres servent au tournoi : hexadécimal, portes, addition, débordement, programme, parité
+const BITS_IN=new Set(['d2b','h2b','gate','add','ovr','prog']);
+const isBits=q=>BITS_IN.has(q.type);
+const qn=q=>q.n||S.n;
+const hex=(v,n)=>v.toString(16).toUpperCase().padStart(Math.ceil(n/4),'0');
+const pc=v=>{let c=0;while(v){c+=v&1;v>>>=1}return c};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const GATES={ET:[(a,b)=>a&b,'ET : 1 seulement si les deux bits valent 1'],OU:[(a,b)=>a|b,'OU : 1 si au moins un des deux bits vaut 1'],'OU exclusif':[(a,b)=>a^b,'OU exclusif : 1 si les deux bits sont différents'],NON:[a=>~a,'NON : chaque bit est inversé']};
+const stk=rows=>`<span class="stk">${rows.map(([o,b])=>`<span class="op">${esc(o)}</span><span>${esc(b)}</span>`).join('')}<span class="ln"></span></span>`;
+const OPS={add:x=>`R ← R + ${x}`,sub:x=>`R ← R − ${x}`,shl:()=>'R ← R décalé à gauche (× 2)',shr:()=>'R ← R décalé à droite (÷ 2)'};
+const OPC={add:x=>'+ '+x,sub:x=>'− '+x,shl:()=>'« 1',shr:()=>'» 1'};
+function carries(a,b,n){let c=0,k=0;for(let j=0;j<n;j++){const s=((a>>j)&1)+((b>>j)&1)+c;c=s>1?1:0;k+=c}return k}
+function qdisp(q){const n=qn(q),v=q.v,B=x=>bin(x,n),max=2**n-1;
+ switch(q.type){
+  case 'b2d':return{qp:'Combien ça vaut en décimal ?',qv:B(v),line:`${B(v)} en décimal ?`,ans:String(v),lab:String};
+  case 'h2b':return{qp:`Écris ce nombre hexadécimal en binaire (${n} bits)`,qv:`<span class="hx">${hex(v,n)}<sub>hexa</sub></span>`,line:`${hex(v,n)} (hexa) en binaire ?`,ans:B(v),rev:`${hex(v,n).split('').map((h,j)=>`${h} → ${bin(parseInt(h,16),4)}`).join(' · ')} : chaque chiffre hexa vaut 4 bits → ${B(v)}`};
+  case 'b2h':return{qp:'Écris-le en hexadécimal',qv:B(v),line:`${B(v)} en hexa ?`,ans:hex(v,n),lab:o=>hex(o,n),rev:`${B(v).split(' ').map(g=>`${g} → ${hex(parseInt(g,2),4)}`).join(' · ')} : un chiffre hexa par paquet de 4 bits → ${hex(v,n)}`};
+  case 'gate':{const one=q.g==='NON',x=q.g==='OU exclusif';return{qp:one?'Calcule NON A, bit par bit':`Calcule A ${x?'OU exclusif (XOR)':q.g} B, bit par bit`,qv:stk(one?[['NON',B(q.a)]]:[['A',B(q.a)],[x?'XOR':q.g,B(q.b)]]),line:one?`NON ${B(q.a)} ?`:`${B(q.a)} ${q.g} ${B(q.b)} ?`,ans:B(v),rev:`${GATES[q.g][1]} → ${B(v)}`}}
+  case 'add':return{qp:`Additionne en binaire (${n} bits)`,qv:stk([['',B(q.a)],['+',B(q.b)]]),line:`${B(q.a)} + ${B(q.b)} ?`,ans:B(v),rev:`${B(q.a)} + ${B(q.b)} = ${B(v)} · en décimal ${q.a} + ${q.b} = ${v} · ${carries(q.a,q.b,n)} retenue${carries(q.a,q.b,n)>1?'s':''}`};
+  case 'ovr':return{qp:`Registre de ${n} bits : que garde-t-il ?`,qv:stk([['',B(q.a)],['+',B(q.b)]]),line:`${B(q.a)} + ${B(q.b)} sur ${n} bits ?`,ans:B(v),rev:`${q.a} + ${q.b} = ${q.a+q.b}, plus que ${max} : le 1 de tête déborde, le registre garde ${B(v)}`};
+  case 'ovq':{const s=q.a+q.b;return{qp:`Le résultat tient-il sur ${n} bits ?`,qv:stk([['',B(q.a)],['+',B(q.b)]]),line:`${B(q.a)} + ${B(q.b)} : ça tient sur ${n} bits ?`,ans:v?'Ça déborde':'Ça tient',lab:o=>o?'Ça déborde':'Ça tient',rev:s>max?`${q.a} + ${q.b} = ${s}, plus que ${max} : ça déborde`:`${q.a} + ${q.b} = ${s}, au plus ${max} : ça tient sur ${n} bits`}}
+  case 'prog':return{small:1,qp:'Exécute le programme, puis écris le registre',qv:[`R ← ${B(q.r0)}`,...q.ops.map(o=>OPS[o.k](o.x!=null?B(o.x):''))].map(esc).join('<br>'),line:`R = ${B(q.r0)} ; ${q.ops.map(o=>OPC[o.k](o.x!=null?B(o.x):'')).join(' ; ')} ?`,ans:B(v),rev:q.tr.map(x=>`${B(x)} (${x})`).join(' → ')};
+  case 'parb':return{qp:'Parité paire : quel bit ajouter au message ?',qv:`${B(q.d)} <span class="op">+ ?</span>`,line:`${B(q.d)} : bit de parité ?`,ans:String(v),lab:String,rev:`${B(q.d)} contient ${pc(q.d)} fois le chiffre 1 : on ajoute ${v} pour que le total soit pair`};
+  case 'parw':{const lab=o=>`${bin(o>>1,4)} ${o&1}`;return{small:1,qp:'Parité paire : le Glitch a inversé un bit dans un des messages. Lequel ?',qv:'4 bits de message + 1 bit de parité.<br>Compte les 1 de chaque message.',line:'Quel message le Glitch a-t-il corrompu ?',ans:lab(v),lab,rev:`${lab(v)} contient ${pc(v)} fois le chiffre 1 : un nombre impair, le Glitch est passé par là`}}
+  default:return{qp:`Écris en binaire (${n} bits)`,qv:esc(v),line:`${v} en binaire ?`,ans:B(v)}}}
+// bits affichés dans les registres de l'arène pour une question à choix
+function qBits(q){switch(q.type){case 'ovq':return bits8(q.a+q.b);case 'parb':return bits8(q.d<<1|q.v);default:return bits8(q.v)}}
+// questions du tournoi, selon l'adversaire
+function genQ(opp){const n0=S.n,dl=S.tour.lv==='d';
+ const val=n=>{const max=2**n-1;let v;do v=1+Math.floor(Math.random()*max);while(v===S.last);S.last=v;return v};
+ switch(opp){
+  case 'ada':return{type:'d2b',v:val(n0)};
+  case 'turing':{const v=val(n0);return{type:'b2d',v,opts:opts(v,n0)}}
+  case 'hopper':{const v=val(n0);return Math.random()<.5?{type:'h2b',v}:{type:'b2h',v,opts:opts(v,n0)}}
+  case 'bug':{const t=pickR(['d2b','b2d','h2b','b2h']),v=val(n0),q={type:t,v};
+   if(t==='b2d'||t==='b2h')q.opts=opts(v,n0);else q.hide=Math.floor(Math.random()*n0);return q}
+  case 'shannon':{const n=dl?8:4,max=2**n-1,g=pickR(Object.keys(GATES)),a=rnd(1,max),b=g==='NON'?0:rnd(1,max);return{type:'gate',n,g,a,b,v:GATES[g][0](a,b)&max}}
+  case 'hamilton':{const n=dl?8:4,max=2**n-1,a=rnd(1,max-1),b=rnd(1,max-a);return{type:'add',n,a,b,v:a+b}}
+  case 'vonneumann':for(;;){let r=rnd(3,40);const r0=r,ops=[],tr=[r],k=rnd(2,3);
+   for(let j=0;j<k;j++){const c=pickR(['add','add','sub','shl','shr']);
+    if(c==='add'){const x=rnd(1,40);if(r+x>255)continue;r+=x;ops.push({k:c,x})}
+    else if(c==='sub'){if(r<3)continue;const x=rnd(1,r-1);r-=x;ops.push({k:c,x})}
+    else if(c==='shl'){if(r*2>255)continue;r*=2;ops.push({k:c})}
+    else{if(r%2)continue;r/=2;ops.push({k:c})}
+    tr.push(r)}
+   if(ops.length>=2&&r!==r0)return{type:'prog',n:8,r0,ops,tr,v:r}}
+  case 'overflow':{const n=S.n,max=2**n-1;
+   if(Math.random()<.4){const a=rnd(1,max),b=rnd(1,max);return{type:'ovq',n,a,b,v:a+b>max?1:0,opts:[0,1]}}
+   const a=rnd(Math.ceil(max/2),max),b=rnd(max-a+1,max);return{type:'ovr',n,a,b,v:(a+b)&max}}
+  case 'glitch':{if(Math.random()<.4){const d=rnd(1,15);return{type:'parb',n:4,d,v:pc(d)%2,opts:[0,1]}}
+   const okm=()=>{const d=rnd(0,15);return d<<1|pc(d)%2},ms=new Set();while(ms.size<3)ms.add(okm());
+   let bad;do bad=okm()^(1<<rnd(0,4));while(ms.has(bad));
+   return{type:'parw',n:5,v:bad,opts:shuffle([...ms,bad])}}}}
+const TL={d2b:{4:12,8:25},b2d:{4:8,8:15},h2b:{4:14,8:25},b2h:{4:10,8:16},gate:{4:16,8:28},add:{4:20,8:32},ovr:{4:18,8:30},ovq:{4:12,8:16},prog:{8:40},parb:{4:12},parw:{5:18}};
+function tlim(q){const t=TL[q.type]||{},l=t[qn(q)]||Object.values(t)[0]||20;return S.tour.lv==='d'?Math.round(l*.85):l}
+
+const qline=()=>{const q=S.q,{type,v}=q,n=qn(q);if(type!=='d2b'&&type!=='b2d'){const D=qdisp(q);return S.ph==='reveal'?'Réponse : '+D.ans:D.line}
+ return S.ph==='reveal'?`${v} = ${parts(v,n).join(' + ')} → ${bin(v,n)}`:type==='d2b'?`${v} en binaire ?`:`${bin(v,n)} en décimal ?`};
+function drawQ(rv){const q=S.q,{type,v}=q,n=qn(q),qr=$('qr'),D=qdisp(q);
+ $('qp').textContent=D.qp;$('qv').className='qv'+(D.small?' small':'');$('qv').innerHTML=D.qv;
  if(!rv){qr.textContent='';return}
+ if(type!=='d2b'&&type!=='b2d'){qr.innerHTML=`<span class="t">${esc(D.rev)}</span>`;return}
  // la décomposition arrive colonne par colonne, de la plus forte à la plus faible
  const p=parts(v,n),d=RM()?0:150;
  qr.innerHTML=`<span class="t">${v} =</span> `+p.map((x,j)=>`<span class="t" style="animation-delay:${(j+1)*d}ms">${j?'+ ':''}${x}</span>`).join(' ')+` <span class="t" style="animation-delay:${(p.length+1)*d}ms">→ ${bin(v,n)}</span>`}
 
-function panel(i){const n=S.n,q=S.q,t=touchable(i),tag=t?'button':'div',hint=S.mode==='solo'||S.mode==='online';let body,foot;
+function panel(i){const q=S.q,n=qn(q),t=touchable(i),tag=t?'button':'div',hint=S.mode==='solo'||S.mode==='online';let body,foot;
  const name=S.names[i]+(S.mode==='online'&&i===meIdx()?' (toi)':'');
- if(q.type==='d2b'){
-  body=`<div class="bits${n===8?' n8':''}" style="--n:${n}">`+K[n][i].map((c,k)=>{const w=1<<(n-1-k),on=!!(S.val[i]&w);
-   return `<${tag} class="bit${on?' on':''}" data-k="${k}" aria-label="interrupteur du bit de poids ${w}" aria-pressed="${on}">${S.G.w==='1'?`<span class="w">${w}</span>`:''}<span class="led"></span><span class="tog"><i></i></span><span class="d">${on?1:0}</span><span class="kc">${lab(c)}</span></${tag}>`}).join('')+'</div>';
+ if(isBits(q)){const sw=S.G.w==='1'&&q.type!=='gate';
+  body=`<div class="bits${n===8?' n8':''}" style="--n:${n}">`+K[n][i].map((c,k)=>{const w=1<<(n-1-k),on=!!(S.val[i]&w),mo=q.hide===k;
+   return `<${tag} class="bit${on?' on':''}" data-k="${k}" aria-label="interrupteur du bit de poids ${w}" aria-pressed="${on}">${sw?`<span class="w${mo?' moth':''}">${mo?'?':w}</span>`:''}<span class="led"></span><span class="tog"><i></i></span><span class="d">${on?1:0}</span><span class="kc">${lab(c)}</span></${tag}>`}).join('')+'</div>';
   foot=t?`${hint?'<span>Bascule les interrupteurs, puis valide.</span>':''}<button class="go" data-go="1">Valider</button>`:`<span>Valider : <span class="kc">${lab(OK[i][0])}</span></span>`;
  }else{
   const rv=S.ph==='reveal';
-  body=`<div class="opts">`+q.opts.map((o,k)=>`<${tag} class="opt${rv&&o===q.v?' ok':''}${S.pick[i]===k?' bad':''}" data-o="${k}"><span class="kc">${lab(OP[i][k])}</span>${o}</${tag}>`).join('')+'</div>';
+  const L=qdisp(q).lab||String;
+  body=`<div class="opts" style="grid-template-columns:repeat(${q.opts.length},minmax(0,1fr))">`+q.opts.map((o,k)=>{const tx=L(o);return `<${tag} class="opt${tx.length>5?' txt':''}${rv&&o===q.v?' ok':''}${S.pick[i]===k?' bad':''}" data-o="${k}"><span class="kc">${lab(OP[i][k])}</span>${esc(tx)}</${tag}>`}).join('')+'</div>';
   foot=`<span>${t?'Touche':'Tape la touche de'} la bonne réponse.</span>`}
  return `<div class="ph"><strong>${esc(name)}</strong><span>${S.fz[i]>performance.now()?'Étourdi !':''}</span></div><div class="pq">${esc(qline())}</div>${body}<div class="pf">${foot}</div>`}
 function drawPanels(){for(const i of [0,1])if(!$('P'+i).hidden)$('P'+i).innerHTML=panel(i)}
 
 // un interrupteur bascule sur place (le levier et la LED s'animent), et le registre du joueur suit
-function toggle(i,k){const w=1<<(S.n-1-k);S.val[i]^=w;SFX.flip();const on=!!(S.val[i]&w),b=$('P'+i).querySelector(`[data-k="${k}"]`);
+function toggle(i,k){const w=1<<(qn(S.q)-1-k);S.val[i]^=w;SFX.flip();const on=!!(S.val[i]&w),b=$('P'+i).querySelector(`[data-k="${k}"]`);
  if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.d').textContent=on?1:0}
  reg(i,bits8(S.val[i]));react(i,on)}
 function act(i,kind,k){
  if(!S||S.ph!=='play'||!S.q||S.fz[i]>performance.now())return;
- const d2b=S.q.type==='d2b';
+ const d2b=isBits(S.q);
  if(kind==='bit'){if(d2b)toggle(i,k);return}
  if((kind==='opt'&&d2b)||(kind==='ok'&&!d2b))return;
+ if(kind==='opt'&&!(k<S.q.opts.length))return;
  const a=kind==='opt'?S.q.opts[k]:S.val[i];
  if(guest()){send({t:'ans',a});S.fz[i]=performance.now()+500;return}
  submit(i,a)}
 
-const given=a=>S.q.type==='d2b'?bin(a,S.n):String(a);
+const given=a=>isBits(S.q)?bin(a,qn(S.q)):(qdisp(S.q).lab||String)(a);
+const missOf=g=>{if(!S.tour)return{t:S.q.type,v:S.q.v,g};const D=qdisp(S.q);return{s:D.line,a:D.ans,gs:g==null?null:given(g)}};
+const cpuD=()=>S.tour?20+(CH[1].boss?5:0)+(S.tour.lv==='d'?5:0):20;
+// banque de répliques d'erreurs : on reconnaît quelques fautes typiques (on se moque de l'erreur, jamais de l'élève)
+function errLine(g){const q=S.q,n=qn(q),max=2**n-1;
+ if(q.type==='add'&&g===((q.a^q.b)&max))return 'La retenue attend toujours à la colonne suivante.';
+ if(q.type==='ovr'||(q.type==='ovq'&&q.v===1))return 'Ça ne rentre pas, et ce n\'est pas la faute du registre.';
+ if((q.type==='d2b'||q.type==='h2b')&&g>0)for(let k=1;k<n;k++)if(q.v<<k<=max&&g===q.v<<k)return 'Ton nombre a perdu son zéro. Il va porter plainte.';
+ return ''}
 function submit(i,a){if(a===S.q.v)win(i);else lose(i,a)}
 function win(i){S.ok[i]++;S.st[i]++;S.st[1-i]=0;S.best[i]=Math.max(S.best[i],S.st[i]);S.tm[i].push((performance.now()-S.t0)/1000);
- const c=S.st[i]>=2;attack(i,(S.n===8?25:20)+(c?5:0),c?`Combo ×${S.st[i]}`:'');reveal(1900)}
-function lose(i,a){S.err[i]++;S.st[i]=0;S.miss[i].push({t:S.q.type,v:S.q.v,g:a});
- const k=S.q.type==='b2d'?S.q.opts.indexOf(a):-1;
- if(S.mode==='solo'){fx('err',0,given(a),k);attack(1,20,'Raté !');reveal(2600);return}
+ const c=S.st[i]>=2;let dmg=(S.n===8?25:20)+(c?5:0);if(S.tour&&i===0)dmg=Math.max(8,Math.round(dmg*(TF[S.tour.opp]||1)));
+ attack(i,dmg,c?`Combo ×${S.st[i]}`:'');reveal(1900)}
+function lose(i,a){S.err[i]++;S.st[i]=0;S.miss[i].push(missOf(a));
+ const k=isBits(S.q)?-1:S.q.opts.indexOf(a);
+ if(S.mode==='solo'){const el=errLine(a);if(el){S.noSay=true;later(()=>sayText(1,el),380)}
+  fx('err',0,given(a),k);attack(1,cpuD(),'Raté !');reveal(2600);return}
  fx('stun',i,S.st.slice(),given(a),k)}
 function attack(a,dmg,label){const d=1-a;S.hp[d]=Math.max(0,S.hp[d]-dmg);fx('atk',a,dmg,label,S.hp.slice(),S.st.slice())}
 function reveal(ms){fx('reveal');later(()=>{if(S.hp[0]<=0||S.hp[1]<=0)ko();else nextQ()},ms)}
@@ -557,11 +775,15 @@ function flyReview(i,txt,k){const R=stageR(),B=$('rev').getBoundingClientRect(),
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${B.left-src.left+B.width/2-src.width/2}px,${B.top-src.top+B.height/2-src.height/2}px) scale(.4)`;c.style.opacity='.2'}));
  setTimeout(()=>{c.remove();done()},720)}
 function rings(cx,cy,col,n){for(let k=0;k<n;k++){const r=document.createElement('div');r.className='ring';r.style.left=cx+'px';r.style.top=cy+'px';r.style.setProperty('--rc',col);r.style.animationDelay=k*120+'ms';fxl().appendChild(r);setTimeout(()=>r.remove(),1400)}}
-function special(a){const c=CH[a],[nm,kind]=c.sp,R=stageR(),F=$('F'+a).getBoundingClientRect(),cx=F.left-R.left+F.width/2,cy=F.top-R.top+F.height*.4;
+function special(a){const c=CH[a];if(!c.sp)return;const [nm,kind]=c.sp,R=stageR(),F=$('F'+a).getBoundingClientRect(),cx=F.left-R.left+F.width/2,cy=F.top-R.top+F.height*.4;
  SFX.special();vib([30,30,60]);banner(nm,'sm',1100);if(RM())return;shake();
  if(kind==='cards'){for(let k=0;k<16;k++){const p=document.createElement('div');p.className='rainp';p.innerHTML=`<svg viewBox="-24 -16 48 32" overflow="visible">${BCART.card(0,0,0,k%3)}</svg>`;
   p.style.left=(Math.random()*94)+'%';p.style.setProperty('--fy',(R.height+140)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');p.style.animationDelay=(Math.random()*450)+'ms';fxl().appendChild(p);setTimeout(()=>p.remove(),2400)}}
- else{for(let k=0;k<6;k++){const t=document.createElement('div');t.className='tape';t.style.top=Math.max(20,cy-130+k*46)+'px';
+ else if(kind==='hex'||kind==='pages'||kind==='cubes'){for(let k=0;k<16;k++){const p=document.createElement('div');p.className=kind==='hex'?'hexf':kind==='pages'?'pagef':'cubef';
+  if(kind==='hex'){p.textContent='0123456789ABCDEF'[k];p.style.setProperty('--sigc',c.sig)}
+  p.style.left=(Math.random()*94)+'%';p.style.setProperty('--fy',(R.height+140)+'px');p.style.setProperty('--r',(Math.random()*540-270)+'deg');p.style.animationDelay=(Math.random()*450)+'ms';fxl().appendChild(p);setTimeout(()=>p.remove(),2400)}
+  rings(cx,cy,c.sig,2)}
+ else{for(let k=0;k<6;k++){const t=document.createElement('div');t.className='tape'+(kind==='bolt'?' bolt':'');t.style.top=Math.max(20,cy-130+k*46)+'px';
   t.style.setProperty('--x0',(a?R.width:-R.width*.75)+'px');t.style.setProperty('--x1',(a?-R.width*.75:R.width)+'px');t.style.animationDelay=(k*70)+'ms';fxl().appendChild(t);setTimeout(()=>t.remove(),1400)}
   rings(cx,cy,c.sig,3)}}
 function bitRain(){if(RM())return;for(let k=0;k<24;k++){const p=document.createElement('span');p.className='bitf';p.textContent=k%2?'1':'0';p.style.color=k%3?'#f2c14e':'#f4eed8';
@@ -577,7 +799,7 @@ const FX={
   if(label)banner(String(label).slice(0,24),'sm',900);
   if(c>=2)SFX.combo(c);
   // une seule bulle par échange : l'attaquant chambre, ou le défenseur encaisse en paroles
-  later(()=>{if(Math.random()<.55)say(a,'score');else say(d,'hit')},350);
+  later(()=>{if(S.noSay){S.noSay=false;return}if(S.mode==='solo'){say(1,a===1?'score':'hit');return}if(Math.random()<.55)say(a,'score');else say(d,'hit')},350);
   later(()=>{bars();SFX.hit();vib(30);setPose(d,'hit',560);D.classList.remove('hit');void D.offsetWidth;D.classList.add('hit');burst(d,a);
    const f=D.querySelector('.fx');f.insertAdjacentHTML('beforeend',`<div class="slash"></div><div class="dmg">-${dmg}</div>`);
    if(c>=5&&c%5===0)special(a);
@@ -588,18 +810,18 @@ const FX={
  tmo(){for(const i of (S.mode==='solo'?[0]:[0,1]))flyReview(i,'⏱ temps écoulé',-1);
   if(S.mode!=='solo')later(()=>say(Math.floor(Math.random()*2),'coach'),300)},
  stun(i,st,txt,k){i=i?1:0;S.st=[num(st[0]),num(st[1])];bars();
-  S.fz[i]=performance.now()+2000;S.val[i]=0;S.pick[i]=num(k)|0;$('F'+i).classList.add('dizzy');$('P'+i).classList.add('stun');drawPanels();if(S.q&&S.q.type==='d2b')reg(i,'00000000');
+  S.fz[i]=performance.now()+2000;S.val[i]=0;S.pick[i]=num(k)|0;$('F'+i).classList.add('dizzy');$('P'+i).classList.add('stun');drawPanels();if(S.q&&isBits(S.q))reg(i,'00000000');
   FX.err(i,txt,k);
   later(()=>{if(S.ph!=='play')return;$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun');drawPanels()},2000)},
  reveal(){S.ph='reveal';drawQ(true);drawPanels();document.querySelectorAll('.pq').forEach(e=>e.textContent=qline());$('clock').classList.remove('low');
   for(const i of [0,1])$('F'+i).classList.remove('waiting','alert');
-  const b=bits8(S.q.v);reg(0,b);reg(1,b)},
+  const b=S.tour?qBits(S.q):bits8(S.q.v);reg(0,b);reg(1,b)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
  ko(l,r){l=l?1:0;r=r||{};S.ph='end';clearInterval(timer);
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
   S.ok=two(r.ok).map(num);S.err=two(r.err).map(num);S.best=two(r.best).map(num);S.tm=two(r.tm).map(a=>Array.isArray(a)?a.map(num):[]);
-  S.miss=two(r.miss).map(a=>Array.isArray(a)?a.slice(0,60).filter(o=>o&&typeof o==='object').map(o=>({t:o.t==='b2d'?'b2d':'d2b',v:num(o.v)|0,g:o.g==null?null:num(o.g)|0})):[]);
+  S.miss=two(r.miss).map(a=>Array.isArray(a)?a.slice(0,60).filter(o=>o&&typeof o==='object').map(o=>o.s!=null?{s:String(o.s).slice(0,90),a:String(o.a).slice(0,40),gs:o.gs==null?null:String(o.gs).slice(0,40)}:({t:o.t==='b2d'?'b2d':'d2b',v:num(o.v)|0,g:o.g==null?null:num(o.g)|0})):[]);
   const F=$('F'+l);F.classList.remove('dizzy','hit','trail','waiting','alert');$('F'+(1-l)).classList.remove('waiting','alert');F.classList.add('down');setPose(l,'ko');bitRain();vib(200);
   later(()=>say(l,'ko',true),450);
   $('clock').textContent='–';$('clock').classList.remove('low');
@@ -612,24 +834,37 @@ function tick(){if(!S||S.ph!=='play')return;
  for(const i of [0,1])$('F'+i).classList.toggle('alert',r<=3&&r>0&&!RM());
  if(r>0||guest())return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
- for(const i of (S.mode==='solo'?[0]:[0,1]))S.miss[i].push({t:S.q.type,v:S.q.v,g:null});
+ for(const i of (S.mode==='solo'?[0]:[0,1]))S.miss[i].push(missOf(null));
  fx('tmo');
- if(S.mode==='solo'){S.err[0]++;attack(1,20,'');reveal(2600)}else{fx('st',[0,0]);reveal(2200)}}
+ if(S.mode==='solo'){S.err[0]++;attack(1,cpuD(),'');reveal(2600)}else{fx('st',[0,0]);reveal(2200)}}
 
 function showEnd(w){const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1)+' s':'–',nm=S.names,m=S.mode,cols=m==='solo'?[0]:[0,1],n=S.n;
- $('et').textContent=m==='solo'?(w===0?'Victoire ! Alan Turing est K.O.':'Alan Turing gagne… Revanche ?'):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
+ $('tourEnd').innerHTML='';
+ $('et').textContent=m==='solo'?(w===0?`Victoire ! ${CH[1].nm} est K.O.`:`${CH[1].nm} gagne… ${S.tour?'Réessaie !':'Revanche ?'}`):m==='online'?(w===meIdx()?'Victoire ! Bien joué.':`${nm[w]} gagne… Revanche ?`):`Victoire : ${nm[w]} !`;
  const rows=[['Bonnes réponses',S.ok],['Erreurs',S.err],['Meilleur combo',S.best],['Temps moyen d’une bonne réponse',S.tm.map(avg)]];
  $('es').innerHTML=`<table>${m==='solo'?'':`<thead><tr><th></th>${cols.map(i=>`<th>${esc(nm[i])}</th>`).join('')}</tr></thead>`}<tbody>${rows.map(([l,v])=>`<tr><td>${l}</td>${cols.map(i=>`<td>${esc(v[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
- const item=o=>o.t==='d2b'?`${o.v} en binaire → <b>${bin(o.v,n)}</b> ${o.g==null?'<em>temps écoulé</em>':`<s>${esc(bin(o.g,n))}</s>`}`:`${bin(o.v,n)} en décimal → <b>${o.v}</b> ${o.g==null?'<em>temps écoulé</em>':`<s>${esc(o.g)}</s>`}`;
+ const item=o=>o.s!=null?`${esc(o.s.replace(/ \?$/,''))} → <b>${esc(o.a)}</b> ${o.gs==null?'<em>temps écoulé</em>':`<s>${esc(o.gs)}</s>`}`:o.t==='d2b'?`${o.v} en binaire → <b>${bin(o.v,n)}</b> ${o.g==null?'<em>temps écoulé</em>':`<s>${esc(bin(o.g,n))}</s>`}`:`${bin(o.v,n)} en décimal → <b>${o.v}</b> ${o.g==null?'<em>temps écoulé</em>':`<s>${esc(o.g)}</s>`}`;
  $('rvl').innerHTML=cols.map(i=>`<h3>À revoir · ${esc(nm[i])}</h3>`+(S.miss[i].length?`<ul>${S.miss[i].map(o=>`<li>${item(o)}</li>`).join('')}</ul>`:'<ul><li>Rien à revoir : aucune erreur.</li></ul>')).join('');
+ if(S.tour)tourEnd(w===0);
  $('end').hidden=false;$('again').focus()}
+function tourEnd(won){const T=S.tour,L=LADDER[T.lv],prev=cfg.lv;cfg.lv=T.lv;const t=tstate();let note='';T.won=won;
+ if(won){if(T.idx===t.st)t.st=Math.min(L.length,T.idx+1);
+  if(T.opp==='overflow'){if(S.hp[0]>=50){if(!t.gl){t.gl=true;note='Boss secret débloqué : Le Glitch t’attend au sommet de l’échelle.'}}
+   else if(!t.gl)note='Le boss secret t’échappe : bats l’Overflow en gardant au moins la moitié de ta vie pour le débloquer.'}
+  if(T.opp==='glitch')note='Tournoi terminé, boss secret compris. Bravo !';
+  cfg.tsel=null;save()}
+ const ni=nextIdx(),nid=L[ni],done=t.st>=L.length;
+ $('tourEnd').innerHTML=ladderHTML(true)+(note?`<p class="note">${esc(note)}</p>`:'')+(won?(done&&T.opp==='glitch'?'':coachHTML(nid,nid===T.opp?'Revanche':'Prochain adversaire')):coachHTML(T.opp,'Pour la revanche'));
+ $('again').textContent=won?(done&&T.opp==='glitch'?'Rejouer le Glitch (Entrée)':`Combattre ${CHARS[nid].sh} (Entrée)`):'Réessayer (Entrée)';
+ cfg.lv=prev}
 function again(){if(!S)return;
+ if(S.tour){cfg.lv=S.tour.lv;cfg.tsel=S.tour.won?null:S.tour.idx;start();return}
  if(S.mode==='online'){if(!linked()){toMenu(false);return}if(net.role==='guest'){send({t:'again'});$('again').textContent='Revanche demandée…';return}}
  start()}
 
 function banner(t,cls,ms){const b=$('ban');b.innerHTML=`<span class="${cls}">${esc(t)}</span>`;const sp=b.firstChild;setTimeout(()=>{if(b.firstChild===sp)b.innerHTML=''},ms)}
 function toMenu(notify){if(notify!==false&&S&&S.mode==='online')send({t:'menu'});
- clearInterval(timer);S=null;for(const i of [0,1]){hideBubble(i);$('F'+i).classList.remove('waiting','alert','react')}$('end').hidden=true;$('menu').hidden=false;$('ban').innerHTML='';fxl().innerHTML='';$('clock').textContent='–';$('clock').classList.remove('low');reg(0,REG0[0]);reg(1,REG0[1]);paintMenu()}
+ clearInterval(timer);S=null;$('bossI').hidden=true;$('stage').classList.remove('glitchy');for(const i of [0,1]){hideBubble(i);$('F'+i).classList.remove('waiting','alert','react')}$('end').hidden=true;$('menu').hidden=false;$('ban').innerHTML='';fxl().innerHTML='';$('clock').textContent='–';$('clock').classList.remove('low');reg(0,REG0[0]);reg(1,REG0[1]);paintMenu()}
 function toggleSnd(){cfg.mute=!cfg.mute;save();paintMenu()}
 
 function setNst(h){$('nst').innerHTML=h}
@@ -661,7 +896,7 @@ async function connectRelay(code){
     if(err||net.peer!==client)return;
     if(me==='host'){setNst(`Ton code : <b class="c">${code}</b><br>Donne-le à ton adversaire et attends qu'il ou elle rejoigne.`)}
     else{
-     const hello=()=>{if(net.peer===client&&!conn.open)conn.send({t:'hello',name:myName()})};
+     const hello=()=>{if(net.peer===client&&!conn.open)conn.send({t:'hello',name:myName(),ch:cfg.c0})};
      hello();helloTimer=setInterval(hello,3000);
     }
    });
@@ -703,9 +938,10 @@ async function join(){
  setTimeout(()=>{if(net.role==='guest'&&net.code===code&&!linked())fail('Aucune partie trouvée avec ce code. Vérifie les 4 lettres et que ton adversaire a bien créé la partie.')},20000)}
 function onMsg(d){if(!d||typeof d!=='object')return;const H=net.role==='host';
  switch(d.t){
-  case 'hello':if(H){net.other=clean(d.name);send({t:'welcome',name:myName()});setNst(`<b>${esc(net.other)}</b> est connecté·e ! Choisis les réglages, puis lance le combat.`);paintMenu()}break;
+  case 'hello':if(H){net.other=clean(d.name);net.oc=PIONEERS.includes(d.ch)?d.ch:'';send({t:'welcome',name:myName()});setNst(`<b>${esc(net.other)}</b> est connecté·e ! Choisis les réglages, puis lance le combat.`);paintMenu()}break;
   case 'welcome':if(!H){net.other=clean(d.name);setNst(`Connecté·e à la partie de <b>${esc(net.other)}</b>. Il ou elle va lancer le combat.`);paintMenu()}break;
   case 'full':if(!H)fail('Cette partie est déjà complète.');break;
+  case 'ch':if(H&&PIONEERS.includes(d.ch)){net.oc=d.ch;paintMenu()}break;
   case 'start':if(!H&&d.cfg)start(d);break;
   case 'q':if(!H&&S&&d.q){const t=d.q.type==='b2d'?'b2d':'d2b',o=Array.isArray(d.q.opts)?d.q.opts.slice(0,4).map(x=>num(x)|0):null;
    if(t==='b2d'&&(!o||o.length!==4))return;showQ({type:t,v:num(d.q.v)|0,opts:t==='b2d'?o:null},Math.min(60,Math.max(3,num(d.lim))))}break;
@@ -718,10 +954,10 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'){e.preventDefault();toMenu();return}
  if(!$('menu').hidden){if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();if(e.target.id==='code')join();else if(!$('start').disabled)start()}return}
  if(!S)return;
- if(S.ph==='end'){if(e.code==='KeyR'){e.preventDefault();again()}return}
+ if(S.ph==='end'){if(e.code==='KeyR'||(S.tour&&(e.code==='Enter'||e.code==='NumpadEnter'))){e.preventDefault();again()}return}
  if(e.code==='KeyM'){toggleSnd();return}
  if(e.repeat||S.ph!=='play'||!S.q)return;
- const n=S.n,d2b=S.q.type==='d2b';let i=-1,kind='',k=-1;
+ const n=qn(S.q),d2b=isBits(S.q);let i=-1,kind='',k=-1;
  for(const p of [0,1]){
   k=d2b?K[n][p].indexOf(e.code):OP[p].indexOf(e.code);
   if(k>=0){i=p;kind=d2b?'bit':'opt';break}
@@ -737,6 +973,13 @@ $('stage').addEventListener('pointerdown',e=>{if(!S)return;const p=e.target.clos
 document.querySelectorAll('.seg[data-k]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(s.dataset.k==='mode'&&b.dataset.v!=='online'&&net.role){netReset();setNst(NST0)}
  cfg[s.dataset.k]=b.dataset.v;save();paintMenu()}));
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const p=+b.closest('.pick').dataset.p,id=b.dataset.c;
+ if(!PIONEERS.includes(id))return;const o='c'+(1-p);if((cfg.mode==='duel'||cfg.mode==='tap')&&cfg[o]===id)cfg[o]=cfg['c'+p];
+ cfg['c'+p]=id;save();paintMenu();if(cfg.mode==='online'&&net.role==='guest')send({t:'ch',ch:cfg.c0})});
+$('ladder').addEventListener('click',e=>{const b=e.target.closest('.step');if(!b||b.disabled)return;cfg.tsel=+b.dataset.i;save();paintMenu()});
+$('tourReset').addEventListener('click',e=>{const b=e.currentTarget;
+ if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Sûr ? Touche encore pour effacer la progression de ce niveau';setTimeout(()=>{b.dataset.arm='';b.textContent='Recommencer le tournoi'},4000);return}
+ b.dataset.arm='';b.textContent='Recommencer le tournoi';cfg.tr[cfg.lv]={st:0,gl:false};cfg.tsel=null;save();paintMenu()});
 $('in0').addEventListener('input',e=>{cfg.n0=e.target.value});$('in1').addEventListener('input',e=>{cfg.n1=e.target.value});
 $('inMe').addEventListener('input',e=>{cfg.me=e.target.value;save()});
 $('hostBtn').addEventListener('click',host);$('joinBtn').addEventListener('click',join);
