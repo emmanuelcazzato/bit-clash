@@ -245,7 +245,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
     <div class="card">
       <h1>Bit Clash</h1>
       <p class="sub">Un duel la nuit, à l'intérieur d'un ordinateur. Chaque coup porté est une conversion binaire juste ; chaque erreur part dans la liste « À revoir ».</p>
-      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="duel">Duel · 1 clavier</button><button data-v="tap">Même écran · tactile</button><button data-v="online">En ligne · 2 téléphones</button><button data-v="solo">Solo · contre l'ordi</button></div></div>
+      <div class="row"><span>Mode</span><div class="seg" data-k="mode"><button data-v="duel">Duel · 1 clavier</button><button data-v="tap">Même écran · tactile</button><button data-v="online">En ligne · 2 appareils</button><button data-v="solo">Solo · contre l'ordi</button></div></div>
       <div id="netBox" hidden>
         <div class="row"><span>Ton nom</span><div class="names"><input id="inMe" maxlength="14" placeholder="Ton prénom" aria-label="Ton nom"></div></div>
         <div class="row"><span>Partie</span><div class="seg"><button id="hostBtn">Créer une partie</button><input id="code" maxlength="4" placeholder="Code" aria-label="Code de la partie" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinBtn">Rejoindre</button><button id="quitBtn" hidden>Se déconnecter</button></div></div>
@@ -338,7 +338,7 @@ function paintMenu(){
  $('help').textContent={
   duel:`Joueur 1 : ${e8?'Q W E R + ':''}A S D F pour basculer les interrupteurs, Espace pour valider. Joueur 2 : ${e8?'U I O P + ':''}H J K L, Entrée pour valider. En « binaire → décimal », on tape directement la touche de la bonne réponse. Une erreur étourdit 2 secondes et part dans « À revoir ». La souris sert à l'enseignant·e pour les bonus d'équipe.`,
   tap:`Deux joueurs face à face, le téléphone ou la tablette posé à plat entre eux (en mode portrait). Chacun bascule ses interrupteurs sur sa moitié d'écran, puis Valider. Une erreur étourdit 2 secondes.`,
-  online:`Chacun sur son téléphone, ouvert sur ce site. L'hôte choisit les réglages et lance le combat. Les deux appareils se parlent via un relais gratuit en HTTPS, sans connexion directe entre eux : ça passe sur les réseaux d'école qui bloquent le pair-à-pair.`,
+  online:`Chacun sur son appareil, téléphone, tablette ou ordinateur, ouvert sur ce site. L'hôte choisit les réglages et lance le combat. Les deux appareils se parlent via un relais gratuit en HTTPS, sans connexion directe entre eux : ça passe sur les réseaux d'école qui bloquent le pair-à-pair.`,
   solo:`Bascule les interrupteurs (clic, toucher, ou ${e8?'Q W E R + ':''}A S D F), puis Valider (Entrée). Si tu te trompes ou si le temps s'écoule, Alan Turing frappe.`}[m];
  const st=$('start');st.disabled=on&&!(net.role==='host'&&linked());
  st.textContent=!on?'Combattre ! (Entrée)':net.role==='host'?(linked()?`Combattre contre ${net.other} !`:'En attente de ton adversaire…'):gu?'L’hôte va lancer le combat…':'Crée ou rejoins une partie';
