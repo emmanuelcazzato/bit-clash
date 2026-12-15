@@ -11,7 +11,10 @@ const BCFACE = (() => {
   const docs = new Map(), imgs = new Map(), faces = new Set();
   // état des deux combattants, rempli par le jeu (stress, parole, soulagement, cible du regard)
   const fighter = [0, 1].map(() => ({ stress: 0, talkUntil: 0, soulage: false, look: [0.6, 0], ver: 0 }));
-  const has = id => ok && !!RIGS[id];
+  // Grace Hopper : sprite repos refait en pied, visage plus petit que l'ancien rig OpenBone.
+  // Surcouche retirée (patch rectangulaire décalé) : portrait fixe propre tiré du sprite,
+  // jusqu'à une planche en couches alignée sur le nouveau visage.
+  const has = id => ok && id !== 'hopper' && !!RIGS[id];
   function doc(id) {
     if (!docs.has(id)) {
       const d = OB.deserialize(RIGS[id].doc);
