@@ -1,0 +1,1111 @@
+{
+  "format": "openbone",
+  "version": 1,
+  "name": "visage-hamilton",
+  "width": 58,
+  "height": 52,
+  "originX": 0,
+  "originY": 0,
+  "background": null,
+  "fps": 30,
+  "images": [
+    {
+      "id": "img_689d5ae",
+      "name": "tete",
+      "src": "hamilton/tete.png",
+      "width": 58,
+      "height": 52
+    },
+    {
+      "id": "img_ttkz7ai",
+      "name": "blanc-g",
+      "src": "hamilton/blanc-g.png",
+      "width": 44,
+      "height": 36
+    },
+    {
+      "id": "img_ij8u6al",
+      "name": "pupille-g",
+      "src": "hamilton/pupille-g.png",
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "img_uh3mnan",
+      "name": "contour-g",
+      "src": "hamilton/contour-g.png",
+      "width": 44,
+      "height": 36
+    },
+    {
+      "id": "img_5efu6ap",
+      "name": "paupiere-leger-g",
+      "src": "hamilton/paupiere-leger-g.png",
+      "width": 44,
+      "height": 36
+    },
+    {
+      "id": "img_z8dtkaq",
+      "name": "paupiere-mi-g",
+      "src": "hamilton/paupiere-mi-g.png",
+      "width": 44,
+      "height": 36
+    },
+    {
+      "id": "img_1tzitar",
+      "name": "paupiere-fermee-g",
+      "src": "hamilton/paupiere-fermee-g.png",
+      "width": 44,
+      "height": 36
+    },
+    {
+      "id": "img_zv3lxav",
+      "name": "blanc-d",
+      "src": "hamilton/blanc-d.png",
+      "width": 41,
+      "height": 35
+    },
+    {
+      "id": "img_8v8ieay",
+      "name": "pupille-d",
+      "src": "hamilton/pupille-d.png",
+      "width": 18,
+      "height": 18
+    },
+    {
+      "id": "img_gd01ab0",
+      "name": "contour-d",
+      "src": "hamilton/contour-d.png",
+      "width": 41,
+      "height": 35
+    },
+    {
+      "id": "img_qi95kb2",
+      "name": "paupiere-leger-d",
+      "src": "hamilton/paupiere-leger-d.png",
+      "width": 41,
+      "height": 35
+    },
+    {
+      "id": "img_xbqxib3",
+      "name": "paupiere-mi-d",
+      "src": "hamilton/paupiere-mi-d.png",
+      "width": 41,
+      "height": 35
+    },
+    {
+      "id": "img_ujl6lb4",
+      "name": "paupiere-fermee-d",
+      "src": "hamilton/paupiere-fermee-d.png",
+      "width": 41,
+      "height": 35
+    },
+    {
+      "id": "img_hcggeb7",
+      "name": "sourcil-g",
+      "src": "hamilton/sourcil-g.png",
+      "width": 46,
+      "height": 46
+    },
+    {
+      "id": "img_8i8maba",
+      "name": "sourcil-d",
+      "src": "hamilton/sourcil-d.png",
+      "width": 39,
+      "height": 39
+    },
+    {
+      "id": "img_nfu9nbc",
+      "name": "lunettes",
+      "src": "hamilton/lunettes.png",
+      "width": 58,
+      "height": 52
+    },
+    {
+      "id": "img_bbpi7bf",
+      "name": "bouche-fermee",
+      "src": "hamilton/bouche-fermee.png",
+      "width": 66,
+      "height": 52
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      {
+        "id": "bone_jrpdxab",
+        "name": "root",
+        "parent": null,
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_1o428ac",
+        "name": "tete",
+        "parent": "bone_jrpdxab",
+        "length": 0,
+        "x": 29,
+        "y": -26,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_pq9praf",
+        "name": "oeil-g",
+        "parent": "bone_1o428ac",
+        "length": 0,
+        "x": -11,
+        "y": 7.2,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_ke7qmag",
+        "name": "pupille-g",
+        "parent": "bone_pq9praf",
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_w193kas",
+        "name": "oeil-d",
+        "parent": "bone_1o428ac",
+        "length": 0,
+        "x": 14.4,
+        "y": 7,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_iagfdat",
+        "name": "pupille-d",
+        "parent": "bone_w193kas",
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_s8j2ob5",
+        "name": "sourcil-g",
+        "parent": "bone_1o428ac",
+        "length": 0,
+        "x": -10,
+        "y": 18.25,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_a861vb8",
+        "name": "sourcil-d",
+        "parent": "bone_1o428ac",
+        "length": 0,
+        "x": 15.5,
+        "y": 16,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_rgm7abd",
+        "name": "bouche",
+        "parent": "bone_1o428ac",
+        "length": 0,
+        "x": 1,
+        "y": -17,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot_jiw1gad",
+        "name": "tete",
+        "bone": "bone_1o428ac",
+        "color": "#ffffff",
+        "attachment": "tete",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_t94qzah",
+        "name": "blanc-g",
+        "bone": "bone_pq9praf",
+        "color": "#ffffff",
+        "attachment": "blanc",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_0nissaj",
+        "name": "detourage-g",
+        "bone": "bone_pq9praf",
+        "color": "#ffffff",
+        "attachment": "detourage",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_pr1pzak",
+        "name": "pupille-g",
+        "bone": "bone_ke7qmag",
+        "color": "#ffffff",
+        "attachment": "pupille",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_ni8kham",
+        "name": "contour-g",
+        "bone": "bone_pq9praf",
+        "color": "#ffffff",
+        "attachment": "contour",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_x3nu7ao",
+        "name": "paupiere-g",
+        "bone": "bone_pq9praf",
+        "color": "#ffffff",
+        "attachment": "leger",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_3swe0au",
+        "name": "blanc-d",
+        "bone": "bone_w193kas",
+        "color": "#ffffff",
+        "attachment": "blanc",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_zpdfoaw",
+        "name": "detourage-d",
+        "bone": "bone_w193kas",
+        "color": "#ffffff",
+        "attachment": "detourage",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_226qgax",
+        "name": "pupille-d",
+        "bone": "bone_iagfdat",
+        "color": "#ffffff",
+        "attachment": "pupille",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_w2qoaaz",
+        "name": "contour-d",
+        "bone": "bone_w193kas",
+        "color": "#ffffff",
+        "attachment": "contour",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_aglh1b1",
+        "name": "paupiere-d",
+        "bone": "bone_w193kas",
+        "color": "#ffffff",
+        "attachment": "leger",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_qte8vb6",
+        "name": "sourcil-g",
+        "bone": "bone_s8j2ob5",
+        "color": "#ffffff",
+        "attachment": "sourcil",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_a24c7b9",
+        "name": "sourcil-d",
+        "bone": "bone_a861vb8",
+        "color": "#ffffff",
+        "attachment": "sourcil",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_eehjibb",
+        "name": "lunettes",
+        "bone": "bone_1o428ac",
+        "color": "#ffffff",
+        "attachment": "lunettes",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_mx7jdbe",
+        "name": "bouche",
+        "bone": "bone_rgm7abd",
+        "color": "#ffffff",
+        "attachment": "fermee",
+        "blend": "normal"
+      }
+    ],
+    "skins": [
+      {
+        "id": "skin_default",
+        "name": "default",
+        "attachments": {
+          "slot_jiw1gad": {
+            "tete": {
+              "type": "region",
+              "name": "tete",
+              "image": "img_689d5ae",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 58,
+              "height": 52,
+              "color": "#ffffff"
+            }
+          },
+          "slot_t94qzah": {
+            "blanc": {
+              "type": "region",
+              "name": "blanc",
+              "image": "img_ttkz7ai",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 22,
+              "height": 18,
+              "color": "#ffffff"
+            }
+          },
+          "slot_pr1pzak": {
+            "pupille": {
+              "type": "region",
+              "name": "pupille",
+              "image": "img_ij8u6al",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 9,
+              "height": 9,
+              "color": "#ffffff"
+            }
+          },
+          "slot_0nissaj": {
+            "detourage": {
+              "type": "clipping",
+              "name": "detourage",
+              "vertices": [
+                -6,
+                -0.46,
+                -5.31,
+                0.66,
+                -4.55,
+                1.61,
+                -3.72,
+                2.38,
+                -2.83,
+                2.99,
+                -1.91,
+                3.42,
+                -0.96,
+                3.68,
+                0,
+                3.76,
+                0.96,
+                3.68,
+                1.91,
+                3.42,
+                2.83,
+                2.99,
+                3.72,
+                2.38,
+                4.55,
+                1.61,
+                5.31,
+                0.66,
+                6,
+                -0.46,
+                5.31,
+                -1.36,
+                4.55,
+                -2.13,
+                3.72,
+                -2.76,
+                2.83,
+                -3.25,
+                1.91,
+                -3.6,
+                0.96,
+                -3.81,
+                0,
+                -3.88,
+                -0.96,
+                -3.81,
+                -1.91,
+                -3.6,
+                -2.83,
+                -3.25,
+                -3.72,
+                -2.76,
+                -4.55,
+                -2.13,
+                -5.31,
+                -1.36
+              ],
+              "end": "slot_pr1pzak"
+            }
+          },
+          "slot_ni8kham": {
+            "contour": {
+              "type": "region",
+              "name": "contour",
+              "image": "img_uh3mnan",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 22,
+              "height": 18,
+              "color": "#ffffff"
+            }
+          },
+          "slot_x3nu7ao": {
+            "leger": {
+              "type": "region",
+              "name": "leger",
+              "image": "img_5efu6ap",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 22,
+              "height": 18,
+              "color": "#ffffff"
+            },
+            "mi": {
+              "type": "region",
+              "name": "mi",
+              "image": "img_z8dtkaq",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 22,
+              "height": 18,
+              "color": "#ffffff"
+            },
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_1tzitar",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 22,
+              "height": 18,
+              "color": "#ffffff"
+            }
+          },
+          "slot_3swe0au": {
+            "blanc": {
+              "type": "region",
+              "name": "blanc",
+              "image": "img_zv3lxav",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 20.5,
+              "height": 17.5,
+              "color": "#ffffff"
+            }
+          },
+          "slot_226qgax": {
+            "pupille": {
+              "type": "region",
+              "name": "pupille",
+              "image": "img_8v8ieay",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 9,
+              "height": 9,
+              "color": "#ffffff"
+            }
+          },
+          "slot_zpdfoaw": {
+            "detourage": {
+              "type": "clipping",
+              "name": "detourage",
+              "vertices": [
+                -5.2,
+                -0.44,
+                -4.6,
+                0.65,
+                -3.94,
+                1.57,
+                -3.22,
+                2.32,
+                -2.46,
+                2.91,
+                -1.66,
+                3.33,
+                -0.83,
+                3.58,
+                0,
+                3.66,
+                0.83,
+                3.58,
+                1.66,
+                3.33,
+                2.46,
+                2.91,
+                3.22,
+                2.32,
+                3.94,
+                1.57,
+                4.6,
+                0.65,
+                5.2,
+                -0.44,
+                4.6,
+                -1.33,
+                3.94,
+                -2.08,
+                3.22,
+                -2.69,
+                2.46,
+                -3.16,
+                1.66,
+                -3.5,
+                0.83,
+                -3.71,
+                0,
+                -3.77,
+                -0.83,
+                -3.71,
+                -1.66,
+                -3.5,
+                -2.46,
+                -3.16,
+                -3.22,
+                -2.69,
+                -3.94,
+                -2.08,
+                -4.6,
+                -1.33
+              ],
+              "end": "slot_226qgax"
+            }
+          },
+          "slot_w2qoaaz": {
+            "contour": {
+              "type": "region",
+              "name": "contour",
+              "image": "img_gd01ab0",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 20.5,
+              "height": 17.5,
+              "color": "#ffffff"
+            }
+          },
+          "slot_aglh1b1": {
+            "leger": {
+              "type": "region",
+              "name": "leger",
+              "image": "img_qi95kb2",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 20.5,
+              "height": 17.5,
+              "color": "#ffffff"
+            },
+            "mi": {
+              "type": "region",
+              "name": "mi",
+              "image": "img_xbqxib3",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 20.5,
+              "height": 17.5,
+              "color": "#ffffff"
+            },
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_ujl6lb4",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 20.5,
+              "height": 17.5,
+              "color": "#ffffff"
+            }
+          },
+          "slot_qte8vb6": {
+            "sourcil": {
+              "type": "region",
+              "name": "sourcil",
+              "image": "img_hcggeb7",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 23,
+              "height": 23,
+              "color": "#ffffff"
+            }
+          },
+          "slot_a24c7b9": {
+            "sourcil": {
+              "type": "region",
+              "name": "sourcil",
+              "image": "img_8i8maba",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 19.5,
+              "height": 19.5,
+              "color": "#ffffff"
+            }
+          },
+          "slot_eehjibb": {
+            "lunettes": {
+              "type": "region",
+              "name": "lunettes",
+              "image": "img_nfu9nbc",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 58,
+              "height": 52,
+              "color": "#ffffff"
+            }
+          },
+          "slot_mx7jdbe": {
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_bbpi7bf",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 33,
+              "height": 26,
+              "color": "#ffffff"
+            }
+          }
+        }
+      }
+    ],
+    "ik": [],
+    "transform": [],
+    "path": [],
+    "physics": []
+  },
+  "events": [],
+  "animations": [
+    {
+      "id": "anim_pfbm0bg",
+      "name": "yeux-repos",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_x3nu7ao",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_aglh1b1",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_5deqgbh",
+      "name": "clignement",
+      "duration": 0.2,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_x3nu7ao",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.05,
+              "value": "fermee",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.12,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.18,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_aglh1b1",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.05,
+              "value": "fermee",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.12,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.18,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_ho81zbi",
+      "name": "yeux-grands",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_x3nu7ao",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": null,
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_aglh1b1",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": null,
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_5aylmbj",
+      "name": "yeux-fermes",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_x3nu7ao",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_aglh1b1",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_kdwn4bk",
+      "name": "bouche-fermee",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_mx7jdbe",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "stateMachines": [
+    {
+      "id": "sm_dv5wtbl",
+      "name": "visage",
+      "inputs": [
+        {
+          "id": "in_8nvi8bm",
+          "name": "regardX",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_t8am2bn",
+          "name": "regardY",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_invblbo",
+          "name": "stress",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_hqdtlbp",
+          "name": "parle",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "id": "in_mfobhbq",
+          "name": "soulage",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "id": "in_rk194br",
+          "name": "cligne",
+          "type": "trigger",
+          "default": false
+        }
+      ],
+      "bindings": [
+        {
+          "id": "bind_pjalkbx",
+          "input": "in_8nvi8bm",
+          "target": "bone",
+          "object": "bone_ke7qmag",
+          "property": "x",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": -1.95,
+          "outMax": 1.95
+        },
+        {
+          "id": "bind_vaeooby",
+          "input": "in_t8am2bn",
+          "target": "bone",
+          "object": "bone_ke7qmag",
+          "property": "y",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": 1.67,
+          "outMax": -1.67
+        },
+        {
+          "id": "bind_i10c2bz",
+          "input": "in_8nvi8bm",
+          "target": "bone",
+          "object": "bone_iagfdat",
+          "property": "x",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": -1.35,
+          "outMax": 1.35
+        },
+        {
+          "id": "bind_yxglzc0",
+          "input": "in_t8am2bn",
+          "target": "bone",
+          "object": "bone_iagfdat",
+          "property": "y",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": 1.63,
+          "outMax": -1.63
+        }
+      ],
+      "layers": [
+        {
+          "id": "sm_dv5wtbl_layer1",
+          "name": "yeux",
+          "entry": "st_9ljiwbs",
+          "states": [
+            {
+              "id": "st_9ljiwbs",
+              "name": "ouverts",
+              "type": "animation",
+              "animation": "anim_pfbm0bg",
+              "loop": true,
+              "speed": 1,
+              "x": 160,
+              "y": 80
+            },
+            {
+              "id": "st_bmyf6bt",
+              "name": "clignement",
+              "type": "animation",
+              "animation": "anim_5deqgbh",
+              "loop": false,
+              "speed": 1,
+              "onComplete": "st_9ljiwbs",
+              "x": 340,
+              "y": 80
+            }
+          ],
+          "transitions": [
+            {
+              "id": "tr_bpbpxbu",
+              "from": "st_9ljiwbs",
+              "to": "st_bmyf6bt",
+              "conditions": [
+                {
+                  "input": "in_rk194br",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            }
+          ]
+        },
+        {
+          "id": "layer_68kg3bv",
+          "name": "bouche",
+          "entry": "st_itsvcbw",
+          "states": [
+            {
+              "id": "st_itsvcbw",
+              "name": "fermee",
+              "type": "animation",
+              "animation": "anim_kdwn4bk",
+              "loop": true,
+              "speed": 1,
+              "x": 160,
+              "y": 80
+            }
+          ],
+          "transitions": []
+        }
+      ],
+      "listeners": [],
+      "scripts": []
+    }
+  ],
+  "scripts": []
+}

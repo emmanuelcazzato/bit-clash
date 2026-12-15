@@ -1,0 +1,14 @@
+{
+  "name": "bit-clash-visages",
+  "private": true,
+  "type": "module",
+  "description": "Outils de fabrication des visages animés de Bit Clash (couches, rigs OpenBone, runtime embarqué).",
+  "license": "MIT",
+  "dependencies": {
+    "@openbone/core": "0.4.20",
+    "@openbone/runtime": "0.4.20",
+    "@openbone/render-canvas": "0.4.20",
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,1699 @@
+{
+  "format": "openbone",
+  "version": 1,
+  "name": "visage-turing",
+  "width": 64,
+  "height": 56,
+  "originX": 0,
+  "originY": 0,
+  "background": null,
+  "fps": 30,
+  "images": [
+    {
+      "id": "img_gmfqe2o",
+      "name": "tete",
+      "src": "turing/tete.png",
+      "width": 64,
+      "height": 56
+    },
+    {
+      "id": "img_43azf2s",
+      "name": "blanc-g",
+      "src": "turing/blanc-g.png",
+      "width": 50,
+      "height": 34
+    },
+    {
+      "id": "img_2pqns2v",
+      "name": "pupille-g",
+      "src": "turing/pupille-g.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "img_1bc7i2x",
+      "name": "contour-g",
+      "src": "turing/contour-g.png",
+      "width": 50,
+      "height": 34
+    },
+    {
+      "id": "img_7s77j2z",
+      "name": "paupiere-leger-g",
+      "src": "turing/paupiere-leger-g.png",
+      "width": 50,
+      "height": 34
+    },
+    {
+      "id": "img_zi4zj30",
+      "name": "paupiere-mi-g",
+      "src": "turing/paupiere-mi-g.png",
+      "width": 50,
+      "height": 34
+    },
+    {
+      "id": "img_zksqf31",
+      "name": "paupiere-fermee-g",
+      "src": "turing/paupiere-fermee-g.png",
+      "width": 50,
+      "height": 34
+    },
+    {
+      "id": "img_yjr7m35",
+      "name": "blanc-d",
+      "src": "turing/blanc-d.png",
+      "width": 48,
+      "height": 34
+    },
+    {
+      "id": "img_ljy4s38",
+      "name": "pupille-d",
+      "src": "turing/pupille-d.png",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "img_rmczf3a",
+      "name": "contour-d",
+      "src": "turing/contour-d.png",
+      "width": 48,
+      "height": 34
+    },
+    {
+      "id": "img_2ftpf3c",
+      "name": "paupiere-leger-d",
+      "src": "turing/paupiere-leger-d.png",
+      "width": 48,
+      "height": 34
+    },
+    {
+      "id": "img_3gfze3d",
+      "name": "paupiere-mi-d",
+      "src": "turing/paupiere-mi-d.png",
+      "width": 48,
+      "height": 34
+    },
+    {
+      "id": "img_2dgp53e",
+      "name": "paupiere-fermee-d",
+      "src": "turing/paupiere-fermee-d.png",
+      "width": 48,
+      "height": 34
+    },
+    {
+      "id": "img_nub7v3h",
+      "name": "sourcil-g",
+      "src": "turing/sourcil-g.png",
+      "width": 54,
+      "height": 54
+    },
+    {
+      "id": "img_ynuw63k",
+      "name": "sourcil-d",
+      "src": "turing/sourcil-d.png",
+      "width": 60,
+      "height": 60
+    },
+    {
+      "id": "img_19hma3n",
+      "name": "bouche-fermee",
+      "src": "turing/bouche-fermee.png",
+      "width": 76,
+      "height": 60
+    },
+    {
+      "id": "img_sveb83o",
+      "name": "bouche-parole",
+      "src": "turing/bouche-parole.png",
+      "width": 76,
+      "height": 60
+    },
+    {
+      "id": "img_jj1yc3p",
+      "name": "bouche-panique",
+      "src": "turing/bouche-panique.png",
+      "width": 76,
+      "height": 60
+    }
+  ],
+  "skeleton": {
+    "bones": [
+      {
+        "id": "bone_pea4j2l",
+        "name": "root",
+        "parent": null,
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_1wpw82m",
+        "name": "tete",
+        "parent": "bone_pea4j2l",
+        "length": 0,
+        "x": 32,
+        "y": -28,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_acxp82p",
+        "name": "oeil-g",
+        "parent": "bone_1wpw82m",
+        "length": 0,
+        "x": -13.5,
+        "y": 9.5,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_rk0882q",
+        "name": "pupille-g",
+        "parent": "bone_acxp82p",
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_oqtag32",
+        "name": "oeil-d",
+        "parent": "bone_1wpw82m",
+        "length": 0,
+        "x": 12,
+        "y": 10,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_dje9o33",
+        "name": "pupille-d",
+        "parent": "bone_oqtag32",
+        "length": 0,
+        "x": 0,
+        "y": 0,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_d9l4y3f",
+        "name": "sourcil-g",
+        "parent": "bone_1wpw82m",
+        "length": 0,
+        "x": -14,
+        "y": 14.75,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_9ols73i",
+        "name": "sourcil-d",
+        "parent": "bone_1wpw82m",
+        "length": 0,
+        "x": 13.5,
+        "y": 16.25,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      },
+      {
+        "id": "bone_oibi03l",
+        "name": "bouche",
+        "parent": "bone_1wpw82m",
+        "length": 0,
+        "x": 0,
+        "y": -15,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "shearX": 0,
+        "shearY": 0,
+        "inherit": "normal"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot_9405u2n",
+        "name": "tete",
+        "bone": "bone_1wpw82m",
+        "color": "#ffffff",
+        "attachment": "tete",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_9lime2r",
+        "name": "blanc-g",
+        "bone": "bone_acxp82p",
+        "color": "#ffffff",
+        "attachment": "blanc",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_1y3jj2t",
+        "name": "detourage-g",
+        "bone": "bone_acxp82p",
+        "color": "#ffffff",
+        "attachment": "detourage",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_qnc882u",
+        "name": "pupille-g",
+        "bone": "bone_rk0882q",
+        "color": "#ffffff",
+        "attachment": "pupille",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_kjivt2w",
+        "name": "contour-g",
+        "bone": "bone_acxp82p",
+        "color": "#ffffff",
+        "attachment": "contour",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_za6d42y",
+        "name": "paupiere-g",
+        "bone": "bone_acxp82p",
+        "color": "#ffffff",
+        "attachment": "leger",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_l1kc834",
+        "name": "blanc-d",
+        "bone": "bone_oqtag32",
+        "color": "#ffffff",
+        "attachment": "blanc",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_maxl236",
+        "name": "detourage-d",
+        "bone": "bone_oqtag32",
+        "color": "#ffffff",
+        "attachment": "detourage",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_wkti937",
+        "name": "pupille-d",
+        "bone": "bone_dje9o33",
+        "color": "#ffffff",
+        "attachment": "pupille",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_wzo3d39",
+        "name": "contour-d",
+        "bone": "bone_oqtag32",
+        "color": "#ffffff",
+        "attachment": "contour",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_i30vy3b",
+        "name": "paupiere-d",
+        "bone": "bone_oqtag32",
+        "color": "#ffffff",
+        "attachment": "leger",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_r0bmz3g",
+        "name": "sourcil-g",
+        "bone": "bone_d9l4y3f",
+        "color": "#ffffff",
+        "attachment": "sourcil",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_htxyg3j",
+        "name": "sourcil-d",
+        "bone": "bone_9ols73i",
+        "color": "#ffffff",
+        "attachment": "sourcil",
+        "blend": "normal"
+      },
+      {
+        "id": "slot_d77id3m",
+        "name": "bouche",
+        "bone": "bone_oibi03l",
+        "color": "#ffffff",
+        "attachment": "fermee",
+        "blend": "normal"
+      }
+    ],
+    "skins": [
+      {
+        "id": "skin_default",
+        "name": "default",
+        "attachments": {
+          "slot_9405u2n": {
+            "tete": {
+              "type": "region",
+              "name": "tete",
+              "image": "img_gmfqe2o",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 64,
+              "height": 56,
+              "color": "#ffffff"
+            }
+          },
+          "slot_9lime2r": {
+            "blanc": {
+              "type": "region",
+              "name": "blanc",
+              "image": "img_43azf2s",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 25,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_qnc882u": {
+            "pupille": {
+              "type": "region",
+              "name": "pupille",
+              "image": "img_2pqns2v",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 8,
+              "height": 8,
+              "color": "#ffffff"
+            }
+          },
+          "slot_1y3jj2t": {
+            "detourage": {
+              "type": "clipping",
+              "name": "detourage",
+              "vertices": [
+                -7.5,
+                -0.4,
+                -6.64,
+                0.58,
+                -5.69,
+                1.4,
+                -4.65,
+                2.07,
+                -3.54,
+                2.59,
+                -2.39,
+                2.97,
+                -1.2,
+                3.19,
+                0,
+                3.27,
+                1.2,
+                3.19,
+                2.39,
+                2.97,
+                3.54,
+                2.59,
+                4.65,
+                2.07,
+                5.69,
+                1.4,
+                6.64,
+                0.58,
+                7.5,
+                -0.4,
+                6.64,
+                -1.18,
+                5.69,
+                -1.85,
+                4.65,
+                -2.4,
+                3.54,
+                -2.82,
+                2.39,
+                -3.12,
+                1.2,
+                -3.31,
+                0,
+                -3.37,
+                -1.2,
+                -3.31,
+                -2.39,
+                -3.12,
+                -3.54,
+                -2.82,
+                -4.65,
+                -2.4,
+                -5.69,
+                -1.85,
+                -6.64,
+                -1.18
+              ],
+              "end": "slot_qnc882u"
+            }
+          },
+          "slot_kjivt2w": {
+            "contour": {
+              "type": "region",
+              "name": "contour",
+              "image": "img_1bc7i2x",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 25,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_za6d42y": {
+            "leger": {
+              "type": "region",
+              "name": "leger",
+              "image": "img_7s77j2z",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 25,
+              "height": 17,
+              "color": "#ffffff"
+            },
+            "mi": {
+              "type": "region",
+              "name": "mi",
+              "image": "img_zi4zj30",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 25,
+              "height": 17,
+              "color": "#ffffff"
+            },
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_zksqf31",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 25,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_l1kc834": {
+            "blanc": {
+              "type": "region",
+              "name": "blanc",
+              "image": "img_yjr7m35",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 24,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_wkti937": {
+            "pupille": {
+              "type": "region",
+              "name": "pupille",
+              "image": "img_ljy4s38",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 8,
+              "height": 8,
+              "color": "#ffffff"
+            }
+          },
+          "slot_maxl236": {
+            "detourage": {
+              "type": "clipping",
+              "name": "detourage",
+              "vertices": [
+                -7,
+                -0.4,
+                -6.2,
+                0.58,
+                -5.31,
+                1.4,
+                -4.34,
+                2.07,
+                -3.31,
+                2.59,
+                -2.23,
+                2.97,
+                -1.12,
+                3.19,
+                0,
+                3.27,
+                1.12,
+                3.19,
+                2.23,
+                2.97,
+                3.31,
+                2.59,
+                4.34,
+                2.07,
+                5.31,
+                1.4,
+                6.2,
+                0.58,
+                7,
+                -0.4,
+                6.2,
+                -1.18,
+                5.31,
+                -1.85,
+                4.34,
+                -2.4,
+                3.31,
+                -2.82,
+                2.23,
+                -3.12,
+                1.12,
+                -3.31,
+                0,
+                -3.37,
+                -1.12,
+                -3.31,
+                -2.23,
+                -3.12,
+                -3.31,
+                -2.82,
+                -4.34,
+                -2.4,
+                -5.31,
+                -1.85,
+                -6.2,
+                -1.18
+              ],
+              "end": "slot_wkti937"
+            }
+          },
+          "slot_wzo3d39": {
+            "contour": {
+              "type": "region",
+              "name": "contour",
+              "image": "img_rmczf3a",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 24,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_i30vy3b": {
+            "leger": {
+              "type": "region",
+              "name": "leger",
+              "image": "img_2ftpf3c",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 24,
+              "height": 17,
+              "color": "#ffffff"
+            },
+            "mi": {
+              "type": "region",
+              "name": "mi",
+              "image": "img_3gfze3d",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 24,
+              "height": 17,
+              "color": "#ffffff"
+            },
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_2dgp53e",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 24,
+              "height": 17,
+              "color": "#ffffff"
+            }
+          },
+          "slot_r0bmz3g": {
+            "sourcil": {
+              "type": "region",
+              "name": "sourcil",
+              "image": "img_nub7v3h",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 27,
+              "height": 27,
+              "color": "#ffffff"
+            }
+          },
+          "slot_htxyg3j": {
+            "sourcil": {
+              "type": "region",
+              "name": "sourcil",
+              "image": "img_ynuw63k",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 30,
+              "height": 30,
+              "color": "#ffffff"
+            }
+          },
+          "slot_d77id3m": {
+            "fermee": {
+              "type": "region",
+              "name": "fermee",
+              "image": "img_19hma3n",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 38,
+              "height": 30,
+              "color": "#ffffff"
+            },
+            "parole": {
+              "type": "region",
+              "name": "parole",
+              "image": "img_sveb83o",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 38,
+              "height": 30,
+              "color": "#ffffff"
+            },
+            "panique": {
+              "type": "region",
+              "name": "panique",
+              "image": "img_jj1yc3p",
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "scaleX": 1,
+              "scaleY": 1,
+              "width": 38,
+              "height": 30,
+              "color": "#ffffff"
+            }
+          }
+        }
+      }
+    ],
+    "ik": [],
+    "transform": [],
+    "path": [],
+    "physics": []
+  },
+  "events": [],
+  "animations": [
+    {
+      "id": "anim_3ox963q",
+      "name": "yeux-repos",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_za6d42y",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_i30vy3b",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_uay7j3r",
+      "name": "clignement",
+      "duration": 0.2,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_za6d42y",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.05,
+              "value": "fermee",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.12,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.18,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_i30vy3b",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.05,
+              "value": "fermee",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.12,
+              "value": "mi",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.18,
+              "value": "leger",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_dbvhr3s",
+      "name": "yeux-grands",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_za6d42y",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": null,
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_i30vy3b",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": null,
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_0uqpu3t",
+      "name": "yeux-fermes",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_za6d42y",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "slot",
+          "id": "slot_i30vy3b",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_5ul3p3u",
+      "name": "bouche-fermee",
+      "duration": 0.5,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_d77id3m",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_fc2mt3v",
+      "name": "parole",
+      "duration": 0.34,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_d77id3m",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "parole",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.09,
+              "value": "fermee",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.15,
+              "value": "parole",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.27,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_fvi703w",
+      "name": "panique",
+      "duration": 0.24,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_d77id3m",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "panique",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_1wpw82m",
+          "property": "x",
+          "keys": [
+            {
+              "time": 0,
+              "value": 32,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 0.06,
+              "value": 32.35,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 0.12,
+              "value": 31.65,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 0.18,
+              "value": 32.21,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 0.24,
+              "value": 32,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_d9l4y3f",
+          "property": "y",
+          "keys": [
+            {
+              "time": 0,
+              "value": 15.95,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_9ols73i",
+          "property": "y",
+          "keys": [
+            {
+              "time": 0,
+              "value": 17.45,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "anim_yyf083x",
+      "name": "soulagement",
+      "duration": 1.6,
+      "timelines": [
+        {
+          "target": "slot",
+          "id": "slot_d77id3m",
+          "property": "attachment",
+          "keys": [
+            {
+              "time": 0,
+              "value": "fermee",
+              "curve": "stepped"
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_1wpw82m",
+          "property": "y",
+          "keys": [
+            {
+              "time": 0,
+              "value": -27,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": -28.3,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            },
+            {
+              "time": 1.6,
+              "value": -27,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_d9l4y3f",
+          "property": "y",
+          "keys": [
+            {
+              "time": 0,
+              "value": 16.35,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "target": "bone",
+          "id": "bone_9ols73i",
+          "property": "y",
+          "keys": [
+            {
+              "time": 0,
+              "value": 17.85,
+              "curve": [
+                0.42,
+                0,
+                0.58,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "events": []
+    }
+  ],
+  "stateMachines": [
+    {
+      "id": "sm_wiig93y",
+      "name": "visage",
+      "inputs": [
+        {
+          "id": "in_2ouby3z",
+          "name": "regardX",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_9w7hf40",
+          "name": "regardY",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_pcc2k41",
+          "name": "stress",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "id": "in_6fekt42",
+          "name": "parle",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "id": "in_nv85e43",
+          "name": "soulage",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "id": "in_21zdg44",
+          "name": "cligne",
+          "type": "trigger",
+          "default": false
+        }
+      ],
+      "bindings": [
+        {
+          "id": "bind_rb4iv4v",
+          "input": "in_2ouby3z",
+          "target": "bone",
+          "object": "bone_rk0882q",
+          "property": "x",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": -3.45,
+          "outMax": 3.45
+        },
+        {
+          "id": "bind_5yepm4w",
+          "input": "in_9w7hf40",
+          "target": "bone",
+          "object": "bone_rk0882q",
+          "property": "y",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": 1.45,
+          "outMax": -1.45
+        },
+        {
+          "id": "bind_gvikx4x",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_rk0882q",
+          "property": "scaleX",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 1,
+          "outMax": 0.8
+        },
+        {
+          "id": "bind_jvph54y",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_rk0882q",
+          "property": "scaleY",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 1,
+          "outMax": 0.8
+        },
+        {
+          "id": "bind_qpvdg4z",
+          "input": "in_2ouby3z",
+          "target": "bone",
+          "object": "bone_dje9o33",
+          "property": "x",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": -3.07,
+          "outMax": 3.07
+        },
+        {
+          "id": "bind_5ucmw50",
+          "input": "in_9w7hf40",
+          "target": "bone",
+          "object": "bone_dje9o33",
+          "property": "y",
+          "inMin": -1,
+          "inMax": 1,
+          "outMin": 1.45,
+          "outMax": -1.45
+        },
+        {
+          "id": "bind_1bnhk51",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_dje9o33",
+          "property": "scaleX",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 1,
+          "outMax": 0.8
+        },
+        {
+          "id": "bind_0w08752",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_dje9o33",
+          "property": "scaleY",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 1,
+          "outMax": 0.8
+        },
+        {
+          "id": "bind_pis4c53",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_d9l4y3f",
+          "property": "rotation",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 0,
+          "outMax": 14
+        },
+        {
+          "id": "bind_j6o5m54",
+          "input": "in_pcc2k41",
+          "target": "bone",
+          "object": "bone_9ols73i",
+          "property": "rotation",
+          "inMin": 0,
+          "inMax": 1,
+          "outMin": 0,
+          "outMax": -14
+        }
+      ],
+      "layers": [
+        {
+          "id": "sm_wiig93y_layer1",
+          "name": "yeux",
+          "entry": "st_08cw545",
+          "states": [
+            {
+              "id": "st_08cw545",
+              "name": "ouverts",
+              "type": "animation",
+              "animation": "anim_3ox963q",
+              "loop": true,
+              "speed": 1,
+              "x": 160,
+              "y": 80
+            },
+            {
+              "id": "st_k4ikj46",
+              "name": "clignement",
+              "type": "animation",
+              "animation": "anim_uay7j3r",
+              "loop": false,
+              "speed": 1,
+              "onComplete": "st_08cw545",
+              "x": 340,
+              "y": 80
+            },
+            {
+              "id": "st_3l3lc4a",
+              "name": "grands",
+              "type": "animation",
+              "animation": "anim_dbvhr3s",
+              "loop": true,
+              "speed": 1,
+              "x": 520,
+              "y": 80
+            },
+            {
+              "id": "st_p75i84b",
+              "name": "soulages",
+              "type": "animation",
+              "animation": "anim_0uqpu3t",
+              "loop": true,
+              "speed": 1,
+              "x": 700,
+              "y": 80
+            }
+          ],
+          "transitions": [
+            {
+              "id": "tr_8kz0k47",
+              "from": "st_08cw545",
+              "to": "st_k4ikj46",
+              "conditions": [
+                {
+                  "input": "in_21zdg44",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_1j1az4c",
+              "from": "st_08cw545",
+              "to": "st_3l3lc4a",
+              "conditions": [
+                {
+                  "input": "in_pcc2k41",
+                  "op": ">=",
+                  "value": 0.7
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_0vpna4d",
+              "from": "st_3l3lc4a",
+              "to": "st_08cw545",
+              "conditions": [
+                {
+                  "input": "in_pcc2k41",
+                  "op": "<",
+                  "value": 0.7
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_gl41p4e",
+              "from": "st_3l3lc4a",
+              "to": "st_k4ikj46",
+              "conditions": [
+                {
+                  "input": "in_21zdg44",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_wbb454f",
+              "from": "st_08cw545",
+              "to": "st_p75i84b",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_ns9z34g",
+              "from": "st_3l3lc4a",
+              "to": "st_p75i84b",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_xbufd4h",
+              "from": "st_k4ikj46",
+              "to": "st_p75i84b",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_c42p14i",
+              "from": "st_p75i84b",
+              "to": "st_08cw545",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": false
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            }
+          ]
+        },
+        {
+          "id": "layer_izhrx48",
+          "name": "bouche",
+          "entry": "st_quspl49",
+          "states": [
+            {
+              "id": "st_quspl49",
+              "name": "fermee",
+              "type": "animation",
+              "animation": "anim_5ul3p3u",
+              "loop": true,
+              "speed": 1,
+              "x": 160,
+              "y": 80
+            },
+            {
+              "id": "st_bux5m4j",
+              "name": "parole",
+              "type": "animation",
+              "animation": "anim_fc2mt3v",
+              "loop": true,
+              "speed": 1,
+              "x": 340,
+              "y": 80
+            },
+            {
+              "id": "st_3plip4k",
+              "name": "panique",
+              "type": "animation",
+              "animation": "anim_fvi703w",
+              "loop": true,
+              "speed": 1,
+              "x": 520,
+              "y": 80
+            },
+            {
+              "id": "st_jf29s4l",
+              "name": "soulagement",
+              "type": "animation",
+              "animation": "anim_yyf083x",
+              "loop": true,
+              "speed": 1,
+              "x": 700,
+              "y": 80
+            }
+          ],
+          "transitions": [
+            {
+              "id": "tr_xrltd4m",
+              "from": "st_quspl49",
+              "to": "st_bux5m4j",
+              "conditions": [
+                {
+                  "input": "in_6fekt42",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_3oxul4n",
+              "from": "st_3plip4k",
+              "to": "st_bux5m4j",
+              "conditions": [
+                {
+                  "input": "in_6fekt42",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_n7sok4o",
+              "from": "st_bux5m4j",
+              "to": "st_quspl49",
+              "conditions": [
+                {
+                  "input": "in_6fekt42",
+                  "op": "==",
+                  "value": false
+                }
+              ],
+              "duration": 0,
+              "exitTime": null
+            },
+            {
+              "id": "tr_cnh6y4p",
+              "from": "st_quspl49",
+              "to": "st_3plip4k",
+              "conditions": [
+                {
+                  "input": "in_pcc2k41",
+                  "op": ">=",
+                  "value": 0.75
+                }
+              ],
+              "duration": 0.08,
+              "exitTime": null
+            },
+            {
+              "id": "tr_pdx5k4q",
+              "from": "st_3plip4k",
+              "to": "st_quspl49",
+              "conditions": [
+                {
+                  "input": "in_pcc2k41",
+                  "op": "<",
+                  "value": 0.75
+                }
+              ],
+              "duration": 0.12,
+              "exitTime": null
+            },
+            {
+              "id": "tr_6y8lr4r",
+              "from": "st_quspl49",
+              "to": "st_jf29s4l",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0.2,
+              "exitTime": null
+            },
+            {
+              "id": "tr_hi3ru4s",
+              "from": "st_bux5m4j",
+              "to": "st_jf29s4l",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0.2,
+              "exitTime": null
+            },
+            {
+              "id": "tr_5l1i54t",
+              "from": "st_3plip4k",
+              "to": "st_jf29s4l",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": true
+                }
+              ],
+              "duration": 0.2,
+              "exitTime": null
+            },
+            {
+              "id": "tr_vjiyd4u",
+              "from": "st_jf29s4l",
+              "to": "st_quspl49",
+              "conditions": [
+                {
+                  "input": "in_nv85e43",
+                  "op": "==",
+                  "value": false
+                }
+              ],
+              "duration": 0.2,
+              "exitTime": null
+            }
+          ]
+        }
+      ],
+      "listeners": [],
+      "scripts": []
+    }
+  ],
+  "scripts": []
+}
