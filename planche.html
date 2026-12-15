@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bit Clash · Planche de style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: planche de direction artistique, sobre, pour valider avant de coder
+   IDEA: l'intérieur d'un ordinateur la nuit, comme une planche de BD épinglée sur la carte mère
+   PICTURE: l'arène avec Ada Lovelace contre Alan Turing en BD, puis les six pionniers et leurs quatre poses
+   COLOUR and TYPE: palette de Gramm'Clash (Nuit, Violet, Or, Lune) + bleu carte mère ; Cinzel + Atkinson Hyperlegible
+   LAYOUT: arène en grand, poses en grilles de 4, téléphone portrait, palette et contrastes */
+:root{color-scheme:dark;--nuit:#0d0c24;--vit:#241f52;--pierre:#3a3570;--pl2:#8f8ab4;--lune:#f4eed8;--or:#f2c14e;--orb:#b07d14;--cram:#d6344f;--vdg:#36c29a;--encre:#0e0b1f;--carte:#14295c;--carteD:#0b1636}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--lune);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,56px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:900;text-transform:uppercase;letter-spacing:.03em;margin:0}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;color:var(--or);text-shadow:0 5px 0 var(--encre)}
+h2{font-size:clamp(22px,3vw,32px);color:var(--or);margin-bottom:6px}
+h3{font-size:17px;color:var(--lune)}
+.lead{color:var(--pl2);max-width:70ch;margin:8px 0 0}
+.arena{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid var(--orb);border-radius:22px;box-shadow:0 6px 0 rgba(14,11,31,.6);margin-top:20px;background:var(--carteD)}
+.arena>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.f{position:absolute;bottom:3%;width:21%}
+.f.l{left:7%}.f.r{right:7%}
+.box{position:relative;aspect-ratio:260/280}
+.box::before{content:"";position:absolute;left:24%;right:24%;top:91%;height:5%;border-radius:50%;background:rgba(0,0,0,.45)}
+.pimg{position:absolute;inset:0}
+.pimg img{display:block}
+.mir .pimg{transform:scaleX(-1)}
+.pose .box{width:74%;margin:-6px auto 0}
+.bc-pulse{transform-origin:600px 62px;animation:clk 1s ease-in-out infinite}
+@keyframes clk{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+.hud{position:absolute;inset:2.5% 3% auto;display:grid;grid-template-columns:1fr auto 1fr;gap:3%;align-items:end}
+.nm{font:900 clamp(13px,1.8vw,22px)/1 Cinzel,Georgia,serif;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 3px 0 var(--encre)}
+.r .nm{text-align:right}
+.sub{display:block;font:700 clamp(10px,1.1vw,14px)/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--pl2);margin-top:3px}
+.r .sub{text-align:right}
+.hp{position:relative;height:clamp(12px,1.8vw,24px);margin-top:6px;border:3px solid var(--or);background:var(--encre);border-radius:8px;overflow:hidden}
+.hp i,.hp b{position:absolute;inset:0 auto 0 0}
+.hp b{background:#fff;width:72%}.hp i{background:linear-gradient(#ffe08a,var(--or) 55%,var(--orb));width:60%}
+.r .hp i,.r .hp b{inset:0 0 0 auto}.r .hp b{width:100%}.r .hp i{width:100%}
+.clock{width:clamp(44px,6vw,76px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--vit);border:4px solid var(--or);font:900 clamp(16px,2.4vw,30px) Cinzel,Georgia,serif;box-shadow:0 0 0 0 rgba(242,193,78,.6);animation:tick 1s ease-out infinite}
+@keyframes tick{0%{box-shadow:0 0 0 0 rgba(242,193,78,.7)}100%{box-shadow:0 0 0 14px rgba(242,193,78,0)}}
+.q{position:absolute;left:50%;top:21%;translate:-50% 0;background:rgba(36,31,82,.94);border:3px solid var(--or);border-radius:22px;box-shadow:0 6px 0 rgba(14,11,31,.6);padding:1% 3% 1.4%;text-align:center}
+.q p{margin:0}.qp{font-weight:700;color:var(--pl2);font-size:clamp(11px,1.5vw,20px)}
+.qv{font:700 clamp(28px,5.4vw,72px)/1.05 'Atkinson Hyperlegible',sans-serif}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.pose{background:radial-gradient(circle at 50% 30%,#1d3570,var(--carteD) 70%);border:2px solid var(--pierre);border-radius:22px;padding:18px 14px 12px;box-shadow:0 6px 0 rgba(14,11,31,.6);overflow:hidden}
+.pose code{display:block;text-align:center;font-size:12px;color:var(--pl2)}
+.who h3 small{font:700 14px 'Atkinson Hyperlegible',sans-serif;text-transform:none;letter-spacing:0;color:var(--pl2);margin-left:6px}
+.who p{margin:4px 0 0;color:var(--pl2);max-width:80ch}
+.tag{display:inline-block;font:700 13px/1 'Atkinson Hyperlegible',sans-serif;color:var(--encre);background:var(--or);border-radius:6px;padding:4px 7px;margin-left:8px;vertical-align:2px}
+.tag.b{background:var(--cram);color:var(--lune)}
+.pose b{display:block;margin-top:10px;font-size:15px;color:var(--pl2);text-align:center}
+.who{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:34px}
+.who span{color:var(--pl2)}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--encre);vertical-align:-2px;margin-right:6px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;margin-top:18px}
+.phone{width:300px;aspect-ratio:9/19.5;border:10px solid #050514;border-radius:44px;overflow:hidden;position:relative;background:var(--carteD);box-shadow:0 6px 0 rgba(14,11,31,.6)}
+.phone .top,.phone .bot{position:absolute;left:8px;right:8px;height:24%;border:3px solid;border-radius:18px;background:rgba(13,12,36,.94);display:grid;place-items:center;font-weight:700;color:var(--pl2);font-size:13px;text-align:center;padding:8px}
+.phone .top{top:8px;border-color:#4fb6ff;rotate:180deg}.phone .bot{bottom:8px;border-color:#f08a4b}
+.phone .f{width:40%}
+.phone .mid{position:absolute;inset:27% 0 27%}
+.phone .mid svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.phone .f{width:38%;bottom:2%}.phone .f.l{left:2%}.phone .f.r{right:2%}
+.phone .q{top:4%;padding:6px 12px}.phone .qv{font-size:30px}.phone .qp{font-size:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.sw div{border:2px solid var(--pierre);border-radius:14px;overflow:hidden;background:var(--vit)}
+.sw i{display:block;height:54px;border-bottom:2px solid var(--encre)}
+.sw p{margin:0;padding:8px 10px;font-size:14px;line-height:1.3}
+.sw code{color:var(--pl2);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--pierre);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--vdg);font-weight:700}.lim{color:var(--or);font-weight:700}
+.type p{margin:6px 0}
+.big{font:900 clamp(30px,5vw,54px)/1.1 Cinzel,Georgia,serif;color:var(--or);text-transform:uppercase}
+.bin{font:700 clamp(30px,5vw,54px)/1.1 'Atkinson Hyperlegible',sans-serif;letter-spacing:.06em}
+.note{font-size:14px;color:var(--pl2)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.phone{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.bc-pulse,.clock{animation:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Bit Clash · Planche de style</h1>
+  <p class="lead">Étape 1 corrigée : les pionniers dessinés remplacent les machines provisoires. Un duel la nuit, à l'intérieur d'un ordinateur. La carte mère est bleu nuit et parcourue de pistes dorées. Les deux registres lumineux affichent 01000010 (B) et 01000011 (C), et l'horloge pulse une fois par seconde, avec un signal carré doré de chaque côté. La palette et les deux polices sont celles de Gramm'Clash.</p>
+  <div class="arena" id="arena">
+    <svg class="bg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="hud">
+      <div><div class="nm">Ada Lovelace</div><span class="sub">Décimal → binaire</span><div class="hp"><b></b><i></i></div></div>
+      <div class="clock">12</div>
+      <div class="r"><div class="nm">Alan Turing</div><span class="sub">Binaire → décimal</span><div class="hp"><b></b><i></i></div></div>
+    </div>
+    <div class="q"><p class="qp">Écris en binaire (8 bits)</p><p class="qv">173</p></div>
+    <div class="f l" data-c="ada" data-p="attack"></div>
+    <div class="f r mir" data-c="turing" data-p="hit"></div>
+  </div>
+</div>
+
+<div class="band">
+  <h2>Les six pionniers dessinés</h2>
+  <p class="lead">Ce sont des illustrations de style BD, faites ailleurs et fournies par l'enseignant : six planches de quatre poses (repos, attaque, touché, K.O.). Chaque pose est découpée sur fond transparent, à l'échelle commune (corps au repos de 480 px de haut), et placée dans le même repère que Gramm'Clash : boîte 260 × 280, pieds au sol à 262, tournée vers la droite. Le combattant de droite est montré en miroir. Les poses se remplacent donc l'une par l'autre sans que le personnage saute.</p>
+  <div id="roster"></div>
+</div>
+
+<div class="band">
+  <h2>Téléphone en portrait</h2>
+  <div class="duo">
+    <div>
+      <p class="lead">Face à face, la moitié du haut est retournée pour le joueur d'en face. L'arène se recadre sur le centre : le processeur et les deux pionniers restent visibles. Les dessins ne contiennent pas de texte, ils peuvent donc être mis en miroir sans rien rendre illisible.</p>
+      <p class="lead">Poids pour les téléphones des élèves : 24 fichiers PNG de 17 à 48 Ko (environ 770 Ko en tout). Le jeu ne charge que les huit poses des deux combattants du duel, soit environ 250 Ko.</p>
+      <p class="lead">En projection, le contraste vient des grands aplats (bleu nuit, or, lune) et non de nuances fines : l'image reste lisible sur un écran délavé.</p>
+    </div>
+    <div class="phone" id="phone">
+      <div class="top">Panneau d'Alan Turing (retourné)</div>
+      <div class="mid"><svg class="bg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+        <div class="q"><p class="qp">Binaire → décimal</p><p class="qv">1011</p></div>
+        <div class="f l" data-c="ada" data-p="idle"></div><div class="f r mir" data-c="turing" data-p="idle"></div></div>
+      <div class="bot">Panneau d'Ada Lovelace</div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <h2>Palette et contrastes</h2>
+  <p class="lead">Ce sont les mêmes dix couleurs que Gramm'Clash, plus deux bleus de carte mère et les deux couleurs de joueur (cuivre pour J1, bleu pour J2). Chaque pionnier a aussi une couleur de signature, utilisée seulement pour les lueurs et le coup spécial, jamais pour du texte. Une couleur ne porte jamais seule une information : le vert a toujours ✓, le cramoisi a toujours ✗ et une fissure, et une LED allumée est à la fois pleine et entourée d'un halo.</p>
+  <div class="sw" id="sw"></div>
+  <table class="stack" aria-label="Contrastes mesurés">
+    <thead><tr><th>Texte</th><th>Fond</th><th>Usage</th><th class="n">Contraste</th></tr></thead>
+    <tbody id="ct"></tbody>
+  </table>
+  <p class="note">Ratios WCAG 2.1 calculés à partir des valeurs hexadécimales. Seuils : 4,5 pour le texte courant, 3 pour le grand texte (24 px, ou 19 px en gras) et les icônes.</p>
+</div>
+
+<div class="band type">
+  <h2>Typographies</h2>
+  <p class="big">Ada Lovelace · K.O. · Combo ×5</p>
+  <p class="note">Cinzel 900, en capitales : titre, noms, bannières, combos.</p>
+  <p class="bin">0110 1101 = 109 · O0 Il1</p>
+  <p class="note">Atkinson Hyperlegible 700 : questions, bits, nombres. Le zéro et le O, le 1, le l et le I se distinguent nettement, ce qui compte pour lire du binaire de loin.</p>
+</div>
+<script src="sprites/poses.js"></script>
+<script src="sprites.js"></script>
+<script>
+{
+const A=BCART;
+for(const s of document.querySelectorAll('svg.bg'))s.innerHTML=A.arena({motion:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+for(const f of document.querySelectorAll('[data-c]'))f.innerHTML=`<div class="box">${A.pioneer(f.dataset.c,f.dataset.p)}</div>`;
+const P=[['idle','Repos','repos'],['attack','Attaque','attaque'],['hit','Touché','touche'],['ko','K.O.','ko']];
+const R=[
+ ['ada','Ada Lovelace','1815–1852','#ff5d6c','Décimal → binaire','Combattante',"Robe rouge brodée d'or, chignon orné, gants blancs. Elle attaque en lançant un éventail de cartes perforées, celles qui devaient programmer la machine analytique de Babbage. Coup spécial : pluie de cartes perforées."],
+ ['turing','Alan Turing','1912–1954','#f4e3b5','Binaire → décimal','Combattant',"Costume de tweed brun, une bobine de ruban à la main. Il attaque en déroulant le ruban de sa machine de 1936, une case après l'autre. Coup spécial : ruban infini."],
+ ['hopper','Grace Hopper','1906–1992','#8fb8ff','Hexadécimal','Combattante · étape 3',"Uniforme de la marine, casquette blanche, bocal avec un papillon de nuit : celui que son équipe a retrouvé coincé dans le Mark II en 1947. Elle attaque avec des cartes et le papillon."],
+ ['shannon','Claude Shannon','1916–2001','#ffe066','Portes logiques','Combattant · étape 3',"Costume gris, nœud papillon, panneau de relais dans les bras. En 1937, il montre que des relais électriques calculent l'algèbre de Boole. Il attaque par un éclair tiré du panneau."],
+ ['hamilton','Margaret Hamilton','née en 1936','#2ec4c4','Addition et débordement','Combattante · étape 3',"Robe turquoise, lunettes, à côté de la pile des listings du logiciel de vol d'Apollo, aussi haute qu'elle. Elle attaque en faisant voler les feuilles. Elle est vivante : elle a une carte d'histoire factuelle, jamais de réplique inventée."],
+ ['vonneumann','John von Neumann','1903–1957','#5fd0ff','Tout le programme','Boss Difficile · étape 3',"Costume noir trois pièces, plan d'architecture déplié. Il attaque avec un processeur entouré de cubes de mémoire lumineux : l'architecture qui porte son nom, où programme et données partagent la même mémoire."]];
+document.getElementById('roster').innerHTML=R.map(([id,nm,dt,sig,co,ro,tx])=>`<div class="who"><div><h3><span class="chip" style="background:${sig}"></span>${nm}<small>${dt} · ${co}</small><span class="tag${ro.startsWith('Boss')?' b':''}">${ro}</span></h3><p>${tx}</p></div></div><div class="grid">${P.map(([p,l,f])=>`<div class="pose"><div class="box">${A.pioneer(id,p)}</div><b>${l}</b><code>${id}-${f}.png</code></div>`).join('')}</div>`).join('');
+const C=[['Nuit','#0d0c24','fond profond'],['Violet de vitrail','#241f52','cartes, panneaux'],['Silicium','#3a3570','bordures (Pierre sombre)'],['Gris de lune','#8f8ab4','texte secondaire'],['Lune','#f4eed8','texte principal'],['Or','#f2c14e','pistes, combo, focus, bit à 1'],['Or brûlé','#b07d14','ombre de l’or, bord du plateau'],['Cramoisi','#d6344f','erreur (avec ✗)'],['Vert-de-gris','#36c29a','réussite (avec ✓)'],['Encre','#0e0b1f','contours 4 px'],['Carte mère','#14295c','fond de l’arène (ajout)'],['Carte mère profonde','#0b1636','sol, panneaux (ajout)']];
+document.getElementById('sw').innerHTML=C.map(([n,h,u])=>`<div><i style="background:${h}"></i><p><b>${n}</b><br><code>${h}</code><br>${u}</p></div>`).join('');
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const T=[['Lune','#f4eed8','Nuit','#0d0c24','texte principal',4.5],['Lune','#f4eed8','Violet','#241f52','questions sur carte',4.5],['Lune','#f4eed8','Carte mère','#14295c','texte sur l’arène',4.5],['Encre','#0e0b1f','Or','#f2c14e','boutons dorés',4.5],['Or','#f2c14e','Nuit','#0d0c24','bannières, combo',4.5],['Or','#f2c14e','Carte mère','#14295c','bit à 1 sur l’arène',3],['Gris de lune','#8f8ab4','Violet','#241f52','texte secondaire',4.5],['Vert-de-gris','#36c29a','Nuit','#0d0c24','✓ réussite',3],['Cramoisi','#d6344f','Nuit','#0d0c24','✗ erreur, grand texte seulement',3],['Encre','#0e0b1f','Lune','#f4eed8','bulles de réplique',4.5],['Encre','#0e0b1f','Cuivre (joueur 1)','#f08a4b','bouton Valider J1',4.5],['Encre','#0e0b1f','Bleu (joueur 2)','#4fb6ff','bouton Valider J2',4.5]];
+document.getElementById('ct').innerHTML=T.map(([a,ha,b,hb,u,min])=>{const v=cr(ha,hb);return `<tr><td><span class="chip" style="background:${ha}"></span>${a}</td><td><span class="chip" style="background:${hb}"></span>${b}</td><td>${u}</td><td class="n ${v>=min?'ok':'lim'}">${v.toFixed(1).replace('.',',')} : 1 ${v>=min?'✓':'✗'}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>
