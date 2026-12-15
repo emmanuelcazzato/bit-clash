@@ -60,7 +60,25 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 .carry{position:absolute;top:0;translate:-50% 0;font:700 15px/1.5 'Atkinson Hyperlegible',sans-serif;color:var(--encre);background:var(--or);border-radius:999px;padding:0 8px;box-shadow:0 0 14px var(--or);transition:left .15s cubic-bezier(.2,.8,.2,1);letter-spacing:0}
 .fighter{position:absolute;bottom:2%;width:clamp(140px,19vw,320px);z-index:1}
 .f0{left:max(3vw,8px);--dx:14vw}.f1{right:max(3vw,8px);--dx:-14vw}
-.spr{position:relative;aspect-ratio:260/280;animation:bob 1.6s ease-in-out infinite;transform-origin:50% 95%}
+.spr{position:relative;aspect-ratio:260/280;animation:breathe 2.6s ease-in-out infinite;transform-origin:50% 95%}
+.f1 .spr{animation-duration:3.1s;animation-delay:-1.4s}
+@keyframes breathe{0%,100%{translate:0 0;rotate:-.7deg;scale:1 1}35%{translate:0 -10px;rotate:.8deg;scale:1.015 .995}65%{translate:0 -4px;rotate:-.3deg;scale:.998 1.008}}
+.fighter.waiting .spr{animation:waiting 2.4s ease-in-out infinite}
+.f1.waiting .spr{animation-duration:2.9s;animation-delay:-1.1s}
+@keyframes waiting{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:var(--lean,6px) -7px;rotate:1.4deg}}
+.f0{--lean:7px}.f1{--lean:-7px}
+.fighter.alert .spr{animation:alert .55s ease-in-out infinite alternate}
+@keyframes alert{from{translate:0 0;rotate:-1.6deg;scale:1 1}to{translate:0 -9px;rotate:1.6deg;scale:1.03 .98}}
+.fighter.react .spr{animation:react .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes react{30%{translate:0 -14px;rotate:var(--lean,4deg);scale:1.04 .97}60%{translate:0 -3px;scale:.99 1.02}}
+.reactbit{position:absolute;top:16%;left:50%;translate:-50% 0;font:700 26px 'Atkinson Hyperlegible',sans-serif;color:var(--or);text-shadow:0 2px 0 var(--encre),0 0 12px var(--or);animation:reactbit .55s ease-out forwards;pointer-events:none}
+@keyframes reactbit{from{opacity:1;transform:translateY(8px) scale(.7)}to{opacity:0;transform:translateY(-42px) scale(1.15)}}
+.bubble{position:absolute;bottom:90%;width:min(250px,68vw);background:var(--lune);color:var(--encre);border:3px solid var(--encre);border-radius:18px;padding:9px 13px;font:700 clamp(14px,1.5vw,17px)/1.3 'Atkinson Hyperlegible',sans-serif;box-shadow:0 5px 0 rgba(14,11,31,.55);opacity:0;scale:.7;transform-origin:50% 100%;transition:opacity .18s ease-out,scale .22s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:4}
+.f0 .bubble{left:-6px}.f1 .bubble{right:-6px}
+.bubble.on{opacity:1;scale:1}
+.bubble::after{content:"";position:absolute;bottom:-11px;width:16px;height:16px;background:var(--lune);border-right:3px solid var(--encre);border-bottom:3px solid var(--encre);rotate:45deg}
+.f0 .bubble::after{left:34%}.f1 .bubble::after{right:34%}
+@media(max-width:600px){.bubble{width:min(190px,58vw);font-size:13px;padding:7px 10px;bottom:88%}}
 .spr::before{content:"";position:absolute;left:24%;right:24%;top:91%;height:5%;border-radius:50%;background:rgba(0,0,0,.45)}
 .fighter.down .spr::before{left:8%;right:8%}
 .pimg{position:absolute;inset:0;pointer-events:none}
@@ -198,6 +216,7 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
  .m-tap .tools{grid-row:5;flex-direction:row;justify-content:center;padding:8px}
  .m-tap .tools .tb{min-height:36px;padding:4px 10px;font-size:13px}
  .m-tap .fighter{width:96px}
+ .m-tap .bubble{width:min(160px,52vw);font-size:12px;padding:6px 9px;bottom:84%}
  .m-tap .q{min-width:0;padding:6px 14px 8px}
  .m-tap .qv{font-size:40px}
  .m-tap .qr{font-size:15px}
@@ -350,7 +369,79 @@ function paintMenu(){
 function drawF(i){const f=$('F'+i),p=f.dataset.pose||'idle';if(f.dataset.k===p)return;f.dataset.k=p;f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=BCART.pioneer(CH[i].id,p)}
 function setPose(i,p,ms){const f=$('F'+i);if(f.dataset.pose==='ko'&&p!=='idle'&&p!=='ko')return;f.dataset.pose=p;drawF(i);
  if(ms){const s=S;setTimeout(()=>{if(S===s&&f.dataset.pose===p&&p!=='ko'){f.dataset.pose='idle';drawF(i)}},ms)}}
-function resetF(){for(const i of [0,1]){const f=$('F'+i);f.className='fighter f'+i;f.dataset.pose='idle';f.dataset.k='';f.querySelector('.fx').innerHTML='';drawF(i)}}
+function resetF(){for(const i of [0,1]){const f=$('F'+i);f.className='fighter f'+i;f.dataset.pose='idle';f.dataset.k='';f.querySelector('.fx').innerHTML='';hideBubble(i);drawF(i)}}
+
+// ----- bulles de répliques (banque bit-clash-banque-repliques.md ; on se moque de l'erreur, jamais de l'élève)
+const LINES={
+ ada:{intro:["Mes cartes sont perforées, mon programme est prêt. À toi de convertir."],
+  score:["Mes cartes perforées sont plus ordonnées que ta conversion.","Tu as sauté une puissance de 2. Elle te salue de loin.","La machine analytique aurait fait mieux, en 1843."],
+  hit:["Conversion parfaite. La poésie des nombres, enfin.","Je déteste admettre que c'était élégant.","Mon programme n'avait pas prévu ça."],
+  ko:["Rideau de cartes. Mais je reviens, note G à l'appui."],
+  coach:["La plus grande puissance d'abord, comme on sert le thé, dans l'ordre.","Coche les puissances présentes avant d'écrire le moindre bit."]},
+ turing:{intro:["Mon ruban défile. Lis-le, si tu peux."],
+  score:["Mille dix ? Ici, 1010 vaut dix. Bienvenue en base 2.","Ta réponse est indécidable. Surtout fausse.","Le ruban dit non. Le ruban a raison."],
+  hit:["Tu as lu le ruban sans faute. Impressionnant, pour un humain.","Test réussi. Je te prends pour une machine."],
+  ko:["Arrêt du ruban. Mais un programme peut toujours redémarrer."],
+  coach:["Lis les poids de droite à gauche : 1, 2, 4, 8. Le ruban ne ment jamais.","Additionne seulement les colonnes allumées."]},
+ hopper:{intro:["On compile, on débogue, on avance. Au travail."],
+  score:["G n'existe pas en hexadécimal. Même moi, je compile pas ça.","Seize symboles, pas un de plus. Tu en as inventé un dix-septième.","Paquets de 4 bits, moussaillon. Tu as fait des paquets de 3."],
+  hit:["Compilation réussie, du premier coup. Respect.","Tu as trouvé le bug avant moi. Je note."],
+  ko:["Le papillon gagne cette manche. Je reviens avec un compilateur plus gros."],
+  coach:["Coupe le binaire en paquets de 4, en partant de la droite.","A vaut 10, F vaut 15. Le reste, c'est de la lecture."]},
+ bug:{intro:["Je vis dans tes relais depuis 1947."],
+  score:["Miam, une retenue oubliée. Mon plat préféré.","Ton programme tournait, jusqu'à moi.","Un zéro de tête en moins, un repas de plus pour moi."],
+  hit:["Aïe. Tu débogues plus vite que je ne grignote.","On m'a encore scotché dans le journal de bord."],
+  ko:["Scotché, daté, archivé. Mais il y a toujours un autre relais."],
+  coach:["Vérifie chaque colonne, je me cache toujours dans celle qu'on saute.","Relis ton résultat bit par bit. Lentement. Je déteste ça."]},
+ shannon:{intro:["Signal ou bruit ? Nous allons le mesurer."],
+  score:["Ton signal est du bruit. Beaucoup de bruit.","Entropie maximale. Information minimale.","ET, OU, NON. Tu as choisi au hasard, avoue."],
+  hit:["Signal propre, sans perte. Shannon approuve.","Tu viens de réduire mon incertitude à zéro."],
+  ko:["Canal fermé. La théorie reste, elle."],
+  coach:["ET exige tout, OU se contente d'un seul, NON inverse tout.","Fais la table de vérité, elle ne se trompe jamais."]},
+ hamilton:{intro:["Systèmes prêts. On additionne, calmement."],
+  score:["Alarme. On respire, on recalcule, on atterrit.","La retenue a sauté une colonne. Elle attendait qu'on la voie.","Priorité aux calculs justes, comme toujours."],
+  hit:["Addition impeccable, retenues comprises.","Aucune alarme. Atterrissage en douceur."],
+  ko:["Mission accomplie pour toi. Le logiciel, lui, continue."],
+  coach:["Colonne par colonne, retenues comprises. Calmement.","En cas d'alarme : on respire, on recalcule."]},
+ vonneumann:{intro:["Programme et données dans la même mémoire. Suis le registre."],
+  score:["Je stocke ton erreur en mémoire. Elle y restera.","Charge, ajoute, décale. Tu as décalé avant d'ajouter.","Mon architecture est simple. Ton calcul, moins."],
+  hit:["Exécution parfaite, cycle après cycle.","Tu penses comme une machine. C'est un compliment."],
+  ko:["Mémoire effacée. Mais l'architecture, elle, est partout."],
+  coach:["Charge, ajoute, décale. Dans cet ordre, toujours.","Suis le registre, colonne après colonne."]},
+ overflow:{intro:["Je ne rentre dans aucun registre, et toi non plus."],
+  score:["Tu voulais 16 dans 4 bits ? Je déborde de joie.","Quinze plus un, et tout s'effondre. Délicieux.","Ton résultat a fui par la gauche. Je l'ai bu."],
+  hit:["Tu as prévu le débordement. Personne ne prévoit le débordement.","Huit bits ? Tu triches avec élégance."],
+  ko:["Contenu, enfin. Mais additionne encore un peu, je reviens."],
+  coach:["Compte les bits avant d'additionner. Le registre a une taille.","Si ça dépasse, ça déborde. Prévois la retenue finale."]},
+ glitch:{intro:["Je suis l'erreur que tu n'as pas vue passer."],
+  score:["Un bit a changé. Lequel ? À toi de me démasquer.","Ta parité est fausse, et tu ne sais pas où.","Je corromps, donc je suis."],
+  hit:["Bit de parité correct. Tu m'as vu. Personne ne me voit.","Erreur détectée, erreur corrigée. Je déteste ça."],
+  ko:["Signal restauré. Mais chaque copie de copie me rappelle."],
+  coach:["Compte les 1. La parité ne ment pas.","Compare bit par bit, je me cache dans un seul."]}};
+const lastLine={},bubbleT=[null,null];let lastSay=0;
+function bubbleEl(i){const f=$('F'+i);let b=f.querySelector('.bubble');
+ if(!b){b=document.createElement('div');b.className='bubble';b.setAttribute('aria-hidden','true');f.appendChild(b)}return b}
+function hideBubble(i){clearTimeout(bubbleT[i]);const b=$('F'+i).querySelector('.bubble');if(b)b.classList.remove('on')}
+// force : entrée et K.O. passent toujours ; sinon une bulle toutes les ~2 s au plus, pour garder le flow
+function say(i,kind,force){if(!S)return;const now=performance.now();
+ if(!force&&now-lastSay<2000)return;
+ const pool=(LINES[CH[i].id]||{})[kind];if(!pool||!pool.length)return;
+ let txt=pool[Math.floor(Math.random()*pool.length)];
+ if(pool.length>1&&txt===lastLine[i+kind])txt=pool[(pool.indexOf(txt)+1)%pool.length];
+ lastLine[i+kind]=txt;lastSay=now;
+ const b=bubbleEl(i);b.textContent='« '+txt+' »';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ clearTimeout(bubbleT[i]);
+ bubbleT[i]=setTimeout(()=>b.classList.remove('on'),Math.min(5200,2600+txt.length*30))}
+// petit sursaut du personnage quand son joueur bascule un interrupteur
+function react(i,on){if(RM()||!S||S.ph!=='play')return;const f=$('F'+i);
+ f.classList.remove('react');void f.offsetWidth;f.classList.add('react');
+ setTimeout(()=>f.classList.remove('react'),400);
+ const s=document.createElement('span');s.className='reactbit';s.textContent=on?'1':'0';
+ f.querySelector('.fx').appendChild(s);setTimeout(()=>s.remove(),600)}
+function setWaiting(){for(const i of [0,1])$('F'+i).classList.remove('waiting','alert');
+ if(!S)return;
+ if(S.mode==='solo')$('F1').classList.add('waiting');
+ else if(S.mode==='online')$('F'+(1-meIdx())).classList.add('waiting')}
 
 function start(d){
  const m=d?'online':cfg.mode;
@@ -372,6 +463,8 @@ function start(d){
  if(document.activeElement)document.activeElement.blur();
  bars();reg(0,'00000000');reg(1,'00000000');ripple();
  banner('Combat !','',900);SFX.go();
+ for(const i of [0,1])$('F'+i).classList.add('waiting');
+ later(()=>say(0,'intro',true),500);later(()=>say(1,'intro',true),2100);
  clearInterval(timer);timer=setInterval(tick,100);
  if(!guest())later(nextQ,1500)}
 
@@ -396,7 +489,10 @@ function nextQ(){
 function showQ(q,lim){S.q=q;S.val=[0,0];S.fz=[0,0];S.pick=[-1,-1];S.lim=lim;S.t0=performance.now();S.ph='play';
  for(const i of [0,1]){$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun')}
  const b=q.type==='b2d'?bits8(q.v):'00000000';reg(0,b);reg(1,b);
- drawQ(false);drawPanels()}
+ drawQ(false);drawPanels();setWaiting();
+ // coach, avec parcimonie : une fois sur trois environ, si la réflexion dure
+ const s=S,q0=q;setTimeout(()=>{if(S===s&&S.ph==='play'&&S.q===q0&&Math.random()<.35)
+  say(S.mode==='solo'?1:S.mode==='online'?1-meIdx():Math.floor(Math.random()*2),'coach')},Math.min(7000,lim*550))}
 
 const qline=()=>{const {type,v}=S.q,n=S.n;return S.ph==='reveal'?`${v} = ${parts(v,n).join(' + ')} → ${bin(v,n)}`:type==='d2b'?`${v} en binaire ?`:`${bin(v,n)} en décimal ?`};
 function drawQ(rv){const {type,v}=S.q,n=S.n,qr=$('qr');
@@ -423,7 +519,7 @@ function drawPanels(){for(const i of [0,1])if(!$('P'+i).hidden)$('P'+i).innerHTM
 // un interrupteur bascule sur place (le levier et la LED s'animent), et le registre du joueur suit
 function toggle(i,k){const w=1<<(S.n-1-k);S.val[i]^=w;SFX.flip();const on=!!(S.val[i]&w),b=$('P'+i).querySelector(`[data-k="${k}"]`);
  if(b){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('.d').textContent=on?1:0}
- reg(i,bits8(S.val[i]))}
+ reg(i,bits8(S.val[i]));react(i,on)}
 function act(i,kind,k){
  if(!S||S.ph!=='play'||!S.q||S.fz[i]>performance.now())return;
  const d2b=S.q.type==='d2b';
@@ -480,18 +576,23 @@ const FX={
    if(c>=2&&!RM()){const g=document.createElement('div');g.className='ghostspr';g.innerHTML=A.querySelector('.spr').innerHTML;if(a)g.style.transform='scaleX(-1)';A.appendChild(g);setTimeout(()=>g.remove(),380)}},70);
   if(label)banner(String(label).slice(0,24),'sm',900);
   if(c>=2)SFX.combo(c);
+  // une seule bulle par échange : l'attaquant chambre, ou le défenseur encaisse en paroles
+  later(()=>{if(Math.random()<.55)say(a,'score');else say(d,'hit')},350);
   later(()=>{bars();SFX.hit();vib(30);setPose(d,'hit',560);D.classList.remove('hit');void D.offsetWidth;D.classList.add('hit');burst(d,a);
    const f=D.querySelector('.fx');f.insertAdjacentHTML('beforeend',`<div class="slash"></div><div class="dmg">-${dmg}</div>`);
    if(c>=5&&c%5===0)special(a);
    later(()=>{f.innerHTML='';D.classList.remove('hit');A.classList.remove('atk');if(S.st[a]<2)A.classList.remove('trail')},800)},230)},
  err(i,txt,k){i=i?1:0;k=num(k)|0;SFX.bad();shake();vib([20,40,20]);setPose(i,'hit',620);const F=$('F'+i);F.classList.remove('stum','trail');void F.offsetWidth;F.classList.add('stum');setTimeout(()=>F.classList.remove('stum'),620);
-  flyReview(i,'✗ '+String(txt||'').slice(0,12),k)},
- tmo(){for(const i of (S.mode==='solo'?[0]:[0,1]))flyReview(i,'⏱ temps écoulé',-1)},
+  flyReview(i,'✗ '+String(txt||'').slice(0,12),k);
+  if(S.mode!=='solo'&&Math.random()<.65)later(()=>say(1-i,'score'),300)},
+ tmo(){for(const i of (S.mode==='solo'?[0]:[0,1]))flyReview(i,'⏱ temps écoulé',-1);
+  if(S.mode!=='solo')later(()=>say(Math.floor(Math.random()*2),'coach'),300)},
  stun(i,st,txt,k){i=i?1:0;S.st=[num(st[0]),num(st[1])];bars();
   S.fz[i]=performance.now()+2000;S.val[i]=0;S.pick[i]=num(k)|0;$('F'+i).classList.add('dizzy');$('P'+i).classList.add('stun');drawPanels();if(S.q&&S.q.type==='d2b')reg(i,'00000000');
   FX.err(i,txt,k);
   later(()=>{if(S.ph!=='play')return;$('F'+i).classList.remove('dizzy');$('P'+i).classList.remove('stun');drawPanels()},2000)},
  reveal(){S.ph='reveal';drawQ(true);drawPanels();document.querySelectorAll('.pq').forEach(e=>e.textContent=qline());$('clock').classList.remove('low');
+  for(const i of [0,1])$('F'+i).classList.remove('waiting','alert');
   const b=bits8(S.q.v);reg(0,b);reg(1,b)},
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
@@ -499,7 +600,8 @@ const FX={
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
   S.ok=two(r.ok).map(num);S.err=two(r.err).map(num);S.best=two(r.best).map(num);S.tm=two(r.tm).map(a=>Array.isArray(a)?a.map(num):[]);
   S.miss=two(r.miss).map(a=>Array.isArray(a)?a.slice(0,60).filter(o=>o&&typeof o==='object').map(o=>({t:o.t==='b2d'?'b2d':'d2b',v:num(o.v)|0,g:o.g==null?null:num(o.g)|0})):[]);
-  const F=$('F'+l);F.classList.remove('dizzy','hit','trail');F.classList.add('down');setPose(l,'ko');bitRain();vib(200);
+  const F=$('F'+l);F.classList.remove('dizzy','hit','trail','waiting','alert');$('F'+(1-l)).classList.remove('waiting','alert');F.classList.add('down');setPose(l,'ko');bitRain();vib(200);
+  later(()=>say(l,'ko',true),450);
   $('clock').textContent='–';$('clock').classList.remove('low');
   SFX.ko();banner('K.O. !','stay',2600);later(()=>showEnd(1-l),1800)}};
 
@@ -507,6 +609,7 @@ function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i
 
 function tick(){if(!S||S.ph!=='play')return;
  const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);
+ for(const i of [0,1])$('F'+i).classList.toggle('alert',r<=3&&r>0&&!RM());
  if(r>0||guest())return;
  S.st=[0,0];fx('ban','Temps !','sm',900,'bad');
  for(const i of (S.mode==='solo'?[0]:[0,1]))S.miss[i].push({t:S.q.type,v:S.q.v,g:null});
@@ -526,7 +629,7 @@ function again(){if(!S)return;
 
 function banner(t,cls,ms){const b=$('ban');b.innerHTML=`<span class="${cls}">${esc(t)}</span>`;const sp=b.firstChild;setTimeout(()=>{if(b.firstChild===sp)b.innerHTML=''},ms)}
 function toMenu(notify){if(notify!==false&&S&&S.mode==='online')send({t:'menu'});
- clearInterval(timer);S=null;$('end').hidden=true;$('menu').hidden=false;$('ban').innerHTML='';fxl().innerHTML='';$('clock').textContent='–';$('clock').classList.remove('low');reg(0,REG0[0]);reg(1,REG0[1]);paintMenu()}
+ clearInterval(timer);S=null;for(const i of [0,1]){hideBubble(i);$('F'+i).classList.remove('waiting','alert','react')}$('end').hidden=true;$('menu').hidden=false;$('ban').innerHTML='';fxl().innerHTML='';$('clock').textContent='–';$('clock').classList.remove('low');reg(0,REG0[0]);reg(1,REG0[1]);paintMenu()}
 function toggleSnd(){cfg.mute=!cfg.mute;save();paintMenu()}
 
 function setNst(h){$('nst').innerHTML=h}
