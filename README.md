@@ -4,6 +4,16 @@ Un jeu de combat arcade pour s'entraîner aux conversions binaires en classe : c
 
 **Jouer en ligne : https://emmanuelcazzato.github.io/bit-clash/**
 
+## Direction artistique (refonte en cours, même famille que Gramm'Clash)
+
+Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes dorées, registres lumineux, horloge qui pulse. Les combattants sont des machines légendaires, personnages de fiction originaux qui rendent hommage aux pionniers de l'informatique : **Analytica** (la machine analytique, hommage à Ada Lovelace) et **Ruban** (la machine de Turing, hommage à Alan Turing).
+
+- Règles visuelles et sonores : [DESIGN.md](DESIGN.md)
+- Planche de style : https://emmanuelcazzato.github.io/bit-clash/planche.html
+- Illustrations : `sprites.js` (arène et personnages en SVG, quatre poses chacun)
+
+Avancement : étape 1 (direction artistique) validée.
+
 ## Modes
 
 - **Duel · 1 clavier** : deux joueurs sur un seul clavier, idéal au tableau. La souris reste libre pour l'enseignant·e (bonus d'équipe, par exemple pour la classe qui répond sur ardoise).
