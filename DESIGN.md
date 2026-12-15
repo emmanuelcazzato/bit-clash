@@ -2,7 +2,7 @@
 
 Ce document fixe l'identité visuelle et sonore du jeu. Toute nouvelle page, tout personnage, tout effet doit le respecter. Bit Clash appartient à la même famille que Gramm'Clash : il en reprend la palette de base, les deux typographies, les règles de lisibilité et la grammaire d'animation. Seuls changent le décor, les personnages et les effets propres au binaire.
 
-L'arène est dessinée en SVG dans `sprites.js`. Les pionniers sont des images PNG dans le dossier `sprites/`, décrites par le manifeste `sprites/poses.js`. La planche de référence est `planche.html`.
+L'arène est dessinée en SVG dans `sprites.js`. Les pionniers sont des images PNG dans le dossier `sprites/`, décrites par le manifeste `sprites/poses.js`. Leurs visages animés sont dans `sprites/visages/` (couches, rigs OpenBone) et `visages.js`. La planche de référence est `planche.html`.
 
 ## 1. L'idée
 
@@ -123,6 +123,49 @@ Les trois boss sont des créatures originales, dessinées dans le même style :
 - Le combattant de droite est montré en miroir. Les dessins ne contiennent aucun texte, rien ne devient illisible.
 - Découpe : couleur du fond relevée sur les bords, suppression du fond par zones connectées (y compris les trous fermés entre bras et corps), bord adouci et décontaminé, puis séparation des quatre poses ; les petits morceaux (cartes, feuilles, étoiles, éclairs, pixels) sont rattachés à la bonne pose. Pour l'Overflow, dont les halos lumineux relient les poses entre elles, la séparation se fait par des coupes verticales, puis chaque halo rejoint la pose la plus proche.
 
+### Visages animés (rig OpenBone)
+
+Les neuf personnages, pionniers, coachs et boss, ont un visage vivant posé sur leur portrait (pose repos). Les poses attaque, touché et K.O. gardent les visages dessinés, déjà très expressifs.
+
+**Couches**, à la même vue et à la même échelle que le portrait (`sprites/visages/<id>/`) :
+
+| Couche | Fichier | Rôle |
+|---|---|---|
+| Tête sans yeux ni bouche | `tete.png` | le visage du portrait, traits effacés et peau reconstituée ; seuls les pixels opaques du portrait, pour se poser exactement dessus |
+| Blancs | `blanc-g.png`, `blanc-d.png` | le blanc de chaque œil |
+| Pupilles | `pupille-g.png`, `pupille-d.png` | iris, pupille, reflet ; elles restent dans le blanc grâce à un détourage |
+| Contours | `contour-g.png`, `contour-d.png` | trait de cils, par-dessus la pupille |
+| Paupières | `paupiere-leger-*`, `paupiere-mi-*`, `paupiere-fermee-*` | légère (repos des pionniers), mi-close (repos du Bug, de l'Overflow et de von Neumann), fermée (clignement, soulagement) |
+| Sourcils | `sourcil-g.png`, `sourcil-d.png` | tournent avec le stress (inquiets), montent dans la panique et le soulagement |
+| Bouches | `bouche-fermee.png`, `bouche-parole.png`, `bouche-panique.png` | fermée, parole (en alternance avec fermée), panique |
+| Lunettes | `lunettes.png` | Grace Hopper et Margaret Hamilton : la monture repasse au-dessus des yeux et des sourcils |
+
+Les couches dessinées sont à 2x pour rester nettes ; la tête est à 1x, comme le portrait. Les PNG sont à palette (160 couleurs) : environ 160 Ko pour les neuf visages. Le Glitch garde son style en pixels (œil cyan en blocs, pupille en blocs blancs, paupières en blocs noirs, bouches en blocs magenta) et un rendu sans lissage.
+
+Planche en couches de chaque personnage : `sprites/visages/<id>-planche.png` (portrait, tête sans yeux ni bouche, chaque couche, puis les états rendus par le rig).
+
+**Rig** : un fichier OpenBone par personnage (`sprites/visages/<id>.obone`, format ouvert, licence MIT, éditeur et runtime gratuits). Os `tete` > `oeil-g/d` > `pupille-g/d`, `sourcil-g/d`, `bouche`. Machine à états « visage » à deux couches (yeux, bouche) :
+
+| Entrée | Type | Effet |
+|---|---|---|
+| `regardX`, `regardY` | nombre −1 à 1 | les pupilles bougent dans le blanc de l'œil |
+| `cligne` | déclencheur | clignement (légère → mi-close → fermée → retour), 0,2 s |
+| `parle` | oui/non | la bouche alterne parole et fermée |
+| `stress` | nombre 0 à 1 | sourcils inquiets et pupilles plus petites ; dès 0,7 les yeux s'ouvrent grand ; dès 0,75 bouche de panique et visage qui tremble |
+| `soulage` | oui/non | yeux fermés, sourcils hauts, la tête se pose doucement |
+
+**Dans le jeu** (`visages.js`, runtime OpenBone embarqué `sprites/visages/openbone.min.js`, 91 Ko) :
+
+- Clignements au hasard toutes les 1,8 à 5,6 s (plus souvent sous stress), petites saccades du regard.
+- Regard : vers la carte question pendant qu'on répond, vers l'adversaire le reste du temps ; sur les cartes d'annonce et de coach, vers l'élève.
+- Parole : pendant chaque bulle, 55 ms par caractère (entre 0,9 et 2,6 s). Le boss parle pendant son entrée, le coach pendant l'apparition de sa carte, l'adversaire annoncé pendant sa réplique d'entrée.
+- Stress : selon la vie (à partir de 55 %, maximal vers 10 %) et selon le temps qui reste pour répondre (les 40 derniers pour cent du temps). En solo et au tournoi, l'adversaire ne stresse que pour sa vie.
+- Soulagement : le vainqueur ferme les yeux et souffle au K.O.
+- Animations réduites : pas de saccades, et le stress s'arrête avant la panique (pas de tremblement).
+- 30 images par seconde au plus, seulement pour les visages affichés. Sans le runtime, le portrait s'affiche tel quel.
+
+**Margaret Hamilton** est vivante : son rig n'a qu'une bouche fermée et neutre, ni parole, ni stress, ni panique, ni soulagement. Elle cligne des yeux et regarde, rien de plus.
+
 ### Roster
 
 | Personnage | Dates | Compétence | Dans le dessin | Coup spécial (combo ×5) | Signature | Rôle |
@@ -221,4 +264,4 @@ Voix : emplacements prévus pour des répliques enregistrées plus tard, avec le
 
 ## 11. Ce qui ne change pas
 
-La refonte conserve tout ce qui existe : les modes (Duel 1 clavier, Même écran tactile, En ligne 2 appareils par relais, Solo), les tailles (4 et 8 bits), les questions (décimal → binaire, binaire → décimal, mélange), l'aide (poids affichés ou cachés), les noms des joueurs, les touches du clavier, les personnages vivants (animations continues, bulles de répliques) et la clé de sauvegarde `bitclash`. L'étape 3 ajoute le mode Tournoi et le choix des pionniers sans rien retirer.
+La refonte conserve tout ce qui existe : les modes (Duel 1 clavier, Même écran tactile, En ligne 2 appareils par relais, Solo, Tournoi solo), les tailles (4 et 8 bits), les questions (décimal → binaire, binaire → décimal, mélange), l'aide (poids affichés ou cachés), les noms des joueurs, les touches du clavier, les personnages vivants (animations continues, bulles de répliques) et la clé de sauvegarde `bitclash`. L'étape 3 ajoute le mode Tournoi et le choix des pionniers sans rien retirer.

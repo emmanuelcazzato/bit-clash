@@ -352,7 +352,10 @@ html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition
   </div>
 </div>
 <script src="sprites/poses.js"></script>
+<script src="sprites/visages/openbone.min.js"></script>
+<script src="sprites/visages/rigs.js"></script>
 <script src="sprites.js"></script>
+<script src="visages.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -483,16 +486,22 @@ function paintTour(){const L=ladder(),t=tstate(),sel=selIdx(),id=L[sel],c=CHARS[
  let note='';
  if(t.st>=L.length)note='Tournoi terminé, boss secret compris ! Tu peux rejouer n’importe quel combat.';
  else if(id==='overflow'&&t.st>L.indexOf('overflow')&&!t.gl)note='Boss secret verrouillé : bats l’Overflow en gardant au moins la moitié de ta vie.';
- $('teaser').innerHTML=`<div class="teaser"><div class="tp"><img src="sprites/${id}-repos.png" alt=""></div><div><p class="role">Combat ${sel+1} sur ${L.length} · ${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${sayHTML(c,LINES[id].intro[0])}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p>${note?`<p class="note">${note}</p>`:''}</div></div>`}
+ const fresh=lastTeaser!==id;lastTeaser=id;
+ $('teaser').innerHTML=`<div class="teaser"><div class="tp">${pfp(id)}</div><div><p class="role">Combat ${sel+1} sur ${L.length} · ${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${sayHTML(c,LINES[id].intro[0])}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p>${note?`<p class="note">${note}</p>`:''}</div></div>`;
+ faceUp($('teaser'),fresh&&!c.live?1700:0)}
+// portrait avec visage animé (rig OpenBone) si disponible, sinon l'image seule
+let lastTeaser='';
+const pfp=id=>window.BCFACE&&BCFACE.has(id)?BCFACE.portrait(id,110,124):`<img src="sprites/${id}-repos.png" alt="">`;
+function faceUp(root,talkMs){if(!window.BCFACE)return;BCFACE.mount(root);if(talkMs)BCFACE.talkFace(root,talkMs)}
 function coachHTML(id,title){const c=CHARS[id],L=LINES[id].coach,line=L[Math.floor(Math.random()*L.length)];
  const lead=c.fic?`${c.nm} te prévient :`:`${c.fem?'La':'Le'} coach ${c.sh} te souffle :`;
- return `<h3>${esc(title)}</h3><div class="teaser"><div class="tp"><img src="sprites/${id}-repos.png" alt=""></div><div><p class="role">${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${c.live?'':sayHTML(c,line,lead)}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p></div></div>`}
+ return `<h3>${esc(title)}</h3><div class="teaser"><div class="tp">${pfp(id)}</div><div><p class="role">${esc(c.role)} · ${esc(c.comp)}</p><h3>${esc(c.nm)}</h3>${c.live?'':sayHTML(c,line,lead)}<p class="fact"><b>Carte d’histoire</b> · ${esc(FACT[id])}</p></div></div>`}
 function showBoss(id){const c=CHARS[id],b=$('bossI');
  b.innerHTML=`<div class="bimg">${BCART.pioneer(id,'idle')}</div><p class="brole">${esc(c.role)}</p><p class="bnm">${esc(c.nm)}</p><p class="bline">« ${esc(LINES[id].intro[0])} »</p>${c.fic?'':`<p class="tagl">${lineTag(c)}</p>`}`;
- b.hidden=false;SFX.boss(id);later(()=>{b.hidden=true},2500)}
+ b.hidden=false;faceUp(b,2200);SFX.boss(id);later(()=>{b.hidden=true},2500)}
 
 // ----- sprites : poses
-function drawF(i){const f=$('F'+i),p=f.dataset.pose||'idle';if(f.dataset.k===p)return;f.dataset.k=p;f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=BCART.pioneer(CH[i].id,p)}
+function drawF(i){const f=$('F'+i),p=f.dataset.pose||'idle';if(f.dataset.k===p)return;f.dataset.k=p;f.style.setProperty('--sig',CH[i].sig);f.querySelector('.spr').innerHTML=BCART.pioneer(CH[i].id,p);if(window.BCFACE)BCFACE.mount(f.querySelector('.spr'),{fighter:i})}
 function setPose(i,p,ms){const f=$('F'+i);if(f.dataset.pose==='ko'&&p!=='idle'&&p!=='ko')return;f.dataset.pose=p;drawF(i);
  if(ms){const s=S;setTimeout(()=>{if(S===s&&f.dataset.pose===p&&p!=='ko'){f.dataset.pose='idle';drawF(i)}},ms)}}
 function resetF(){for(const i of [0,1]){const f=$('F'+i);f.className='fighter f'+i;f.dataset.pose='idle';f.dataset.k='';f.querySelector('.fx').innerHTML='';hideBubble(i);drawF(i)}}
@@ -557,7 +566,7 @@ function say(i,kind,force){if(!S)return;const now=performance.now();
  lastLine[i+kind]=txt;sayText(i,txt)}
 // Margaret Hamilton est vivante : ses bulles sont des annonces neutres du jeu, sans guillemets
 function sayText(i,txt){if(!S)return;lastSay=performance.now();
- const b=bubbleEl(i),live=!!CH[i].live;b.classList.toggle('sys',live);b.textContent=live?txt:'« '+txt+' »';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ const b=bubbleEl(i),live=!!CH[i].live;b.classList.toggle('sys',live);if(window.BCFACE&&!live)BCFACE.talk(i,txt);b.textContent=live?txt:'« '+txt+' »';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  clearTimeout(bubbleT[i]);
  bubbleT[i]=setTimeout(()=>b.classList.remove('on'),Math.min(5200,2600+txt.length*30))}
 // petit sursaut du personnage quand son joueur bascule un interrupteur
@@ -593,6 +602,7 @@ function start(d){
  $('stage').className='stage m-'+m+(T&&T.opp==='glitch'?' glitchy':'');
  $('n0').textContent=names[0];$('n1').textContent=names[1];
  for(const i of [0,1]){$('ch'+i).textContent=CH[i].nm;BCART.preload(CH[i].id)}
+ if(window.BCFACE)BCFACE.reset();
  resetF();
  const vis=m==='solo'?[0]:m==='online'?[meIdx()]:[0,1];
  for(const i of [0,1]){$('P'+i).hidden=!vis.includes(i);$('P'+i).innerHTML='';$('P'+i).classList.remove('stun')}
@@ -819,6 +829,7 @@ const FX={
  ban(t,c,ms,s){banner(String(t).slice(0,24),c==='sm'?'sm':'',num(ms)||900);if(s==='bad')SFX.bad()},
  st(st){S.st=[num(st[0]),num(st[1])];bars()},
  ko(l,r){l=l?1:0;r=r||{};S.ph='end';clearInterval(timer);
+  if(window.BCFACE){const W=BCFACE.fighter[1-l];W.stress=0;W.soulage=true;W.look=[0,0];BCFACE.fighter[l].stress=0}
   const two=x=>[0,1].map(j=>Array.isArray(x)?x[j]:0);
   S.ok=two(r.ok).map(num);S.err=two(r.err).map(num);S.best=two(r.best).map(num);S.tm=two(r.tm).map(a=>Array.isArray(a)?a.map(num):[]);
   S.miss=two(r.miss).map(a=>Array.isArray(a)?a.slice(0,60).filter(o=>o&&typeof o==='object').map(o=>o.s!=null?{s:String(o.s).slice(0,90),a:String(o.a).slice(0,40),gs:o.gs==null?null:String(o.gs).slice(0,40)}:({t:o.t==='b2d'?'b2d':'d2b',v:num(o.v)|0,g:o.g==null?null:num(o.g)|0})):[]);
@@ -829,7 +840,13 @@ const FX={
 
 function bars(){for(const i of [0,1]){$('hi'+i).style.width=S.hp[i]+'%';$('hb'+i).style.width=S.hp[i]+'%';$('c'+i).textContent=S.st[i]>=2?'×'+S.st[i]:''}}
 
-function tick(){if(!S||S.ph!=='play')return;
+function faceTick(){if(!S||!window.BCFACE)return;const now=performance.now();
+ for(const i of [0,1]){const F=BCFACE.fighter[i];if(F.soulage)continue;
+  const hs=Math.max(0,Math.min(1,(55-S.hp[i])/45));let ts=0;
+  if(S.ph==='play'&&(S.mode!=='solo'||i===0)&&now>S.fz[i]){const r=S.lim-(now-S.t0)/1000,w=Math.max(3,S.lim*.4);ts=Math.max(0,Math.min(1,(w-r)/w))}
+  F.stress=Math.max(hs*.8,ts*.95,Math.min(1,hs*.5+ts*.6));
+  F.look=S.ph==='play'?[.45,-.55]:S.ph==='reveal'?[.35,-.45]:[.85,.05]}}
+function tick(){faceTick();if(!S||S.ph!=='play')return;
  const r=S.lim-(performance.now()-S.t0)/1000,c=$('clock');c.textContent=Math.max(0,Math.ceil(r));c.classList.toggle('low',r<=3);
  for(const i of [0,1])$('F'+i).classList.toggle('alert',r<=3&&r>0&&!RM());
  if(r>0||guest())return;
@@ -855,6 +872,7 @@ function tourEnd(won){const T=S.tour,L=LADDER[T.lv],prev=cfg.lv;cfg.lv=T.lv;cons
   cfg.tsel=null;save()}
  const ni=nextIdx(),nid=L[ni],done=t.st>=L.length;
  $('tourEnd').innerHTML=ladderHTML(true)+(note?`<p class="note">${esc(note)}</p>`:'')+(won?(done&&T.opp==='glitch'?'':coachHTML(nid,nid===T.opp?'Revanche':'Prochain adversaire')):coachHTML(T.opp,'Pour la revanche'));
+ faceUp($('tourEnd'),2000);
  $('again').textContent=won?(done&&T.opp==='glitch'?'Rejouer le Glitch (Entrée)':`Combattre ${CHARS[nid].sh} (Entrée)`):'Réessayer (Entrée)';
  cfg.lv=prev}
 function again(){if(!S)return;

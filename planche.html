@@ -83,6 +83,17 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:14px;color:var(--pl2)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:1fr}.phone{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.bc-pulse,.clock{animation:none}}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:14px 0}
+.fc{background:radial-gradient(circle at 50% 30%,#1d3570,var(--carteD) 70%);border:2px solid var(--pierre);border-radius:22px;padding:12px;text-align:center}
+.fc .pv{height:190px;display:grid;place-items:end center}
+.fc b{display:block;margin-top:6px;font-family:Cinzel,Georgia,serif;color:var(--or)}
+.fc .ct{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.fc button{min-height:36px;padding:4px 10px;border-radius:10px;border:2px solid var(--pierre);background:var(--nuit);color:var(--lune);font:700 13px 'Atkinson Hyperlegible',sans-serif;cursor:pointer}
+.fc button[aria-pressed=true]{border-color:var(--or);background:#2c2660}
+.fc small{display:block;margin-top:8px;color:var(--pl2);font-size:12px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sheets a{display:block;border:2px solid var(--pierre);border-radius:12px;overflow:hidden;background:var(--nuit);color:var(--lune);text-decoration:none;font-size:13px;text-align:center}
+.sheets img{display:block;width:100%;height:110px;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
@@ -106,6 +117,16 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <h2>Les pionniers et les boss dessinés</h2>
   <p class="lead">Ce sont des illustrations de style BD, faites ailleurs et fournies par l'enseignant : neuf planches de quatre poses (repos, attaque, touché, K.O.), six pionniers et trois boss originaux. Chaque pose est découpée sur fond transparent, à l'échelle commune (corps au repos de 480 px de haut), et placée dans le même repère que Gramm'Clash : boîte 260 × 280, pieds au sol à 262, tournée vers la droite. Le combattant de droite est montré en miroir. Les poses se remplacent donc l'une par l'autre sans que le personnage saute.</p>
   <div id="roster"></div>
+</div>
+
+<div class="band">
+  <h2>Visages animés</h2>
+  <p class="lead">Chaque personnage a un visage en couches posé sur son portrait, à la même échelle : la tête sans yeux ni bouche, les blancs, les pupilles, les paupières (légère, mi-close, fermée), les sourcils et trois bouches (fermée, parole, panique). Un rig OpenBone (licence MIT) les anime : clignements, regard, parole pendant les bulles, stress selon la vie et le temps, soulagement en victoire. Les poses attaque, touché et K.O. gardent leurs visages dessinés.</p>
+  <p class="lead">Margaret Hamilton est vivante : son visage reste neutre (bouche fermée, elle cligne des yeux et regarde), et aucune réplique ne lui est prêtée.</p>
+  <p class="lead">Passe la souris sur un portrait pour qu’il te suive du regard.</p>
+  <div class="faces" id="faces"></div>
+  <p class="lead">Planches en couches (cliquer pour agrandir) :</p>
+  <div class="sheets" id="sheets"></div>
 </div>
 
 <div class="band">
@@ -145,7 +166,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="note">Atkinson Hyperlegible 700 : questions, bits, nombres. Le zéro et le O, le 1, le l et le I se distinguent nettement, ce qui compte pour lire du binaire de loin.</p>
 </div>
 <script src="sprites/poses.js"></script>
+<script src="sprites/visages/openbone.min.js"></script>
+<script src="sprites/visages/rigs.js"></script>
 <script src="sprites.js"></script>
+<script src="visages.js"></script>
 <script>
 {
 const A=BCART;
@@ -164,6 +188,20 @@ const R=[
  ['glitch','Le Glitch','boss secret','#c43cff','Bit de parité','Boss secret',"Silhouette noire en pixels corrompus magenta et cyan, contour blanc, un œil cyan. Il lance un cube de données. Au K.O., il s'effondre en tas de blocs. Débloqué en battant l'Overflow avec au moins la moitié de sa vie. Personnage original."]];
 document.getElementById('roster').innerHTML=R.map(([id,nm,dt,sig,co,ro,tx])=>`<div class="who"><div><h3><span class="chip" style="background:${sig}"></span>${nm}<small>${dt} · ${co}</small><span class="tag${/boss/i.test(ro)?' b':''}">${ro}</span></h3><p>${tx}</p></div></div><div class="grid">${P.map(([p,l,f])=>`<div class="pose"><div class="box">${A.pioneer(id,p)}</div><b>${l}</b><code>${id}-${f}.png</code></div>`).join('')}</div>`).join('');
 const C=[['Nuit','#0d0c24','fond profond'],['Violet de vitrail','#241f52','cartes, panneaux'],['Silicium','#3a3570','bordures (Pierre sombre)'],['Gris de lune','#8f8ab4','texte secondaire'],['Lune','#f4eed8','texte principal'],['Or','#f2c14e','pistes, combo, focus, bit à 1'],['Or brûlé','#b07d14','ombre de l’or, bord du plateau'],['Cramoisi','#d6344f','erreur (avec ✗)'],['Vert-de-gris','#36c29a','réussite (avec ✓)'],['Encre','#0e0b1f','contours 4 px'],['Carte mère','#14295c','fond de l’arène (ajout)'],['Carte mère profonde','#0b1636','sol, panneaux (ajout)']];
+// visages animés : un état par portrait, piloté par les boutons
+const FN={ada:'Ada Lovelace',turing:'Alan Turing',hopper:'Grace Hopper',shannon:'Claude Shannon',hamilton:'Margaret Hamilton',vonneumann:'John von Neumann',bug:'Le Bug',overflow:"L'Overflow",glitch:'Le Glitch'};
+const FS={};
+document.getElementById('faces').innerHTML=Object.keys(FN).map(id=>`<div class="fc" data-id="${id}"><div class="pv">${window.BCFACE?BCFACE.portrait(id,170,186):''}</div><b>${FN[id]}</b>${id==='hamilton'?'<small>Expression neutre : pas de parole, de stress ni de soulagement.</small>':`<div class="ct"><button data-a="talk">Parler</button><button data-a="stress" aria-pressed="false">Stress</button><button data-a="panic" aria-pressed="false">Panique</button><button data-a="relief" aria-pressed="false">Soulagement</button></div>`}</div>`).join('');
+document.getElementById('sheets').innerHTML=Object.keys(FN).map(id=>`<a href="sprites/visages/${id}-planche.png" target="_blank" rel="noopener"><img src="sprites/visages/${id}-planche.png" alt="Planche en couches : ${FN[id]}" loading="lazy">${FN[id]}</a>`).join('');
+if(window.BCFACE){
+ for(const c of document.querySelectorAll('.fc')){const st=FS[c.dataset.id]={stress:0,talkUntil:0,soulage:false,look:[0,0]};BCFACE.mount(c,{state:st});
+  c.addEventListener('pointermove',e=>{const r=c.querySelector('canvas.face');if(!r)return;const b=r.getBoundingClientRect();st.look=[Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*1.2))),Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/(b.height*1.2)))]});
+  c.addEventListener('pointerleave',()=>{st.look=[0,0]});
+  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+   if(a==='talk'){st.talkUntil=performance.now()+2200;return}
+   const on=b.getAttribute('aria-pressed')!=='true';c.querySelectorAll('button[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));
+   st.stress=on&&a==='stress'?.55:on&&a==='panic'?1:0;st.soulage=on&&a==='relief'})}
+ BCFACE.mount(document.body)}
 document.getElementById('sw').innerHTML=C.map(([n,h,u])=>`<div><i style="background:${h}"></i><p><b>${n}</b><br><code>${h}</code><br>${u}</p></div>`).join('');
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};

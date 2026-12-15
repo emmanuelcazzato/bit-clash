@@ -6,18 +6,20 @@ Un jeu de combat arcade pour s'entraîner aux conversions binaires en classe : c
 
 ## Direction artistique (même famille que Gramm'Clash)
 
-Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes dorées, registres lumineux, horloge qui pulse. Les combattants sont les pionniers de l'informatique dessinés en bande dessinée, quatre poses chacun (repos, attaque, touché, K.O.) : **Ada Lovelace**, **Alan Turing**, **Grace Hopper**, **Claude Shannon**, **Margaret Hamilton** et **John von Neumann**. Trois boss originaux les accompagnent dans le tournoi : **Le Bug**, **l'Overflow** et **Le Glitch**.
+Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes dorées, registres lumineux, horloge qui pulse. Les combattants sont les pionniers de l'informatique dessinés en bande dessinée, quatre poses chacun (repos, attaque, touché, K.O.) : **Ada Lovelace**, **Alan Turing**, **Grace Hopper**, **Claude Shannon**, **Margaret Hamilton** et **John von Neumann**. Trois boss originaux les accompagnent dans le tournoi : **Le Bug**, **l'Overflow** et **Le Glitch**. Tous ont un visage animé : ils clignent des yeux, regardent, parlent pendant leurs bulles, stressent quand leur vie ou le temps baisse, et soufflent de soulagement quand ils gagnent.
 
 - Règles visuelles et sonores : [DESIGN.md](DESIGN.md)
 - Planche de style : https://emmanuelcazzato.github.io/bit-clash/planche.html
 - Arène : `sprites.js` (SVG)
 - Personnages : `sprites/` (PNG transparents, un fichier par pose, par exemple `ada-repos.png` ou `glitch-ko.png`) et leur manifeste `sprites/poses.js`
+- Visages animés : `sprites/visages/` (couches, planche en couches `<id>-planche.png`, rigs OpenBone `<id>.obone`), `visages.js` ; outils de fabrication dans `outils/visages/`
 
 ## Avancement
 
 - **Étape 1, direction artistique** : validée, corrigée avec les pionniers dessinés.
 - **Étape 2, retour et interrupteurs** : chaque bit est un interrupteur à bascule avec sa LED ; la retenue saute visiblement d'une colonne à l'autre ; gel d'impact, bond, recul en écrasement-étirement, explosion de 0 et de 1, barre de vie avec segment blanc retardé ; combo et coup spécial (pluie de cartes perforées pour Ada, ruban infini pour Turing) ; secousse et trébuchement en cas d'erreur, la question s'envole vers « À revoir » ; K.O. avec pluie de bits et bilan des questions à revoir. Menu Confort : son, vibration, animations réduites.
 - **Étape 3, roster et boss** : mode Tournoi solo avec échelle de boss (Le Bug en mini-boss, von Neumann en boss du niveau Difficile, l'Overflow en boss final, Le Glitch en boss secret), entrée des boss, une compétence par adversaire (hexadécimal, portes logiques, addition, débordement, programme, parité), choix du pionnier dans tous les modes, banque de répliques des neuf personnages, conseils de coach et cartes d'histoire entre les combats.
+- **Visages animés** : visages en couches et rig OpenBone pour les neuf personnages (clignement, regard, parole sur les bulles, stress selon la vie et le temps, soulagement en victoire ; Margaret Hamilton reste neutre).
 - **Étape 4, pédagogie** : à venir.
 
 ## Modes
@@ -74,4 +76,8 @@ Les deux appareils ne se connectent pas directement l'un à l'autre : leurs mess
 
 ## Hors ligne
 
-Télécharger tout le dépôt (bouton « Code », puis « Download ZIP »), le décompresser et ouvrir `index.html` dans un navigateur : le jeu a besoin de `sprites.js` et du dossier `sprites/` à côté de lui. Les modes duel, même écran, solo et tournoi fonctionnent sans internet ; seules les deux polices sont alors remplacées par celles du système.
+Télécharger tout le dépôt (bouton « Code », puis « Download ZIP »), le décompresser et ouvrir `index.html` dans un navigateur : le jeu a besoin de `sprites.js`, `visages.js` et du dossier `sprites/` à côté de lui. Les modes duel, même écran, solo et tournoi fonctionnent sans internet ; seules les deux polices sont alors remplacées par celles du système.
+
+## Crédits
+
+- Visages animés : [OpenBone](https://github.com/UXCentury/open-bone), animation squelettique 2D libre, licence MIT, © UX Century and OpenBone contributors. Le runtime embarqué (`sprites/visages/openbone.min.js`) est accompagné de sa licence (`sprites/visages/LICENSE-openbone.txt`).
