@@ -2,14 +2,16 @@
 
 Un jeu de combat arcade pour s'entraîner aux conversions binaires en classe : chaque réponse juste fait frapper ton pionnier de l'informatique.
 
-**Jouer en ligne : https://emmanuelcazzato.github.io/bit-clash/**
+**Jouer en ligne : https://emmanuelcazzato.github.io/bit-clash/** (en 3D)
+
+Première version du jeu, toujours jouable : https://emmanuelcazzato.github.io/bit-clash/classique/
 
 ## Direction artistique (même famille que Gramm'Clash)
 
 Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes dorées, registres lumineux, horloge qui pulse. Les combattants sont les pionniers de l'informatique dessinés en bande dessinée, quatre poses chacun (repos, attaque, touché, K.O.) : **Ada Lovelace**, **Alan Turing**, **Grace Hopper**, **Claude Shannon**, **Margaret Hamilton** et **John von Neumann**. Trois boss originaux les accompagnent dans le tournoi : **Le Bug**, **l'Overflow** et **Le Glitch**. Tous ont un visage animé : ils clignent des yeux, regardent, parlent pendant leurs bulles, stressent quand leur vie ou le temps baisse, et soufflent de soulagement quand ils gagnent.
 
 - Règles visuelles et sonores : [DESIGN.md](DESIGN.md)
-- Planche de style : https://emmanuelcazzato.github.io/bit-clash/planche.html
+- Planche de style : https://emmanuelcazzato.github.io/bit-clash/classique/planche.html
 - Arène : `sprites.js` (SVG)
 - Personnages : `sprites/` (PNG transparents, un fichier par pose, par exemple `ada-repos.png` ou `glitch-ko.png`) et leur manifeste `sprites/poses.js`
 - Visages animés : `sprites/visages/` (couches, planche en couches `<id>-planche.png`, rigs OpenBone `<id>.obone`), `visages.js` ; outils de fabrication dans `outils/visages/`
@@ -22,9 +24,9 @@ Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes 
 - **Visages animés** : visages en couches et rig OpenBone pour les neuf personnages (clignement, regard, parole sur les bulles, stress selon la vie et le temps, soulagement en victoire ; Margaret Hamilton reste neutre).
 - **Étape 4, pédagogie** : à venir.
 
-## Essai 3D
+## Le jeu en 3D
 
-Les six pionniers au choix dans une arène 3D (Three.js, licence MIT), à part du jeu principal : https://emmanuelcazzato.github.io/bit-clash/3d/
+Les six pionniers au choix dans une arène 3D (Three.js, licence MIT) : https://emmanuelcazzato.github.io/bit-clash/
 
 - Chaque bit allumé part en projectile, les gros poids frappent plus fort. Coup rapide sur 4 bits, coup lourd sur 8 bits.
 - L'adversaire pare en lisant un nombre binaire ; très vite, il renvoie le coup.
@@ -33,7 +35,7 @@ Les six pionniers au choix dans une arène 3D (Three.js, licence MIT), à part d
 - Interlude Binargram avant la revanche : photo du K.O., image en 0 et 1 à réparer (25 % de pouvoir au combat suivant), story d'un personnage.
 - Solo, 2 joueurs sur un clavier ou un écran tactile, ou en ligne sur 2 appareils (code de 4 lettres, QR code ou lien).
 - En ligne : quatre relais MQTT publics utilisés en même temps, le premier qui répond suffit. Ces relais sont publics : prendre un pseudo. Code QR : qrcode-generator, Kazuhiko Arase, licence MIT.
-- Tout est dans le dossier `3d/`.
+- Tout est à la racine du dépôt.
 
 ## Modes
 
