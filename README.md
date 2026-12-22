@@ -31,7 +31,9 @@ Les six pionniers au choix dans une arène 3D (Three.js, licence MIT), à part d
 - Un pouvoir par pionnier : pluie de cartes (Ada), ruban infini (Turing), débogage (Hopper), court-circuit (Shannon), reprise automatique (Hamilton), mémoire partagée (von Neumann).
 - Répliques inventées, dans l'esprit des pionniers ; Margaret Hamilton étant vivante, ses bulles sont des annonces neutres du jeu.
 - Interlude Binargram avant la revanche : photo du K.O., image en 0 et 1 à réparer (25 % de pouvoir au combat suivant), story d'un personnage.
-- Solo ou 2 joueurs sur un clavier ou un écran tactile. Tout est dans le dossier `3d/`.
+- Solo, 2 joueurs sur un clavier ou un écran tactile, ou en ligne sur 2 appareils (code de 4 lettres, QR code ou lien).
+- En ligne : quatre relais MQTT publics utilisés en même temps, le premier qui répond suffit. Ces relais sont publics : prendre un pseudo. Code QR : qrcode-generator, Kazuhiko Arase, licence MIT.
+- Tout est dans le dossier `3d/`.
 
 ## Modes
 

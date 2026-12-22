@@ -88,6 +88,10 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 .bub small{display:block;font-size:13px;color:var(--vdg)}.bub.sys{background:#0b1636;color:var(--lune);border-color:var(--vdg)}.bub.sys::after{background:#0b1636;border-color:var(--vdg)}
 @media(max-width:600px){.how li:nth-child(n+3),.fine{display:none}.ros{gap:6px;margin-bottom:10px}.ros p{font-size:13px;margin-top:3px}}
 @media(max-height:520px){.ros p{display:none}.pk{grid-template-columns:repeat(6,46px)}#menu h1+p{display:none}#menu{padding-block:12px}.fine{display:none}}
+.big.o{background:var(--vdg)}#online{background:#03061ad9;justify-content:safe center;align-items:center;z-index:7}.ob{width:min(460px,100%);display:grid;gap:12px}.ob h2{font-size:44px}.ob p{margin:0}.ob .sub{font-size:17px}#oIn,#oRoom{display:grid;gap:10px}
+.ob input{font:700 20px "Atkinson Hyperlegible";width:100%;min-height:52px;padding:6px 14px;border-radius:12px;border:2px solid var(--pl);background:var(--nuit);color:#fff;user-select:text;-webkit-user-select:text}.ob #oCode{flex:1;width:120px;font:900 28px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}#oForm{flex-wrap:nowrap}.or{color:var(--pl);margin-top:8px!important}
+.qr{display:flex;align-items:center;gap:18px;margin:8px 0}.qr canvas{width:150px;height:150px;border-radius:12px;background:#fff;image-rendering:pixelated}#oBig{font-size:clamp(46px,13vw,70px);color:var(--or);letter-spacing:.06em}#oMsg{font-size:19px;font-weight:700}
+#oNet{font-size:17px;min-height:1.5em;color:var(--cram)}.lk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;text-align:left;color:var(--lune);font-weight:700}.sig{position:fixed;left:50%;top:64px;translate:-50% 0;z-index:5;background:var(--encre);border:2px solid var(--cram);border-radius:10px;padding:5px 12px;font-weight:700}.big:disabled{opacity:.55}
 </style><link rel="stylesheet" href="binargram.css"></head>
 <body>
 <canvas id="gl" aria-label="Arène du combat"></canvas><div id="vig"></div><div id="fl"></div><div class="cine t"></div><div class="cine b"></div>
@@ -102,19 +106,25 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
   <div><h1>Bit<br>Clash</h1><p>Essai 3D : choisis ton pionnier et combats en binaire.</p></div>
   <div>
     <div class="ros"><div><b style="color:var(--j0)">Joueur 1</b><div class="pk" id="c0" style="--c:var(--j0)"></div><p id="w0"></p></div><div><b style="color:var(--j1)">Adversaire ou joueur 2</b><div class="pk" id="c1" style="--c:var(--j1)"></div><p id="w1"></p></div></div>
-    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">2 joueurs</button><button class="big g" id="gram">Binargram</button>
-      <div class="seg" id="lv" role="group" aria-label="Niveau de l’ordinateur"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div>
-      <div class="seg" id="gq" role="group" aria-label="Graphismes"><button data-v="1">Belle 3D</button><button data-v="0">Allégée</button></div>
-      <div class="seg" id="rm" role="group" aria-label="Animations"><button data-v="0">Animé</button><button data-v="1">Calme</button></div></div>
+    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">2 joueurs</button><button class="big o" id="net">En ligne</button><button class="big g" id="gram">Binargram</button>
+      <div class="seg" id="lv" role="group" aria-label="Niveau de l’ordinateur"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div></div>
     <ul class="how"><li><b>Attaque.</b> Écris le nombre en binaire. Chaque bit allumé part en projectile, les gros poids frappent plus fort.</li><li><b>Risque.</b> Coup rapide sur 4 bits, coup lourd sur 8 bits.</li><li><b>Parade.</b> Attaqué ? Lis vite le nombre binaire pour bloquer. Très vite, tu renvoies le coup.</li><li><b>Pouvoir.</b> Remplis ta jauge en touchant et en parant, puis déclenche-le.</li></ul>
     <p class="fine">À 2 sur un clavier : joueur 1 à gauche (A S D F, Espace), joueur 2 à droite (H J K L, Entrée). Sur écran tactile, chacun son côté. Répliques inventées, dans l'esprit des pionniers. Margaret Hamilton étant vivante, ses bulles sont des annonces du jeu.</p>
   </div>
 </section>
+<section class="ov" id="online" hidden><div class="ob"><h2>En ligne</h2><p class="sub">Chacun sur son téléphone, sa tablette ou son ordi.</p>
+  <div id="oIn"><label for="oName">Ton pseudo</label><input id="oName" maxlength="14" autocomplete="off" placeholder="Pas ton nom de famille">
+    <b>Ton pionnier</b><div class="pk" id="c2" style="--c:var(--or)"></div>
+    <div class="row"><button class="big" id="oHost">Créer une partie</button></div>
+    <p class="or">ou rejoins avec un code</p><form class="row" id="oForm"><input id="oCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="Code de la partie"><button class="big b">Rejoindre</button></form></div>
+  <div id="oRoom" hidden><div id="oWait"><p id="oHow">Ton adversaire scanne ce code ou le tape :</p><div class="qr"><canvas id="oQr" aria-label="Code QR de la partie"></canvas><div id="oBig" class="fam"></div></div><button class="lk" id="oCopy">Copier le lien</button></div><p id="oMsg" role="status"></p><div class="row"><button class="big" id="oGo" hidden>Combattre !</button></div></div>
+  <p id="oNet" role="status"></p><button class="lk" id="oBack">Retour au menu</button></div></section>
 <section class="ov" id="end" hidden><h2 id="et"></h2><p id="es" style="margin:0;font-size:19px"></p><ul id="rev"></ul><div class="row"><button class="big" id="again">Revanche</button><button class="big b" id="back">Menu</button></div></section>
 <div id="bg" hidden role="dialog" aria-modal="true" aria-label="Interlude Binargram"><section class="bg-phone"><div class="bg-screen">
   <div class="bg-status"><span>10:11</span><span>Combat en pause</span></div>
   <div class="bg-appbar"><div class="bg-logo" aria-hidden="true"></div><div class="bg-brand">Binargram<small>le fil où les images comptent en binaire</small></div></div>
   <div id="bgIn"></div><div class="bg-notice" id="bgNo" role="status"></div></div></section></div>
+<div class="sig" id="sig" role="status" hidden></div>
 <div id="load"><span class="fam" style="font-size:40px">Bit Clash</span><i></i><span id="lt">Allumage du circuit…</span></div>
-<script src="three.pack.js"></script><script src="poses.js"></script><script src="scene.js"></script><script src="audio.js"></script><script src="binargram.js"></script><script src="game.js"></script>
+<script src="three.pack.js"></script><script src="poses.js"></script><script src="scene.js"></script><script src="audio.js"></script><script src="binargram.js"></script><script src="qrcode.js"></script><script src="net.js"></script><script src="online.js"></script><script src="game.js"></script>
 </body></html>
