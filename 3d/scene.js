@@ -2,7 +2,7 @@
 // Unités : un personnage au repos mesure 3,4. Sol à y = 0, combat dans le plan z = 0.
 const Stage = (() => {
   const T = THREE, V3 = (x, y, z) => new T.Vector3(x, y, z);
-  const GOLD = 0xf2c14e, SIG = { ada: 0xff5d6c, turing: 0xffe2a0 }, PLAYER = [0xf08a4b, 0x4fb6ff];
+  const GOLD = 0xf2c14e, SIG = { ada: 0xff5d6c, turing: 0xffe2a0, hopper: 0x8fb8ff, shannon: 0xffe066, hamilton: 0x2ec4c4, vonneumann: 0x5fd0ff }, PLAYER = [0xf08a4b, 0x4fb6ff];
   const PX = 3.4 / 900;
   let res = 1, ren, scene, cam, composer, bloom, W = 1, H = 1, high = true, reduced = false, time = 0, world = 1, sep = 3.3;
   const L = [0, 1, 2, 3].map(() => ({ p: V3(0, -50, 0), c: new T.Color(0, 0, 0), life: 0, max: 1, base: new T.Color(0, 0, 0) }));
@@ -248,7 +248,7 @@ const Stage = (() => {
   function emit(x, y, z, vx, vy, vz, col, size, life, kind, grav) { const i = pi = (pi + 1) % NP; PP.x.set([x, y, z], i * 3); PP.v.set([vx, vy, vz], i * 3); tmpC.set(col); PP.c.set([tmpC.r * .9, tmpC.g * .9, tmpC.b * .9], i * 3); PP.a[i * 4 + 2] = kind; PP.a[i * 4 + 3] = rnd(0, 6); PP.life[i] = PP.max[i] = life; PP.s0[i] = size; PP.g[i] = grav; }
   function spark(p, col, n, sp, life, size, up = 0) { if (reduced) n = Math.ceil(n * .3); for (let k = 0; k < n; k++) { const a = rnd(0, 6.283), e = rnd(-1, 1), q = rnd(.2, 1) * sp; emit(p.x, p.y, p.z, Math.cos(a) * q, Math.sin(a) * q + up, e * q, col, size * rnd(.5, 1.2), life * rnd(.5, 1.1), 0, -3); } }
   function digits(p, col, n, sp) { if (reduced) n = Math.ceil(n * .25); for (let k = 0; k < n; k++) { const a = rnd(0, 6.283), q = rnd(.3, 1) * sp; emit(p.x, p.y, p.z, Math.cos(a) * q, Math.sin(a) * q + 2, rnd(-1, 2) * sp * .3, col, rnd(.16, .34), rnd(.7, 1.5), 1 + (Math.random() < .5 ? 0 : 1), -9); } }
-  function cardRain(x) { for (let k = 0; k < (reduced ? 12 : 46); k++) emit(x + rnd(-1.8, 1.8), rnd(5.5, 12), rnd(-1, 1.4), rnd(-.4, .4), rnd(-9, -7), 0, 0x9a7a48, rnd(.4, .65), rnd(1.2, 1.7), 3, -6); }
+  function cardRain(x, col = 0x9a7a48) { for (let k = 0; k < (reduced ? 12 : 46); k++) emit(x + rnd(-1.8, 1.8), rnd(5.5, 12), rnd(-1, 1.4), rnd(-.4, .4), rnd(-9, -7), 0, col, rnd(.4, .65), rnd(1.2, 1.7), 3, -6); }
   function stepParticles(dt) {
     for (let i = 0; i < NP; i++) { if (PP.life[i] <= 0) { PP.a[i * 4 + 1] = 0; continue; } PP.life[i] -= dt; const j = i * 3, dr = Math.exp(-dt * 1.6); PP.v[j] *= dr; PP.v[j + 2] *= dr; PP.v[j + 1] += PP.g[i] * dt; for (let k = 0; k < 3; k++) PP.x[j + k] += PP.v[j + k] * dt;
       if (PP.x[j + 1] < .06) { PP.x[j + 1] = .06; PP.v[j + 1] *= -.45; PP.v[j] *= .7; } const f = clamp(PP.life[i] / PP.max[i]); PP.a[i * 4] = PP.s0[i] * (PP.a[i * 4 + 2] ? 1 : .4 + .6 * f); PP.a[i * 4 + 1] = Math.min(1, f * 2.5); if (PP.a[i * 4 + 2]) PP.a[i * 4 + 3] += dt * 5; }
@@ -303,12 +303,19 @@ const Stage = (() => {
   }
 
   // ------------------------------------------------------------ vie de la scène
+  // les dessins d'un pionnier ne sont chargés que s'il est choisi
+  const ld = new T.TextureLoader(), loads = {};
+  function loadChar(id, tick) { return loads[id] || (loads[id] = Promise.all(Object.keys(POSES[id]).map(p => ld.loadAsync('assets/' + POSES[id][p].f).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; texs[id + p] = t; tick && tick(); }))).catch(e => { delete loads[id]; throw e; })); }
+  async function setChar(i, id) { want[i] = id; await loadChar(id); if (want[i] !== id) return; const F = fighters[i]; if (F.id === id) return; F.id = id; F.ghosts.forEach(g => { g.visible = false; }); setPose(i, 'repos'); F.vsq = 2.5; F.aura = .8; }
+  const want = [];
+  // éclair en zigzag entre deux points
+  function bolt(a, b, col) { for (let q = 0; q < 3; q++) { let ox = 0, oy = 0; for (let k = 0; k <= 46; k++) { const t = k / 46, e = Math.sin(t * 3.14); if (k % 5 === 0) { ox = rnd(-.45, .45) * e; oy = rnd(-.6, .6) * e; } emit(a.x + (b.x - a.x) * t + ox, a.y + (b.y - a.y) * t + oy, .3, rnd(-.4, .4), rnd(-.4, .4), 0, col, .3, rnd(.25, .5), 0, 0); } } }
+  function rise(x, col, kind = 0) { for (let k = 0; k < (reduced ? 12 : 60); k++) { const a = rnd(0, 6.3); emit(x + Math.cos(a) * 1.1, rnd(0, 1), Math.sin(a) * .6, 0, rnd(2, 5), 0, col, kind ? .3 : .16, rnd(.7, 1.4), kind ? kind + k % 2 : 0, 0); } }
   async function init(canvas, opts) {
     reduced = !!opts.reduced; ren = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); ren.toneMapping = T.NeutralToneMapping;
     scene = new T.Scene(); scene.background = new T.Color(.012, .022, .075); cam = new T.PerspectiveCamera(35, 1, .1, 120);
-    const ld = new T.TextureLoader(), jobs = []; for (const id of ['ada', 'turing']) for (const p in POSES[id]) jobs.push(ld.loadAsync('assets/' + POSES[id][p].f).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; texs[id + p] = t; opts.progress && opts.progress(Object.keys(texs).length / 8); }));
-    await Promise.all(jobs);
-    buildWorld(); buildFighter(0, 'ada'); buildFighter(1, 'turing'); buildBits(); buildParticles(); buildFx();
+    await Promise.all(opts.ids.map(id => loadChar(id, () => opts.progress && opts.progress(Object.keys(texs).length / 8))));
+    buildWorld(); buildFighter(0, opts.ids[0]); buildFighter(1, opts.ids[1]); buildBits(); buildParticles(); buildFx();
     resize(); shot('menu', 0, 3); C.pos.copy(C.tp); C.look.copy(C.tl); setQuality(opts.high !== false);
   }
   function setQuality(h) { high = h; if (composer) { composer.dispose(); bloom.dispose(); composer = null; } if (h) { composer = new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene, cam)); bloom = new T.UnrealBloomPass(new T.Vector2(W, H), .3, .45, .88); composer.addPass(bloom); composer.addPass(new T.OutputPass()); } resize(); }
@@ -317,5 +324,5 @@ const Stage = (() => {
   function step(rdt) { const dt = rdt * world; time += dt; LU.uT.value = time; for (const F of fighters) stepFighter(F, dt, rdt); stepShots(rdt); stepParticles(dt); stepFx(rdt); stepCam(rdt); stepBits(rdt); }
   function render() { if (composer) composer.render(); else ren.render(scene, cam); }
   function project(x, y, z = 0) { const v = V3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
-  return { init, step, render, resize, setQuality, lowerRes, isHigh: () => high, setReduced: v => { reduced = v; }, setPose, fighters, shot, shake, setBits, showBits, launch, shots, spark, digits, cardRain, ring, burst, light, setShield, hitShield: () => { shield.material.uniforms.hit.value = 1; }, bind, project, V3, PLAYER, SIG, GOLD, setWorld: v => { world = v; }, setHeat: v => { heat.value = v; }, get sep() { return sep; }, C, info: () => ren.info };
+  return { init, setChar, bolt, rise, step, render, resize, setQuality, lowerRes, isHigh: () => high, setReduced: v => { reduced = v; }, setPose, fighters, shot, shake, setBits, showBits, launch, shots, spark, digits, cardRain, ring, burst, light, setShield, hitShield: () => { shield.material.uniforms.hit.value = 1; }, bind, project, V3, PLAYER, SIG, GOLD, setWorld: v => { world = v; }, setHeat: v => { heat.value = v; }, get sep() { return sep; }, C, info: () => ren.info };
 })();

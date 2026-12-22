@@ -24,11 +24,12 @@ Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes 
 
 ## Essai 3D
 
-Un combat Ada Lovelace contre Alan Turing dans une arène 3D (Three.js, licence MIT), à part du jeu principal : https://emmanuelcazzato.github.io/bit-clash/3d/
+Les six pionniers au choix dans une arène 3D (Three.js, licence MIT), à part du jeu principal : https://emmanuelcazzato.github.io/bit-clash/3d/
 
 - Chaque bit allumé part en projectile, les gros poids frappent plus fort. Coup rapide sur 4 bits, coup lourd sur 8 bits.
 - L'adversaire pare en lisant un nombre binaire ; très vite, il renvoie le coup.
-- Un pouvoir par pionnier : pluie de cartes pour Ada, ruban infini pour Turing.
+- Un pouvoir par pionnier : pluie de cartes (Ada), ruban infini (Turing), débogage (Hopper), court-circuit (Shannon), reprise automatique (Hamilton), mémoire partagée (von Neumann).
+- Répliques inventées, dans l'esprit des pionniers ; Margaret Hamilton étant vivante, ses bulles sont des annonces neutres du jeu.
 - Solo ou 2 joueurs sur un clavier ou un écran tactile. Tout est dans le dossier `3d/`.
 
 ## Modes

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="dark"><head><meta charset="utf-8">
 <title>Bit Clash 3D (essai)</title>
-<meta name="claude:search" content="Jeu de combat pour apprendre le binaire : Ada Lovelace affronte Alan Turing dans une arène 3D à l'intérieur d'un ordinateur. Les bits allumés partent en projectiles, l'adversaire pare en lisant un nombre binaire. Solo contre l'ordinateur ou deux joueurs sur un clavier ou un écran tactile. Style bande dessinée, nuit bleue et or.">
+<meta name="claude:search" content="Jeu de combat pour apprendre le binaire : six pionniers de l'informatique s'affrontent dans une arène 3D à l'intérieur d'un ordinateur. Les bits allumés partent en projectiles, l'adversaire pare en lisant un nombre binaire. Solo contre l'ordinateur ou deux joueurs sur un clavier ou un écran tactile. Style bande dessinée, nuit bleue et or.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="icon" href="data:,">
 <style>
@@ -68,7 +68,7 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 #ban.in{animation:bn .22s cubic-bezier(.2,1.6,.4,1)}@keyframes bn{from{scale:2.4;opacity:0}}#ban small{display:block;font:700 clamp(17px,2.3vw,30px)/1.2 "Atkinson Hyperlegible";-webkit-text-stroke:0;text-shadow:0 2px 8px #000;color:var(--or);margin-top:10px}
 #ban.lo{top:auto;bottom:calc(var(--dk,30%) + 3vh);font-size:clamp(26px,4.5vw,58px)}
 /* menu et fin */
-.ov{position:fixed;inset:0;z-index:6;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,5vh,54px) clamp(18px,5vw,70px);background:linear-gradient(180deg,#03061ab0,transparent 30%,transparent 48%,#03061af0 82%)}
+.ov{position:fixed;inset:0;z-index:6;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,5vh,54px) clamp(18px,5vw,70px);background:linear-gradient(180deg,#03061ab0,transparent 24%,#03061a99 48%,#03061af0 72%)}
 #menu h1{font-size:clamp(46px,8.6vw,120px);line-height:.86;color:#fff;text-shadow:0 6px 0 var(--encre),0 0 60px #f2c14e66}#menu h1+p{margin:10px 0 0;font-size:clamp(17px,2vw,22px);max-width:23ch;color:var(--lune)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .big{min-height:60px;padding:8px 26px;border:0;border-radius:14px;background:var(--or);color:var(--encre);font:900 20px Cinzel,serif}.big.b{background:var(--j1)}
@@ -82,10 +82,15 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 @media(max-height:520px){.top{margin-bottom:4px}.sw button{min-height:48px;grid-template-columns:auto auto;align-items:center;justify-content:space-evenly}.sw .d{font-size:24px}.sw{grid-template-columns:repeat(4,1fr) 72px}.sw .go{grid-column:5;grid-row:1/-1}.sw.n8 button{min-height:36px}.num{font-size:30px}.duo .top{flex-wrap:nowrap}.duo .act{flex-basis:auto}.act button{min-height:36px}.how{display:none}}
 .sw.n8 .go{grid-template-columns:1fr}.sw .go{padding:2px;overflow:hidden}#es,#rev{max-width:min(46ch,48vw)}
 @media(max-width:600px){#menu{background:linear-gradient(180deg,#03061ab0,transparent 22%,transparent 40%,#03061af5 56%)}.ov .big{min-height:52px;padding:6px 14px;font-size:15px}.ov .seg button{padding:0 9px;font-size:14px}.ov .row{gap:8px}#end{justify-content:flex-end;background:linear-gradient(0deg,#03061af8 30%,transparent 70%)}#es,#rev{max-width:none}}
-@media(max-height:520px){#tools{flex-direction:row}.sw .go{font-size:14px}.duo .pr p{flex-direction:row;align-items:center}.pr{padding:6px 10px;gap:4px}.pr b{font-size:28px}#menu h1{font-size:64px}}
+@media(max-height:520px){#tools{flex-direction:row}.sw .go{font-size:14px}.duo .pr p{flex-direction:row;align-items:center}.pr{padding:6px 10px;gap:4px}.pr b{font-size:28px}#menu h1{font-size:40px}#menu h1 br{display:none}}
+.ros{display:flex;flex-wrap:wrap;gap:10px 34px;margin-bottom:14px}.ros>div{flex:0 1 460px}.ros p{margin:5px 0 0;font-size:14px;min-height:2.7em}.pk{display:grid;grid-template-columns:repeat(6,minmax(0,70px));gap:6px;margin-top:4px}
+.pk button{aspect-ratio:1;border:3px solid var(--pierre);border-radius:12px;background:#1b2a63 url(assets/tetes.webp) 0 0/600% 100%;padding:0}.pk button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 18px var(--c)}
+.bub small{display:block;font-size:13px;color:var(--vdg)}.bub.sys{background:#0b1636;color:var(--lune);border-color:var(--vdg)}.bub.sys::after{background:#0b1636;border-color:var(--vdg)}
+@media(max-width:600px){.how li:nth-child(n+3),.fine{display:none}.ros{gap:6px;margin-bottom:10px}.ros p{font-size:13px;margin-top:3px}}
+@media(max-height:520px){.ros p{display:none}.pk{grid-template-columns:repeat(6,46px)}#menu h1+p{display:none}#menu{padding-block:12px}.fine{display:none}}
 </style></head>
 <body>
-<canvas id="gl" aria-label="Arène : Ada Lovelace contre Alan Turing"></canvas><div id="vig"></div><div id="fl"></div><div class="cine t"></div><div class="cine b"></div>
+<canvas id="gl" aria-label="Arène du combat"></canvas><div id="vig"></div><div id="fl"></div><div class="cine t"></div><div class="cine b"></div>
 <div id="hud" hidden>
   <div class="hp" id="h0" style="--c:var(--j0)"><div class="nm"><span>Ada Lovelace</span><small></small></div><div class="bar"><i class="lag"></i><i class="cur"></i></div><div class="gz"><i></i></div></div>
   <div id="tools"><button class="tool" id="snd">Son</button><button class="tool" id="quit">Menu</button></div>
@@ -94,14 +99,15 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 <div id="fx"><div id="ban" hidden></div></div>
 <div id="dock" class="off"></div>
 <section class="ov" id="menu" hidden>
-  <div><h1>Bit<br>Clash</h1><p>Essai 3D : un seul combat, Ada Lovelace contre Alan Turing.</p></div>
+  <div><h1>Bit<br>Clash</h1><p>Essai 3D : choisis ton pionnier et combats en binaire.</p></div>
   <div>
-    <div class="row"><button class="big" id="solo">Jouer contre Turing</button><button class="big b" id="duo">2 joueurs</button>
-      <div class="seg" id="lv" role="group" aria-label="Niveau de Turing"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div>
+    <div class="ros"><div><b style="color:var(--j0)">Joueur 1</b><div class="pk" id="c0" style="--c:var(--j0)"></div><p id="w0"></p></div><div><b style="color:var(--j1)">Adversaire ou joueur 2</b><div class="pk" id="c1" style="--c:var(--j1)"></div><p id="w1"></p></div></div>
+    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">2 joueurs</button>
+      <div class="seg" id="lv" role="group" aria-label="Niveau de l’ordinateur"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div>
       <div class="seg" id="gq" role="group" aria-label="Graphismes"><button data-v="1">Belle 3D</button><button data-v="0">Allégée</button></div>
       <div class="seg" id="rm" role="group" aria-label="Animations"><button data-v="0">Animé</button><button data-v="1">Calme</button></div></div>
     <ul class="how"><li><b>Attaque.</b> Écris le nombre en binaire. Chaque bit allumé part en projectile, les gros poids frappent plus fort.</li><li><b>Risque.</b> Coup rapide sur 4 bits, coup lourd sur 8 bits.</li><li><b>Parade.</b> Attaqué ? Lis vite le nombre binaire pour bloquer. Très vite, tu renvoies le coup.</li><li><b>Pouvoir.</b> Remplis ta jauge en touchant et en parant, puis déclenche-le.</li></ul>
-    <p class="fine">À 2 sur un clavier : joueur 1 à gauche (A S D F, Espace), joueur 2 à droite (H J K L, Entrée). Sur écran tactile, chacun son côté. Répliques inventées, dans l'esprit d'Ada Lovelace et d'Alan Turing.</p>
+    <p class="fine">À 2 sur un clavier : joueur 1 à gauche (A S D F, Espace), joueur 2 à droite (H J K L, Entrée). Sur écran tactile, chacun son côté. Répliques inventées, dans l'esprit des pionniers. Margaret Hamilton étant vivante, ses bulles sont des annonces du jeu.</p>
   </div>
 </section>
 <section class="ov" id="end" hidden><h2 id="et"></h2><p id="es" style="margin:0;font-size:19px"></p><ul id="rev"></ul><div class="row"><button class="big" id="again">Revanche</button><button class="big b" id="back">Menu</button></div></section>
