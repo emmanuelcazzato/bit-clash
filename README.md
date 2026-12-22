@@ -22,6 +22,15 @@ Un duel la nuit à l'intérieur d'un ordinateur : carte mère bleu nuit, pistes 
 - **Visages animés** : visages en couches et rig OpenBone pour les neuf personnages (clignement, regard, parole sur les bulles, stress selon la vie et le temps, soulagement en victoire ; Margaret Hamilton reste neutre).
 - **Étape 4, pédagogie** : à venir.
 
+## Essai 3D
+
+Un combat Ada Lovelace contre Alan Turing dans une arène 3D (Three.js, licence MIT), à part du jeu principal : https://emmanuelcazzato.github.io/bit-clash/3d/
+
+- Chaque bit allumé part en projectile, les gros poids frappent plus fort. Coup rapide sur 4 bits, coup lourd sur 8 bits.
+- L'adversaire pare en lisant un nombre binaire ; très vite, il renvoie le coup.
+- Un pouvoir par pionnier : pluie de cartes pour Ada, ruban infini pour Turing.
+- Solo ou 2 joueurs sur un clavier ou un écran tactile. Tout est dans le dossier `3d/`.
+
 ## Modes
 
 - **Duel · 1 clavier** : deux joueurs sur un seul clavier, idéal au tableau. La souris reste libre pour l'enseignant·e (bonus d'équipe, par exemple pour la classe qui répond sur ardoise).
