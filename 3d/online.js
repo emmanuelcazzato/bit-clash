@@ -9,7 +9,7 @@ const Online = (() => {
     $('c2').innerHTML = E.IDS.map((id, k) => `<button data-c="${id}" aria-label="${E.CH[id].nm}" style="background-position:${k * 20}% 0"></button>`).join('');
     $('c2').onclick = ev => { const b = ev.target.closest('button'); if (b) { c.on = b.dataset.c; E.save(); E.snd('ui'); paint(); } };
     $('oName').oninput = () => { c.nom = $('oName').value; E.save(); };
-    $('net').onclick = () => { Sound.init(); E.snd('ui'); show(); };
+    $('net').onclick = () => { Sound.init(); E.snd('ui'); if (/^https:/.test(location.protocol) && !/github\.io$/.test(location.hostname)) { window.open('https://emmanuelcazzato.github.io/bit-clash/3d/', '_blank'); return; } show(); };
     $('oHost').onclick = () => { E.snd('ui'); Net.host(mine()); room(); };
     $('oForm').onsubmit = ev => { ev.preventDefault(); join($('oCode').value); };
     $('oCode').oninput = () => { $('oCode').value = $('oCode').value.toUpperCase().replace(/[^A-Z]/g, ''); };
