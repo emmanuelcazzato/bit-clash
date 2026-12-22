@@ -50,11 +50,11 @@
 
   // ------------------------------------------------------------ règles
   function newNum(P, n) { let v; do v = rint(1, 2 ** n - 1); while (v === P.v[n] || pop(v) < (n === 8 ? 3 : 1) || (n === 8 && v < 32)); P.v[n] = v; }
-  function start(solo) {
+  function start(solo, gift = []) {
     Sound.init(); SND.ui(); q = []; clearFx();
     document.querySelectorAll('.hp .nm span').forEach((e, i) => { e.textContent = innerWidth < 600 ? C(i).sh : C(i).nm; });
     G = { solo, ph: 'wait', bub: [], P: [0, 1].map(() => ({ hp: 100, gz: 0, n: 4, val: 0, v: { 4: 0, 8: 0 }, stun: 0, bound: 0, guard: 0, boost: 0, msg: '', par: null, miss: [], ok: 0, pared: 0, best: 0, t0: 0, ai: 0 })) };
-    for (const P of G.P) { newNum(P, 4); newNum(P, 8); }
+    G.P.forEach((P, i) => { newNum(P, 4); newNum(P, 8); if (gift[i]) P.gz = 25; });
     $('menu').hidden = $('end').hidden = true; $('hud').hidden = false; $('dock').className = 'off ' + (solo ? 'solo' : 'duo'); $('dock').innerHTML = '<div class="pn p0" id="p0"></div>' + (solo ? '' : '<div class="pn p1" id="p1"></div>');
     for (const i of [0, 1]) { S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0, stun: 0 }); S.setBits(i, 0, 4); S.showBits(i, false); }
     bars(); panels(); Sound.play(true); cine(true);
@@ -125,6 +125,10 @@
     for (let k = 0; k < foe; k++) later(1.95 + k * (id === 'shannon' ? .24 : .13), () => { hurt(d, g, 1); S.setPose(d, 'touche'); E.vsq = -2.6; E.fl = .25; E.dashT = -.3; const p = S.V3(E.x + rnd(-.5, .5), rnd(1.2, 2.8), .3); if (id === 'shannon') S.bolt(S.V3(F.x - F.side * 1.5, 2.2, 0), p, 0xffe066); S.burst(p, 1.6); S.digits(p, 0xffe6b0, 14, 5); S.light(p, S.SIG[F.id], 2, .3); SND.hit(.8); S.shake(.35); popup(String(g), d, '#ffe7a6', k % 2 * .4, (k - (foe - 1) / 2) * 58); });
     later(3.3, () => { S.setShield(i, false); if (!dead()) play(); });
   }
+  // interlude Binargram avant la revanche : image réparée = 25 % de pouvoir au départ
+  const snd = (n, v) => SND[n] && SND[n](v);
+  function gram() { if (!G || G.ph !== 'end') return; const solo = G.solo, l = G.P[0].hp <= 0 ? 0 : 1, w = 1 - l, likes = G.P[0].ok + G.P[1].ok; G.ph = 'gram'; $('end').hidden = true; clearFx(); S.showPhone(true); S.shot('phone', 0, 4); SND.power();
+    later(cfg.rm ? .2 : 1.1, () => Binargram.open({ solo, ids: IDS, snd, likes, lost: { id: cfg.c[l], nm: C(l).nm }, won: { id: cfg.c[w] }, done: r => { S.showPhone(false); start(solo, r); } })); }
   // ordinateur : il bascule ses interrupteurs sous tes yeux, se trompe parfois, pare parfois
   function planAI() { const P = G.P[1], L = LV[cfg.lv]; const hv = Math.random() < .25; P.n = hv ? 8 : 4; P.val = 0; P.aiT = P.ai = rnd(...L.t) * (hv ? 1.6 : 1); P.aiErr = Math.random() < L.err; if (G.ph === 'play') S.setBits(1, 0, P.n); }
   function stepAI(dt) { const P = G.P[1]; if (!can(1)) return; if (P.gz >= 100) { power(1); return; } P.ai -= dt; const n = P.n, v = P.v[n] ^ (P.aiErr ? 1 : 0), done = clamp(Math.floor((1 - P.ai / P.aiT) * (n + 1)), 0, n), mask = ((1 << done) - 1) << (n - done), nv = v & mask; if (nv !== P.val) { P.val = nv; S.setBits(1, nv, n); } if (P.ai <= 0) { P.val = v; if (P.aiErr) { P.aiErr = false; fire(1); P.miss = []; P.ai = 3; P.aiT = 3.2; } else fire(1); } }
@@ -143,7 +147,7 @@
     if (G && G.ph === 'play') { const k = G.P[0].bound > 0 ? 0 : G.P[1].bound > 0 ? 1 : -1; S.bind(Math.max(k, 0), k < 0 ? 0 : G.P[k].bound); }
     S.step(dt); Sound.tick();
   }
-  function clearFx() { document.querySelectorAll('.dmg,.bub').forEach(e => e.remove()); $('ban').hidden = true; S.shots.forEach(s => { s.on = false; s.fin = null; }); S.setShield(0, false); S.bind(0, 0); S.setWorld(1); freeze = 0; cine(false); }
+  function clearFx() { S.showPhone(false); document.querySelectorAll('.dmg,.bub').forEach(e => e.remove()); $('ban').hidden = true; S.shots.forEach(s => { s.on = false; s.fin = null; }); S.setShield(0, false); S.bind(0, 0); S.setWorld(1); freeze = 0; cine(false); }
   function menu() { q = []; clearFx(); G = null; Sound.play(false); S.setHeat(0); for (const i of [0, 1]) { S.showBits(i, false); S.setPose(i, 'repos'); Object.assign(S.fighters[i], { dashT: 0, bendT: 0, tiltT: 0 }); } $('hud').hidden = $('end').hidden = true; $('dock').className = 'off'; $('menu').hidden = false; S.shot('menu', 0, 2.5); }
   function opts() { for (const k of ['lv', 'gq', 'rm']) $(k).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === +cfg[k]))); $('snd').textContent = cfg.mute ? 'Muet' : 'Son'; for (const i of [0, 1]) { $('c' + i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cfg.c[i]))); $('w' + i).textContent = `${C(i).nm} · ${C(i).pw[0]} : ${C(i).pw[1].toLowerCase()}`; } }
 
@@ -153,11 +157,11 @@
     $('c' + i).onclick = async e => { const b = e.target.closest('button'); if (!b || b.dataset.c === cfg.c[i]) return; Sound.init(); SND.ui(); if (cfg.c[1 - i] === b.dataset.c) cfg.c[1 - i] = cfg.c[i]; cfg.c[i] = b.dataset.c; save(); opts(); sync(); }; }
   let ready = Promise.resolve(); function sync() { return ready = Promise.all([S.setChar(0, cfg.c[0]), S.setChar(1, cfg.c[1])]); }
   const go = solo => ready.then(() => { if (!G) start(solo); }).catch(() => { $('w0').textContent = 'Dessin introuvable : vérifie ta connexion, puis choisis à nouveau.'; ready = Promise.resolve(); });
-  $('solo').onclick = () => { Sound.init(); go(true); }; $('duo').onclick = () => { Sound.init(); go(false); }; $('again').onclick = () => start(G.solo); $('back').onclick = $('quit').onclick = menu; $('snd').onclick = () => { cfg.mute = !cfg.mute; Sound.mute(cfg.mute); save(); opts(); $('snd').blur(); };
+  $('solo').onclick = () => { Sound.init(); go(true); }; $('duo').onclick = () => { Sound.init(); go(false); }; $('again').onclick = () => gram(); $('gram').onclick = () => { Sound.init(); SND.ui(); Binargram.open({ solo: true, preview: true, ids: IDS, snd, done: () => {} }); }; $('back').onclick = $('quit').onclick = menu; $('snd').onclick = () => { cfg.mute = !cfg.mute; Sound.mute(cfg.mute); save(); opts(); $('snd').blur(); };
   $('dock').addEventListener('pointerdown', e => { const b = e.target.closest('button'), p = e.target.closest('.pn'); if (!b || !p) return; e.preventDefault(); const i = p.id === 'p1' ? 1 : 0, t = b.dataset; if (t.k) toggle(i, +t.k); else if (t.m) mode(i, +t.m); else if ('go' in t) fire(i); else if ('pw' in t) power(i); else if (t.pr) answer(i, +t.pr); });
   $('dock').addEventListener('click', e => { if (e.detail === 0) { const b = e.target.closest('button'); if (b) b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); } });
   addEventListener('keydown', e => {
-    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const c = e.code; if (c === 'KeyM' ) { $('snd').click(); return; } if (c === 'Escape' && G) { menu(); return; } if (!G || G.ph === 'end') return;
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; const c = e.code; if (c === 'KeyM' ) { $('snd').click(); return; } if (c === 'Escape' && G) { menu(); return; } if (!G || ["end","gram"].includes(G.ph)) return;
     if (['Space', 'Enter', 'NumpadEnter'].includes(c)) e.preventDefault();
     const who = G.solo ? [0] : [0, 1]; for (const i of who) { const K = KEYS[i], P = G.P[i]; if (P.par && !P.par.res) { const k = K.pr.indexOf(c); if (k >= 0) { answer(i, k); return; } } else { const k = K[P.n].indexOf(c); if (k >= 0) { toggle(i, k); return; } } if (K.go.includes(c) || (G.solo && KEYS[1].go.includes(c))) { fire(i); return; } if (c === K.m4) { mode(i, 4); return; } if (c === K.m8) { mode(i, 8); return; } if (c === K.pw) { power(i); return; } }
   });
@@ -170,7 +174,7 @@
       await Promise.all([document.fonts.load('900 40px Cinzel'), document.fonts.load('700 40px "Atkinson Hyperlegible"', '01')]);
       await S.init($('gl'), { ids: cfg.c, reduced: !!cfg.rm, high: !!cfg.gq, progress: v => { document.querySelector('#load i').style.transform = `scaleX(${v})`; } });
     } catch (e) { console.error(e); $('lt').textContent = 'La 3D n’a pas pu démarrer sur cet appareil. Essaie avec un autre navigateur.'; return; }
-    Sound.mute(cfg.mute); opts(); menu(); $('load').remove(); BC.ready = true; if (BC.manual) return;
+    Sound.mute(cfg.mute); Binargram.init(); opts(); menu(); $('load').remove(); BC.ready = true; if (BC.manual) return;
     let last = 0, acc = 0, n = 0; const loop = t => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); 
       if (last && t - last < 400) { acc += t - last; if (++n === 60) { if (acc / n > 26) S.lowerRes(); acc = n = 0; } } last = t; step(dt); S.render(); }; requestAnimationFrame(loop);
   })();

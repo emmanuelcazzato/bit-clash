@@ -293,8 +293,15 @@ const Stage = (() => {
     if (name === 'impact') { C.tp.set(-s * (sep - 1.2), 1.75, 7.8 * k); C.tl.set(-s * (sep - .5), 1.5, 0); C.tr = -s * .07; }
     if (name === 'close') { C.tp.set(s * (sep - .5), 2.35, 4.6 * k); C.tl.set(s * (sep - .12), 2.45, 0); C.tr = s * .06; C.tf = 32; }
     if (name === 'ko') { C.tp.set(s * (sep - .4), 1.0, 6.2 * k); C.tl.set(s * (sep - .1), 1.1, 0); C.tr = s * .09; }
+    if (name === 'phone') { C.tp.set(0, 2.1, 7.2 * k); C.tl.set(0, 2.05, 2); }
     if (name === 'win') { C.tp.set(s * (sep - 1.5), 1.35, 6.6 * k); C.tl.set(s * sep - (W / H > 1.15 ? 1.5 : 0), W / H > 1.15 ? 1.8 : .9, 0); C.tr = 0; }
   }
+  // le téléphone géant de Binargram : il monte entre les combattants et s'allume
+  let phone; function showPhone(on) {
+    if (!phone) { const t = canvasTex(512, 1024, g => { const rr = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); }; rr(6, 6, 500, 1012, 74, '#5b66a0'); rr(14, 14, 484, 996, 68, '#0b0f24'); const l = g.createLinearGradient(0, 100, 512, 900); l.addColorStop(0, '#35e0ff'); l.addColorStop(.45, '#8b5cf6'); l.addColorStop(.75, '#ff4f9a'); l.addColorStop(1, '#ffd166'); rr(36, 36, 440, 952, 50, l); g.lineWidth = 22; g.strokeStyle = '#fff'; g.beginPath(); g.arc(256, 480, 128, 0, 7); g.stroke(); g.fillStyle = '#fff'; g.font = '700 150px "Atkinson Hyperlegible",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('01', 256, 490); g.font = '700 62px "Atkinson Hyperlegible",sans-serif'; g.fillText('Binargram', 256, 720); });
+      phone = sprite(t, 0xffffff, 20, false); phone.g = sprite(softTex(), 0x8b5cf6, 19); phone.scale.set(1.9, 3.8, 1); phone.k = 0; }
+    phone.t = on ? 1 : 0; if (on) { phone.k = 0; light(V3(0, 2.5, 2), 0xb070ff, 4, 1.6); } }
+  function stepPhone(dt) { if (!phone) return; phone.k = lerp(phone.k, phone.t, 1 - Math.exp(-dt * 5)); const k = phone.k; phone.visible = phone.g.visible = k > .02; phone.position.set(0, -2.6 + 4.6 * k, 2); phone.rotation.set(0, (1 - k) * 5 + Math.sin(time) * .08, 0); phone.g.position.set(0, phone.position.y, 1.9); phone.g.scale.set(6 * k, 8 * k, 1); phone.g.material.opacity = .45 * k; }
   function shake(v) { if (!reduced) C.trauma = Math.min(1, C.trauma + v); }
   function stepCam(rdt) {
     const e = 1 - Math.exp(-rdt * C.sp); C.pos.lerp(C.tp, e); C.look.lerp(C.tl, e); C.fov = lerp(C.fov, C.tf, e); C.roll = lerp(C.roll, C.tr, e); C.trauma = Math.max(0, C.trauma - rdt * 1.9);
@@ -321,8 +328,8 @@ const Stage = (() => {
   function setQuality(h) { high = h; if (composer) { composer.dispose(); bloom.dispose(); composer = null; } if (h) { composer = new T.EffectComposer(ren); composer.addPass(new T.RenderPass(scene, cam)); bloom = new T.UnrealBloomPass(new T.Vector2(W, H), .3, .45, .88); composer.addPass(bloom); composer.addPass(new T.OutputPass()); } resize(); }
   function resize() { W = innerWidth; H = innerHeight; const pr = Math.min(devicePixelRatio || 1, high ? 1.75 : 1) * res; ren.setPixelRatio(pr); ren.setSize(W, H, false); if (composer) { composer.setPixelRatio(pr); composer.setSize(W, H); } cam.aspect = W / H; pxr.value = pr * H / 900; layout(); }
   function lowerRes() { if (res > .5) { res = Math.max(.5, res - .2); resize(); } }
-  function step(rdt) { const dt = rdt * world; time += dt; LU.uT.value = time; for (const F of fighters) stepFighter(F, dt, rdt); stepShots(rdt); stepParticles(dt); stepFx(rdt); stepCam(rdt); stepBits(rdt); }
+  function step(rdt) { const dt = rdt * world; time += dt; LU.uT.value = time; for (const F of fighters) stepFighter(F, dt, rdt); stepShots(rdt); stepParticles(dt); stepFx(rdt); stepPhone(rdt); stepCam(rdt); stepBits(rdt); }
   function render() { if (composer) composer.render(); else ren.render(scene, cam); }
   function project(x, y, z = 0) { const v = V3(x, y, z).project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
-  return { init, setChar, bolt, rise, step, render, resize, setQuality, lowerRes, isHigh: () => high, setReduced: v => { reduced = v; }, setPose, fighters, shot, shake, setBits, showBits, launch, shots, spark, digits, cardRain, ring, burst, light, setShield, hitShield: () => { shield.material.uniforms.hit.value = 1; }, bind, project, V3, PLAYER, SIG, GOLD, setWorld: v => { world = v; }, setHeat: v => { heat.value = v; }, get sep() { return sep; }, C, info: () => ren.info };
+  return { init, showPhone, setChar, bolt, rise, step, render, resize, setQuality, lowerRes, isHigh: () => high, setReduced: v => { reduced = v; }, setPose, fighters, shot, shake, setBits, showBits, launch, shots, spark, digits, cardRain, ring, burst, light, setShield, hitShield: () => { shield.material.uniforms.hit.value = 1; }, bind, project, V3, PLAYER, SIG, GOLD, setWorld: v => { world = v; }, setHeat: v => { heat.value = v; }, get sep() { return sep; }, C, info: () => ren.info };
 })();

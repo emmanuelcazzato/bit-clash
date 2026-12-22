@@ -30,6 +30,7 @@ Les six pionniers au choix dans une arène 3D (Three.js, licence MIT), à part d
 - L'adversaire pare en lisant un nombre binaire ; très vite, il renvoie le coup.
 - Un pouvoir par pionnier : pluie de cartes (Ada), ruban infini (Turing), débogage (Hopper), court-circuit (Shannon), reprise automatique (Hamilton), mémoire partagée (von Neumann).
 - Répliques inventées, dans l'esprit des pionniers ; Margaret Hamilton étant vivante, ses bulles sont des annonces neutres du jeu.
+- Interlude Binargram avant la revanche : photo du K.O., image en 0 et 1 à réparer (25 % de pouvoir au combat suivant), story d'un personnage.
 - Solo ou 2 joueurs sur un clavier ou un écran tactile. Tout est dans le dossier `3d/`.
 
 ## Modes

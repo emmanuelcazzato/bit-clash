@@ -71,7 +71,7 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 .ov{position:fixed;inset:0;z-index:6;overflow:auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,5vh,54px) clamp(18px,5vw,70px);background:linear-gradient(180deg,#03061ab0,transparent 24%,#03061a99 48%,#03061af0 72%)}
 #menu h1{font-size:clamp(46px,8.6vw,120px);line-height:.86;color:#fff;text-shadow:0 6px 0 var(--encre),0 0 60px #f2c14e66}#menu h1+p{margin:10px 0 0;font-size:clamp(17px,2vw,22px);max-width:23ch;color:var(--lune)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.big{min-height:60px;padding:8px 26px;border:0;border-radius:14px;background:var(--or);color:var(--encre);font:900 20px Cinzel,serif}.big.b{background:var(--j1)}
+.big{min-height:60px;padding:8px 26px;border:0;border-radius:14px;background:var(--or);color:var(--encre);font:900 20px Cinzel,serif}.big.b{background:var(--j1)}.big.g{background:linear-gradient(90deg,#1b8fb0,#6d3fd0,#c92f74);color:#fff}
 .seg{display:flex;border:2px solid var(--pierre);border-radius:12px;overflow:hidden;background:var(--nuit)}.seg button{border:0;background:none;min-height:44px;padding:0 13px;font-weight:700}.seg button[aria-pressed=true]{background:var(--lune);color:var(--encre)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 26px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;max-width:1100px}.how b{color:var(--or)}
 .fine{font-size:13px;color:var(--pl);margin:12px 0 0}
@@ -88,7 +88,7 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
 .bub small{display:block;font-size:13px;color:var(--vdg)}.bub.sys{background:#0b1636;color:var(--lune);border-color:var(--vdg)}.bub.sys::after{background:#0b1636;border-color:var(--vdg)}
 @media(max-width:600px){.how li:nth-child(n+3),.fine{display:none}.ros{gap:6px;margin-bottom:10px}.ros p{font-size:13px;margin-top:3px}}
 @media(max-height:520px){.ros p{display:none}.pk{grid-template-columns:repeat(6,46px)}#menu h1+p{display:none}#menu{padding-block:12px}.fine{display:none}}
-</style></head>
+</style><link rel="stylesheet" href="binargram.css"></head>
 <body>
 <canvas id="gl" aria-label="Arène du combat"></canvas><div id="vig"></div><div id="fl"></div><div class="cine t"></div><div class="cine b"></div>
 <div id="hud" hidden>
@@ -102,7 +102,7 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
   <div><h1>Bit<br>Clash</h1><p>Essai 3D : choisis ton pionnier et combats en binaire.</p></div>
   <div>
     <div class="ros"><div><b style="color:var(--j0)">Joueur 1</b><div class="pk" id="c0" style="--c:var(--j0)"></div><p id="w0"></p></div><div><b style="color:var(--j1)">Adversaire ou joueur 2</b><div class="pk" id="c1" style="--c:var(--j1)"></div><p id="w1"></p></div></div>
-    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">2 joueurs</button>
+    <div class="row"><button class="big" id="solo">Contre l’ordi</button><button class="big b" id="duo">2 joueurs</button><button class="big g" id="gram">Binargram</button>
       <div class="seg" id="lv" role="group" aria-label="Niveau de l’ordinateur"><button data-v="0">Tranquille</button><button data-v="1">Normal</button><button data-v="2">Rapide</button></div>
       <div class="seg" id="gq" role="group" aria-label="Graphismes"><button data-v="1">Belle 3D</button><button data-v="0">Allégée</button></div>
       <div class="seg" id="rm" role="group" aria-label="Animations"><button data-v="0">Animé</button><button data-v="1">Calme</button></div></div>
@@ -111,6 +111,10 @@ kbd{font:700 12px "Atkinson Hyperlegible";padding:1px 6px;border-radius:5px;back
   </div>
 </section>
 <section class="ov" id="end" hidden><h2 id="et"></h2><p id="es" style="margin:0;font-size:19px"></p><ul id="rev"></ul><div class="row"><button class="big" id="again">Revanche</button><button class="big b" id="back">Menu</button></div></section>
+<div id="bg" hidden role="dialog" aria-modal="true" aria-label="Interlude Binargram"><section class="bg-phone"><div class="bg-screen">
+  <div class="bg-status"><span>10:11</span><span>Combat en pause</span></div>
+  <div class="bg-appbar"><div class="bg-logo" aria-hidden="true"></div><div class="bg-brand">Binargram<small>le fil où les images comptent en binaire</small></div></div>
+  <div id="bgIn"></div><div class="bg-notice" id="bgNo" role="status"></div></div></section></div>
 <div id="load"><span class="fam" style="font-size:40px">Bit Clash</span><i></i><span id="lt">Allumage du circuit…</span></div>
-<script src="three.pack.js"></script><script src="poses.js"></script><script src="scene.js"></script><script src="audio.js"></script><script src="game.js"></script>
+<script src="three.pack.js"></script><script src="poses.js"></script><script src="scene.js"></script><script src="audio.js"></script><script src="binargram.js"></script><script src="game.js"></script>
 </body></html>
